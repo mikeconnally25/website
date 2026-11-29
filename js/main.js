@@ -239,19 +239,34 @@ function ensureMenuSubnav() {
 
   header.querySelector(".menu-subnav")?.remove();
 
-  const tabs = [
-    ["/leaderboard/", "Leaderboard"],
-    ["/weekly-raffles/", "Weekly Raffles"],
-    ["/level-up-rewards/", "Level Up"],
-    ["/giveaways/", "Giveaways"],
-    ["/guess-the-balance/", "Guess Balance"],
-    ["/bonus-hunt/", "Bonus Hunt"],
-    ["/average-x/", "Average X"],
-    ["/slot-stats/", "Slot Stats"],
-    ["/one-v-one/", "1v1"],
-    ["/slot-tournaments/", "Tournaments"],
-    ["/league/", "League"],
-    ["/store/", "Store"],
+  const groups = [
+    {
+      label: "Play",
+      items: [
+        ["/bonus-hunt/", "Bonus Hunt", "Track the hunt"],
+        ["/average-x/", "Average X", "Spin averages"],
+        ["/guess-the-balance/", "Guess Balance", "Call the end bank"],
+        ["/slot-stats/", "Slot Stats", "Session numbers"],
+        ["/one-v-one/", "1v1", "Head to head"],
+      ],
+    },
+    {
+      label: "Compete",
+      items: [
+        ["/leaderboard/", "Leaderboard", "Monthly supporters"],
+        ["/slot-tournaments/", "Tournaments", "Bracket runs"],
+        ["/league/", "League", "Season standings"],
+        ["/weekly-raffles/", "Weekly Raffles", "Enter the draw"],
+      ],
+    },
+    {
+      label: "Rewards",
+      items: [
+        ["/level-up-rewards/", "Level Up", "XP unlocks"],
+        ["/giveaways/", "Giveaways", "Live keyword drops"],
+        ["/store/", "Store", "Spend FunCoins"],
+      ],
+    },
   ];
 
   const root = document.createElement("div");
@@ -280,29 +295,62 @@ function ensureMenuSubnav() {
 
   const head = document.createElement("div");
   head.className = "site-drawer-head";
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "site-drawer-title-wrap";
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "site-drawer-eyebrow";
+  eyebrow.textContent = "CaptainBonk";
   const title = document.createElement("p");
   title.className = "site-drawer-title";
   title.textContent = "Menu";
+  titleWrap.append(eyebrow, title);
   const close = document.createElement("button");
   close.type = "button";
   close.className = "site-drawer-close";
+  close.setAttribute("aria-label", "Close menu");
   close.textContent = "Close";
-  head.append(title, close);
+  head.append(titleWrap, close);
 
-  const list = document.createElement("div");
-  list.className = "site-drawer-links";
+  const body = document.createElement("div");
+  body.className = "site-drawer-body";
   const path = window.location.pathname;
-  for (const [href, label] of tabs) {
-    const link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    if (path === href || path.startsWith(href)) {
-      link.setAttribute("aria-current", "page");
+
+  for (const group of groups) {
+    const section = document.createElement("section");
+    section.className = "site-drawer-group";
+    const heading = document.createElement("h3");
+    heading.className = "site-drawer-group-label";
+    heading.textContent = group.label;
+    const list = document.createElement("div");
+    list.className = "site-drawer-links";
+    for (const [href, label, hint] of group.items) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.className = "site-drawer-link";
+      const copy = document.createElement("span");
+      copy.className = "site-drawer-link-copy";
+      const name = document.createElement("span");
+      name.className = "site-drawer-link-title";
+      name.textContent = label;
+      const blurb = document.createElement("span");
+      blurb.className = "site-drawer-link-hint";
+      blurb.textContent = hint;
+      copy.append(name, blurb);
+      const arrow = document.createElement("span");
+      arrow.className = "site-drawer-link-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "→";
+      link.append(copy, arrow);
+      if (path === href || path.startsWith(href)) {
+        link.setAttribute("aria-current", "page");
+      }
+      list.appendChild(link);
     }
-    list.appendChild(link);
+    section.append(heading, list);
+    body.appendChild(section);
   }
 
-  panel.append(head, list);
+  panel.append(head, body);
   root.append(toggle, backdrop, panel);
 
   const logo = header.querySelector(".nav .logo");
@@ -332,7 +380,7 @@ function ensureMenuSubnav() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && root.classList.contains("is-open")) setOpen(false);
   });
-  list.querySelectorAll("a").forEach((link) => {
+  body.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
   });
 }
