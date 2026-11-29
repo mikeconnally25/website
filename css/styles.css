@@ -15446,12 +15446,65 @@ button.one-v-one-name:focus-visible {
 }
 
 .brand-hero-lede {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1rem;
   max-width: 28rem;
   color: var(--text-muted);
   font-size: 1.08rem;
   line-height: 1.55;
   animation: rise-in 0.7s ease 0.12s both;
+}
+
+.brand-hero-promo {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 28rem;
+  margin: 0 0 1.35rem;
+  padding: 0.85rem 0 0.85rem 0.95rem;
+  text-decoration: none;
+  color: inherit;
+  border-left: 3px solid var(--accent-bright);
+  background: linear-gradient(90deg, rgba(240, 176, 0, 0.12), transparent 70%);
+  transition: background 0.2s ease, border-color 0.2s ease;
+  animation: rise-in 0.7s ease 0.16s both;
+}
+
+.brand-hero-promo:hover,
+.brand-hero-promo:focus-visible {
+  border-left-color: #fff6c8;
+  background: linear-gradient(90deg, rgba(240, 176, 0, 0.2), transparent 75%);
+  outline: none;
+}
+
+.brand-hero-promo-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.brand-hero-promo-copy {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.brand-hero-promo-copy strong {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.brand-hero-promo-cta {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.brand-hero-promo:hover .brand-hero-promo-cta,
+.brand-hero-promo:focus-visible .brand-hero-promo-cta {
+  color: var(--accent-bright);
 }
 
 .brand-hero-actions {
@@ -15492,6 +15545,7 @@ button.one-v-one-name:focus-visible {
   .brand-hero-title,
   .brand-hero-copy,
   .brand-hero-lede,
+  .brand-hero-promo,
   .brand-hero-actions,
   .brand-hero-visual,
   .home-page .house-games.section,
