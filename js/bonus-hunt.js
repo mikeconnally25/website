@@ -1043,8 +1043,8 @@ function formatCatalogCountSummary() {
   let summary = parts.length
     ? `${parts.join(" · ")} (${unique} unique)`
     : unique === 1
-      ? "1 unique Roobet game"
-      : `${unique} unique Roobet games`;
+      ? "1 unique LIQD game"
+      : `${unique} unique LIQD games`;
 
   const updatedLabel = formatCatalogUpdatedAt(slotCatalogUpdatedAt);
   if (updatedLabel) {
@@ -4257,8 +4257,8 @@ function initAdminForm() {
         host.endsWith(".liqd.com") ||
         host === "liqd.gg" ||
         host.endsWith(".liqd.gg") ||
-        host === "roobet.com" ||
-        host.endsWith(".roobet.com")
+        host === "liqd.com" ||
+        host.endsWith(".liqd.com")
       );
     } catch {
       return false;
