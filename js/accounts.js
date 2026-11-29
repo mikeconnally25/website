@@ -404,8 +404,8 @@ function renderAccounts(users) {
     if (!user.stakeUsername) stakeLabel.className = "accounts-kick-id";
     stakeLabel.textContent = user.stakeUsername
       ? user.stakeCodeVerified
-        ? `Stake: ${user.stakeUsername} (verified)`
-        : `Stake: ${user.stakeUsername} (unverified)`
+        ? `LIQD: ${user.stakeUsername} (verified)`
+        : `LIQD: ${user.stakeUsername} (unverified)`
       : `Kick ID ${user.kickUserId}`;
 
     const editStakeBtn = document.createElement("button");
@@ -413,21 +413,21 @@ function renderAccounts(users) {
     editStakeBtn.className = "btn btn-sm btn-outline accounts-stake-edit";
     editStakeBtn.textContent = user.stakeUsername ? "Edit" : "Link";
     editStakeBtn.title = user.stakeUsername
-      ? "Edit linked Stake username"
-      : "Link a Stake username";
+      ? "Edit linked LIQD username"
+      : "Link a LIQD username";
 
     const showStakeEditor = () => {
       stakeRow.replaceChildren();
 
       const prefix = document.createElement("span");
       prefix.className = "accounts-kick-id";
-      prefix.textContent = "Stake:";
+      prefix.textContent = "LIQD:";
 
       const input = document.createElement("input");
       input.type = "text";
       input.className = "accounts-stake-input";
       input.value = user.stakeUsername || "";
-      input.placeholder = "Stake username";
+      input.placeholder = "LIQD username";
       input.autocomplete = "off";
       input.spellcheck = false;
       input.maxLength = 24;
@@ -536,7 +536,7 @@ function renderAccounts(users) {
         user.lastLoginLocation || user.lastLoginIp || "—"
       ),
       createMetaItem(
-        "Stake linked",
+        "LIQD linked",
         user.stakeLinkedAt ? formatDate(user.stakeLinkedAt) : "Not linked"
       )
     );
@@ -783,7 +783,7 @@ async function removeAccount(kickUserId, username, button) {
 async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, cancelButton) {
   if (saveButton) saveButton.disabled = true;
   if (cancelButton) cancelButton.disabled = true;
-  setAccountsStatus("Updating Stake username...");
+  setAccountsStatus("Updating LIQD username...");
 
   try {
     const response = await fetch("/api/users/set-stake", {
@@ -799,8 +799,8 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
     } catch {
       setAccountsStatus(
         response.ok
-          ? "Could not update Stake username."
-          : `Could not update Stake username (${response.status}).`,
+          ? "Could not update LIQD username."
+          : `Could not update LIQD username (${response.status}).`,
         "error"
       );
       return;
@@ -808,7 +808,7 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
 
     if (!response.ok) {
       setAccountsStatus(
-        data.error || "Could not update Stake username.",
+        data.error || "Could not update LIQD username.",
         "error"
       );
       return;
@@ -816,10 +816,10 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
 
     allUsers = data.users || [];
     altClusters = data.altClusters || [];
-    setAccountsStatus("Stake username updated.", "success");
+    setAccountsStatus("LIQD username updated.", "success");
     renderFilteredAccounts();
   } catch {
-    setAccountsStatus("Could not update Stake username.", "error");
+    setAccountsStatus("Could not update LIQD username.", "error");
   } finally {
     if (saveButton) saveButton.disabled = false;
     if (cancelButton) cancelButton.disabled = false;
