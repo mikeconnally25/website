@@ -13,33 +13,33 @@ body {
 }
 
 body {
-  font-family: "Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
-  color: #fff8e8;
+  font-family: "Figtree", system-ui, -apple-system, Segoe UI, sans-serif;
+  color: #f2eee6;
   -webkit-font-smoothing: antialiased;
 }
 
 .bh-overlay {
-  --accent: #f0b000;
-  --accent-bright: #ffe228;
-  --accent-deep: #c07000;
-  --text: #fff8e8;
-  --text-muted: #b8a888;
+  --accent: #d4a85a;
+  --accent-bright: #f2cd7a;
+  --accent-deep: #8f6a2e;
+  --text: #f2eee6;
+  --text-muted: #9aa3ae;
   --heading-gradient: linear-gradient(
-    180deg,
-    #fff6c8 0%,
-    #ffe228 28%,
-    #f0b000 62%,
-    #c07000 100%
+    105deg,
+    #fff6e0 0%,
+    #f2cd7a 38%,
+    #d4a85a 72%,
+    #8f6a2e 100%
   );
-  --font-display: "Sora", sans-serif;
-  --font-body: "Manrope", sans-serif;
-  --border: rgba(240, 176, 0, 0.2);
-  --border-soft: rgba(240, 176, 0, 0.12);
-  --panel: linear-gradient(155deg, #141414, #000000);
+  --font-display: "Syne", sans-serif;
+  --font-body: "Figtree", sans-serif;
+  --border: rgba(212, 168, 90, 0.22);
+  --border-soft: rgba(212, 168, 90, 0.12);
+  --panel: linear-gradient(160deg, #141b24, #07090d);
   --panel-inset: linear-gradient(
-    155deg,
-    rgba(20, 20, 20, 0.94),
-    rgba(0, 0, 0, 0.9)
+    160deg,
+    rgba(22, 30, 40, 0.94),
+    rgba(8, 11, 16, 0.9)
   );
 
   position: relative;
@@ -52,7 +52,7 @@ body {
   background: var(--panel);
   box-shadow:
     0 16px 44px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 246, 200, 0.06);
+    inset 0 1px 0 rgba(255, 246, 220, 0.06);
   font-family: var(--font-body);
 }
 
@@ -63,7 +63,7 @@ body {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, #ffe44d, rgba(240, 176, 0, 0.15));
+  background: linear-gradient(180deg, #f2cd7a, rgba(212, 168, 90, 0.15));
   opacity: 0.9;
   pointer-events: none;
   z-index: 1;
@@ -77,7 +77,7 @@ body {
   width: 12rem;
   height: 12rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 176, 0, 0.16), transparent 68%);
+  background: radial-gradient(circle, rgba(212, 168, 90, 0.16), transparent 68%);
   pointer-events: none;
   z-index: 0;
 }
@@ -129,7 +129,7 @@ body {
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 220, 40, 0.4);
-  background: rgba(240, 176, 0, 0.14);
+  background: rgba(212, 168, 90, 0.14);
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 600;
@@ -212,7 +212,7 @@ body {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(180deg, #ffe44d, rgba(240, 176, 0, 0.15));
+  background: linear-gradient(180deg, #f2cd7a, rgba(212, 168, 90, 0.15));
   opacity: 0.85;
 }
 
@@ -221,7 +221,7 @@ body {
   top: 0.35rem;
   left: 0.45rem;
   font-size: 0.62rem;
-  color: #ffe228;
+  color: #f2cd7a;
   line-height: 1;
   z-index: 1;
 }
@@ -233,8 +233,8 @@ body {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: rgba(240, 176, 0, 0.12);
-  border: 1px solid rgba(240, 176, 0, 0.22);
+  background: rgba(212, 168, 90, 0.12);
+  border: 1px solid rgba(212, 168, 90, 0.22);
   color: var(--accent-bright);
   font-size: 0.62rem;
   font-weight: 700;
@@ -357,12 +357,12 @@ body {
   height: var(--bh-row-height);
   padding: 0.3rem 0.35rem;
   font-size: 0.8rem;
-  border-bottom: 1px solid rgba(240, 176, 0, 0.08);
+  border-bottom: 1px solid rgba(212, 168, 90, 0.08);
   vertical-align: middle;
 }
 
 .bh-overlay-table tbody td:nth-child(1) {
-  color: rgba(255, 226, 40, 0.7);
+  color: rgba(242, 205, 122, 0.7);
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 600;
@@ -395,8 +395,8 @@ body {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: rgba(240, 176, 0, 0.12);
-  border: 1px solid rgba(240, 176, 0, 0.2);
+  background: rgba(212, 168, 90, 0.12);
+  border: 1px solid rgba(212, 168, 90, 0.2);
   color: var(--accent-bright);
   font-size: 0.52rem;
   font-weight: 700;
@@ -429,7 +429,7 @@ body {
   letter-spacing: 0.08em;
   line-height: 1;
   color: #1a1204;
-  background: linear-gradient(135deg, #ffe228, #f0b000);
+  background: linear-gradient(135deg, #f2cd7a, #d4a85a);
 }
 
 .bh-overlay-epic-badge {
@@ -443,22 +443,22 @@ body {
   letter-spacing: 0.08em;
   line-height: 1;
   color: #1a1204;
-  background: linear-gradient(135deg, #fff6c8, #c07000);
+  background: linear-gradient(135deg, #fff3d4, #8f6a2e);
 }
 
 .bh-overlay-table tbody tr.is-super td {
-  background: rgba(240, 176, 0, 0.1);
+  background: rgba(212, 168, 90, 0.1);
 }
 
 .bh-overlay-table tbody tr.is-epic td {
-  background: rgba(255, 226, 40, 0.08);
+  background: rgba(242, 205, 122, 0.08);
 }
 
 .bh-overlay-table tbody tr.is-super.is-epic td {
   background: linear-gradient(
     90deg,
-    rgba(240, 176, 0, 0.12),
-    rgba(255, 226, 40, 0.08)
+    rgba(212, 168, 90, 0.12),
+    rgba(242, 205, 122, 0.08)
   );
 }
 
