@@ -84,7 +84,7 @@ function renderSide(element, side, seatLabel, bet) {
   heading.textContent = side?.username || "Open seat";
   if (side?.username) {
     heading.type = "button";
-    heading.title = "View Stake username";
+    heading.title = "View LIQD username";
     heading.addEventListener("click", () => showSeatProfile(side));
   }
 
@@ -161,7 +161,7 @@ function ensureSeatProfile() {
           <dd id="one-v-one-profile-kick">—</dd>
         </div>
         <div class="winner-profile-field">
-          <dt>Stake</dt>
+          <dt>LIQD</dt>
           <dd id="one-v-one-profile-stake">—</dd>
         </div>
       </dl>

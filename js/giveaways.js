@@ -358,7 +358,7 @@ function ensureWinnerProfileModal() {
           <dd id="winner-profile-kick">—</dd>
         </div>
         <div class="winner-profile-field">
-          <dt>Stake</dt>
+          <dt>LIQD</dt>
           <dd id="winner-profile-stake">—</dd>
         </div>
       </dl>
@@ -430,7 +430,7 @@ function showWinnerResult(winner, animated = false) {
   nameBtn.type = "button";
   nameBtn.className = "case-reel-winner-name";
   nameBtn.textContent = winner.username || "winner";
-  nameBtn.title = "View Kick and Stake usernames";
+  nameBtn.title = "View Kick and LIQD usernames";
   nameBtn.addEventListener("click", () => {
     showWinnerProfile(winner);
   });

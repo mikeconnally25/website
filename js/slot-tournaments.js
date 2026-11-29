@@ -1286,7 +1286,7 @@ function ensurePredictorProfileModal() {
           <dd id="st-predictor-profile-kick">—</dd>
         </div>
         <div class="winner-profile-field">
-          <dt>Stake</dt>
+          <dt>LIQD</dt>
           <dd id="st-predictor-profile-stake">—</dd>
         </div>
         <div class="winner-profile-field">
@@ -1350,7 +1350,7 @@ function createPredictorNameButton(row, className) {
   button.type = "button";
   button.className = className;
   button.textContent = username;
-  button.title = "View Kick and Stake usernames";
+  button.title = "View Kick and LIQD usernames";
   button.addEventListener("click", () => {
     showPredictorProfile(row);
   });
