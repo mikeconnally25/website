@@ -15446,72 +15446,189 @@ button.one-v-one-name:focus-visible {
 }
 
 .brand-hero-lede {
-  margin: 0 0 1rem;
-  max-width: 28rem;
+  margin: 0 0 1.35rem;
+  max-width: 30rem;
   color: var(--text-muted);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   line-height: 1.55;
   animation: rise-in 0.7s ease 0.12s both;
 }
 
-.brand-hero-promo {
-  display: grid;
-  gap: 0.2rem;
-  max-width: 28rem;
-  margin: 0 0 1.35rem;
-  padding: 0.85rem 0 0.85rem 0.95rem;
+.brand-hero-lede strong {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.brand-hero-signup {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 28rem);
+  margin: 0 0 1rem;
+  padding: 1.05rem 1.15rem 1.05rem 1.2rem;
   text-decoration: none;
-  color: inherit;
-  border-left: 3px solid var(--accent-bright);
-  background: linear-gradient(90deg, rgba(240, 176, 0, 0.12), transparent 70%);
-  transition: background 0.2s ease, border-color 0.2s ease;
-  animation: rise-in 0.7s ease 0.16s both;
+  color: #1a1204;
+  border: 1px solid rgba(255, 246, 200, 0.55);
+  border-radius: var(--radius);
+  background: linear-gradient(115deg, #fff6c8 0%, #ffe228 32%, #f0b000 68%, #c07000 100%);
+  background-size: 180% 100%;
+  box-shadow:
+    0 0 0 1px rgba(240, 176, 0, 0.25),
+    0 14px 36px rgba(240, 176, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  transform: translateZ(0);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+  animation:
+    rise-in 0.7s ease 0.16s both,
+    brand-hero-signup-pulse 2.4s ease-in-out 1s infinite,
+    brand-sheen 5s linear infinite alternate;
 }
 
-.brand-hero-promo:hover,
-.brand-hero-promo:focus-visible {
-  border-left-color: #fff6c8;
-  background: linear-gradient(90deg, rgba(240, 176, 0, 0.2), transparent 75%);
-  outline: none;
+.brand-hero-signup-glow {
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 48%,
+    transparent 62%
+  );
+  transform: translateX(-60%);
+  animation: brand-hero-signup-shine 3.2s ease-in-out 1.2s infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.brand-hero-promo-label {
-  font-family: var(--font-display);
+.brand-hero-signup-main,
+.brand-hero-signup-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-hero-signup-main {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.brand-hero-signup-eyebrow {
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-bright);
+  color: rgba(26, 18, 4, 0.72);
 }
 
-.brand-hero-promo-copy {
-  font-size: 0.98rem;
-  line-height: 1.45;
-  color: var(--text);
-}
-
-.brand-hero-promo-copy strong {
-  color: var(--accent-bright);
+.brand-hero-signup-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.5vw, 1.7rem);
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #1a1204;
 }
 
-.brand-hero-promo-cta {
-  margin-top: 0.15rem;
-  font-size: 0.88rem;
+.brand-hero-signup-code {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(26, 18, 4, 0.78);
+}
+
+.brand-hero-signup-code em {
+  font-style: normal;
+  font-weight: 800;
+  color: #1a1204;
+}
+
+.brand-hero-signup-arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgba(26, 18, 4, 0.14);
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--accent);
+  line-height: 1;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.brand-hero-promo:hover .brand-hero-promo-cta,
-.brand-hero-promo:focus-visible .brand-hero-promo-cta {
+.brand-hero-signup:hover,
+.brand-hero-signup:focus-visible {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 0 1px rgba(255, 246, 200, 0.65),
+    0 18px 42px rgba(240, 176, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+.brand-hero-signup:hover .brand-hero-signup-arrow,
+.brand-hero-signup:focus-visible .brand-hero-signup-arrow {
+  transform: translateX(3px);
+  background: rgba(26, 18, 4, 0.22);
+}
+
+.brand-hero-signup:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.brand-hero-secondary {
+  margin: 0;
+  animation: rise-in 0.7s ease 0.28s both;
+}
+
+.brand-hero-secondary a {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.brand-hero-secondary a:hover,
+.brand-hero-secondary a:focus-visible {
   color: var(--accent-bright);
+  border-bottom-color: rgba(255, 226, 40, 0.45);
+  outline: none;
 }
 
-.brand-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  animation: rise-in 0.7s ease 0.22s both;
+@keyframes brand-hero-signup-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(240, 176, 0, 0.25),
+      0 14px 36px rgba(240, 176, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 246, 200, 0.55),
+      0 18px 44px rgba(240, 176, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+}
+
+@keyframes brand-hero-signup-shine {
+  0%,
+  55% {
+    transform: translateX(-65%);
+  }
+  80%,
+  100% {
+    transform: translateX(65%);
+  }
 }
 
 .brand-hero-visual {
@@ -15545,8 +15662,9 @@ button.one-v-one-name:focus-visible {
   .brand-hero-title,
   .brand-hero-copy,
   .brand-hero-lede,
-  .brand-hero-promo,
-  .brand-hero-actions,
+  .brand-hero-signup,
+  .brand-hero-signup-glow,
+  .brand-hero-secondary,
   .brand-hero-visual,
   .home-page .house-games.section,
   .home-page .links.section,
@@ -15557,6 +15675,13 @@ button.one-v-one-name:focus-visible {
 
 @media (max-width: 720px) {
   .brand-hero-visual { opacity: 0.45; width: 70vw; }
+  .brand-hero-signup {
+    width: 100%;
+    padding: 1rem 0.95rem;
+  }
+  .brand-hero-signup-title {
+    font-size: 1.35rem;
+  }
 }
 
 
