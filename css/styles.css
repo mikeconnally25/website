@@ -1118,6 +1118,11 @@ body.site-drawer-open {
   max-width: 42rem;
 }
 
+.commands-page .page-content,
+.page-content:has(.menu-directory) {
+  max-width: min(100%, 68rem);
+}
+
 .one-v-one-page.page-section {
   padding-top: 1.15rem;
 }
@@ -1699,9 +1704,10 @@ button.one-v-one-name:focus-visible {
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 1.35rem;
-  padding: 0.45rem 0.7rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--radius-sm);
-  border: 1px solid transparent;
+  border: 1px solid rgba(212, 168, 90, 0.22);
+  background: rgba(20, 27, 36, 0.72);
   color: var(--text-muted);
   font-size: 0.88rem;
   font-weight: 600;
@@ -1712,8 +1718,8 @@ button.one-v-one-name:focus-visible {
 .back-link:hover,
 .back-link:focus-visible {
   color: var(--accent-bright);
-  background: rgba(212, 168, 90, 0.1);
-  border-color: rgba(212, 168, 90, 0.28);
+  background: rgba(212, 168, 90, 0.12);
+  border-color: rgba(242, 205, 122, 0.45);
   outline: none;
 }
 
@@ -8871,7 +8877,18 @@ button.one-v-one-name:focus-visible {
 
 .menu-directory-item--static {
   align-items: flex-start;
+  flex-wrap: wrap;
   cursor: default;
+  gap: 0.55rem 0.75rem;
+}
+
+.menu-directory--commands .menu-directory-copy {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.menu-directory-item--static .menu-directory-cta {
+  margin-left: auto;
 }
 
 .menu-directory-item--static:hover,
@@ -12556,9 +12573,9 @@ button.one-v-one-name:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(2.55rem, 6vw, 3.55rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.04em;
   line-height: 0.92;
-  text-transform: uppercase;
+  text-transform: none;
   background: var(--heading-gradient);
   -webkit-background-clip: text;
   background-clip: text;
