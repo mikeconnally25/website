@@ -4493,7 +4493,7 @@ button.one-v-one-name:focus-visible {
 
 .giveaways-admin-grid {
   display: grid;
-  grid-template-columns: minmax(12rem, 16rem);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 1rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(212, 168, 90, 0.14);
@@ -4506,6 +4506,14 @@ button.one-v-one-name:focus-visible {
   border-radius: var(--radius-sm);
   border: 1px solid rgba(212, 168, 90, 0.1);
   background: rgba(10, 15, 20, 0.35);
+}
+
+#giveaways-kick-chat-status.is-success {
+  color: #8fd4a4;
+}
+
+#giveaways-kick-chat-status.is-error {
+  color: #f0a0a0;
 }
 
 .giveaways-keyword-form {

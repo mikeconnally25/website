@@ -573,6 +573,37 @@ async function maybeAnimateWinner(winner, entries, { force = false } = {}) {
   await playCaseReveal(winner, entries.length ? entries : [winner]);
 }
 
+function updateKickChatStatus(data = {}) {
+  const statusEl = document.getElementById("giveaways-kick-chat-status");
+  if (!statusEl || !currentUser?.isAdmin) return;
+
+  if (typeof data.kickChatSubscribed !== "boolean" && !data.kickChatError) {
+    statusEl.textContent = "Checking Kick chat subscription…";
+    statusEl.classList.remove("is-success", "is-error");
+    return;
+  }
+
+  if (data.kickChatError) {
+    statusEl.textContent = `Kick chat error: ${data.kickChatError}`;
+    statusEl.classList.add("is-error");
+    statusEl.classList.remove("is-success");
+    return;
+  }
+
+  if (data.kickChatSubscribed) {
+    const slug = data.kickChannelSlug || "channel";
+    statusEl.textContent = `Listening to Kick chat on ${slug}. Keyword entries come from chat.message.sent.`;
+    statusEl.classList.add("is-success");
+    statusEl.classList.remove("is-error");
+    return;
+  }
+
+  statusEl.textContent =
+    "Kick chat is not subscribed. Open a giveaway or tap Resync so keyword entries can arrive.";
+  statusEl.classList.add("is-error");
+  statusEl.classList.remove("is-success");
+}
+
 function updatePanels() {
   const adminPanel = document.getElementById("giveaways-admin-panel");
   const keywordEditor = document.getElementById("giveaways-keyword-editor");
@@ -604,6 +635,10 @@ function applyStatusData(data) {
 
   if (!giveawayWinner) {
     lastAnimatedWinnerId = null;
+  }
+
+  if (currentUser?.isAdmin) {
+    updateKickChatStatus(data);
   }
 
   return {
@@ -776,12 +811,26 @@ async function saveKeyword(keyword) {
     giveawayWinner = data.winner || null;
   }
   updatePanels();
-  setAdminStatus(
-    giveawayKeyword
-      ? `Keyword saved: ${giveawayKeyword}`
-      : "Keyword cleared.",
-    "success"
-  );
+  if (data.kickChatError) {
+    setAdminStatus(
+      `Keyword saved, but Kick chat may not be subscribed: ${data.kickChatError}`,
+      "error"
+    );
+  } else if (data.open && data.kickChatSubscribed === false) {
+    setAdminStatus(
+      "Keyword saved, but Kick chat is not subscribed yet. Tap Resync Kick chat.",
+      "error"
+    );
+  } else {
+    setAdminStatus(
+      giveawayKeyword
+        ? `Keyword saved: ${giveawayKeyword}`
+        : "Keyword cleared.",
+      "success"
+    );
+  }
+
+  updateKickChatStatus(data);
 }
 
 async function clearEntries() {
@@ -938,6 +987,58 @@ function initClearEntries() {
   });
 }
 
+async function resyncKickChat() {
+  const response = await fetch("/api/kick/subscribe", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({}),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || "Could not resync Kick chat.");
+  }
+
+  updateKickChatStatus({
+    kickChatSubscribed: Boolean(data.kickChatSubscribed ?? data.ok),
+    kickChatError: data.error || data.kickChatError || null,
+    kickChannelSlug: data.kickChannelSlug || data.channelSlug || null,
+  });
+
+  if (data.kickChatSubscribed === false || data.error) {
+    setAdminStatus(
+      data.error || "Kick chat is still not subscribed.",
+      "error"
+    );
+    return data;
+  }
+
+  setAdminStatus("Kick chat resynced. Keyword entries should arrive from chat.", "success");
+  await loadGiveawayStatus();
+  return data;
+}
+
+function initKickResync() {
+  const button = document.getElementById("giveaways-kick-resync");
+  if (!button) return;
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await resyncKickChat();
+    } catch (error) {
+      setAdminStatus(error.message, "error");
+      updateKickChatStatus({
+        kickChatSubscribed: false,
+        kickChatError: error.message,
+      });
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 function initRevealWinner() {
   const button = document.getElementById("giveaways-reveal-btn");
   if (!button) return;
@@ -982,6 +1083,7 @@ initAffiliatesOnlyToggle();
 initSubscribersOnlyToggle();
 initKeywordForm();
 initClearEntries();
+initKickResync();
 initRevealWinner();
 loadGiveawayStatus();
 schedulePolling();
