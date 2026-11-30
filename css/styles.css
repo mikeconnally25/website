@@ -4380,6 +4380,11 @@ button.one-v-one-name:focus-visible {
   gap: 1.35rem;
 }
 
+.giveaways-shell > .back-link {
+  justify-self: start;
+  width: auto;
+}
+
 .giveaways-hero {
   position: relative;
   isolation: isolate;
@@ -4536,6 +4541,10 @@ button.one-v-one-name:focus-visible {
 }
 
 .giveaways-entrants-card {
+  min-height: 0;
+}
+
+.giveaways-entrants-card:has(.giveaways-rolling-viewport:not(.is-hidden)) {
   min-height: 24rem;
 }
 
@@ -4545,6 +4554,13 @@ button.one-v-one-name:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
+}
+
+.giveaways-entrants-meta {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.3;
 }
 
 .giveaways-entrants-total {
@@ -4747,32 +4763,55 @@ button.one-v-one-name:focus-visible {
   grid-template-columns: 2.4rem minmax(0, 1fr);
   gap: 0.75rem;
   align-items: center;
-  padding: 0.65rem 0.75rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 168, 90, 0.1);
+  padding: 0.7rem 0.8rem;
+  border-radius: calc(var(--radius) + 2px);
+  background: linear-gradient(160deg, rgba(20, 27, 36, 0.92), rgba(10, 13, 18, 0.9));
+  border: 1px solid rgba(212, 168, 90, 0.16);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
+.giveaways-entry.is-eligible {
+  border-color: rgba(242, 205, 122, 0.35);
+}
+
 .giveaways-rolling-viewport:not(.is-rolling) .giveaways-entry:hover {
-  border-color: rgba(212, 168, 90, 0.28);
-  background: rgba(212, 168, 90, 0.06);
+  border-color: rgba(242, 205, 122, 0.45);
+  background: linear-gradient(160deg, rgba(24, 33, 44, 0.98), rgba(12, 16, 22, 0.94));
 }
 
 .giveaways-entry-rank {
   color: var(--accent-bright);
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
   text-align: left;
+}
+
+.giveaways-entry-copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .giveaways-entry-user {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.giveaways-entry-badge {
+  color: var(--text-muted);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+}
+
+.giveaways-entry.is-eligible .giveaways-entry-badge {
+  color: var(--accent-bright);
 }
 
 .giveaways-reveal-card {

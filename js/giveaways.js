@@ -184,17 +184,25 @@ function updateSubscribersOnlyLabel() {
 
 function buildEntryItem(entry, index) {
   const item = document.createElement("li");
-  item.className = "giveaways-entry";
+  item.className = `giveaways-entry${entry.eligible ? " is-eligible" : ""}`;
 
   const rank = document.createElement("span");
   rank.className = "giveaways-entry-rank";
   rank.textContent = String(index + 1).padStart(2, "0");
 
+  const copy = document.createElement("span");
+  copy.className = "giveaways-entry-copy";
+
   const user = document.createElement("span");
   user.className = "giveaways-entry-user";
   user.textContent = entry.username || "viewer";
 
-  item.append(rank, user);
+  const badge = document.createElement("span");
+  badge.className = "giveaways-entry-badge";
+  badge.textContent = entry.eligible ? "LIQD linked" : "Entered";
+
+  copy.append(user, badge);
+  item.append(rank, copy);
   return item;
 }
 
@@ -226,19 +234,27 @@ function renderEntries() {
   const viewport = document.getElementById("giveaways-rolling-viewport");
   const entrantsEmpty = document.getElementById("giveaways-entrants-empty");
   const count = document.getElementById("giveaways-count");
+  const eligibleCountEl = document.getElementById("giveaways-eligible-count");
   const empty = document.getElementById("giveaways-empty");
   const openPanel = document.getElementById("giveaways-open");
   const keywordDisplay = document.getElementById("giveaways-keyword-display");
+  const eligibleCount = giveawayEntries.filter((entry) => entry.eligible).length;
 
   if (count) {
     count.textContent = String(giveawayEntries.length);
+  }
+  if (eligibleCountEl) {
+    eligibleCountEl.textContent =
+      giveawayEntries.length > 0
+        ? `${eligibleCount} can win`
+        : "Waiting for entries";
   }
 
   if (keywordDisplay) {
     keywordDisplay.textContent = giveawayKeyword || "keyword";
   }
 
-  empty?.classList.toggle("is-hidden", giveawaysOpen || giveawayEntries.length > 0);
+  empty?.classList.toggle("is-hidden", giveawaysOpen);
   openPanel?.classList.toggle("is-hidden", !giveawaysOpen);
 
   const accessNote = document.getElementById("giveaways-access-note");
@@ -459,8 +475,9 @@ function updateRevealPanel() {
       count.dataset.state = "winner";
       count.textContent = "Winner locked";
     } else if (hasEntries) {
+      const eligible = giveawayEntries.filter((entry) => entry.eligible).length;
       count.dataset.state = "ready";
-      count.textContent = `${giveawayEntries.length} eligible`;
+      count.textContent = `${giveawayEntries.length} in · ${eligible} can win`;
     } else {
       count.dataset.state = "empty";
       count.textContent = "Need entrants";
