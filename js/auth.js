@@ -5,7 +5,9 @@ function getAuthMessage() {
 
   if (!auth) return null;
 
-  if (auth === "created") return "Account created with your Kick login.";
+  if (auth === "created") {
+    return "Account created with Kick. Link your LIQD username to finish signup.";
+  }
   if (auth === "signed-in") return "Signed in with Kick.";
   if (auth === "error") {
     if (message === "Client authentication failed") {
@@ -126,6 +128,29 @@ window.createStakeCopyButton = function createStakeCopyButton(username, classNam
   return bindStakeCopy(button, name);
 };
 
+function isLinkLiqdPage() {
+  return /^\/link-liqd\/?$/.test(window.location.pathname);
+}
+
+function updateStakeLinkCopy({ isNew = false } = {}) {
+  const title = document.getElementById("stake-link-title");
+  const copy = document.getElementById("stake-link-copy");
+  const submit = document.getElementById("stake-link-submit");
+  if (title) {
+    title.textContent = isNew
+      ? "Finish creating your account"
+      : "Link your LIQD username";
+  }
+  if (copy) {
+    copy.innerHTML = isNew
+      ? "Enter the LIQD username you play with to finish signup. We use it for giveaways, leaderboards, and stream rewards. Play on code <strong>CaptainBonk</strong>."
+      : "Enter your LIQD username to finish signing in. We use it for leaderboards, giveaways, and stream games. Play on code <strong>CaptainBonk</strong> for exclusive rewards.";
+  }
+  if (submit) {
+    submit.textContent = isNew ? "Save & continue" : "Link account";
+  }
+}
+
 function ensureStakeLinkModal() {
   if (document.getElementById("stake-link-modal")) {
     return;
@@ -137,9 +162,9 @@ function ensureStakeLinkModal() {
   modal.innerHTML = `
     <div class="stake-link-backdrop" aria-hidden="true"></div>
     <div class="stake-link-dialog" role="dialog" aria-modal="true" aria-labelledby="stake-link-title">
-      <p class="stake-link-eyebrow">Required</p>
+      <p class="stake-link-eyebrow">Required to finish signup</p>
       <h2 class="stake-link-title" id="stake-link-title">Link your LIQD username</h2>
-      <p class="stake-link-copy">
+      <p class="stake-link-copy" id="stake-link-copy">
         Enter your LIQD username to finish signing in. We use it for leaderboards, giveaways, and stream games.
         Play on code <strong>CaptainBonk</strong> for exclusive rewards.
       </p>
@@ -163,6 +188,14 @@ function ensureStakeLinkModal() {
           <button type="submit" class="btn btn-sm btn-primary" id="stake-link-submit">
             Link account
           </button>
+          <a
+            class="btn btn-sm btn-outline"
+            href="https://liqd.com/?invite=CaptainBonk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get LIQD
+          </a>
         </div>
       </form>
     </div>
@@ -188,17 +221,22 @@ function setStakeLinkError(message) {
 
 function hideStakeLinkModal() {
   document.getElementById("stake-link-modal")?.classList.add("is-hidden");
+  document.body.classList.remove("stake-link-open");
   setStakeLinkError("");
 }
 
-function showStakeLinkModal({ forceReset = false } = {}) {
+function showStakeLinkModal({ forceReset = false, isNew = false } = {}) {
+  if (isLinkLiqdPage()) return;
+
   ensureStakeLinkModal();
+  updateStakeLinkCopy({ isNew });
   const modal = document.getElementById("stake-link-modal");
   const input = document.getElementById("stake-link-input");
   const alreadyOpen = Boolean(
     modal && !modal.classList.contains("is-hidden")
   );
   modal?.classList.remove("is-hidden");
+  document.body.classList.add("stake-link-open");
   if (!alreadyOpen) {
     setStakeLinkError("");
   }
@@ -217,12 +255,43 @@ function maybeShowStakeLinkPrompt(user) {
   const params = new URLSearchParams(window.location.search);
   const justAuthed =
     params.get("auth") === "created" || params.get("auth") === "signed-in";
+  const isNew =
+    Boolean(user?.isNew) || params.get("auth") === "created";
 
   // Clear any legacy skip flag from older builds.
   sessionStorage.removeItem("bj21-stake-prompt-dismissed");
 
+  // Dedicated signup page owns the LIQD form.
+  if (isLinkLiqdPage()) {
+    hideStakeLinkModal();
+    return;
+  }
+
   if (!user?.kickUserId || user.stakeUsername) {
     hideStakeLinkModal();
+    return;
+  }
+
+  // After Kick auth, land on the dedicated LIQD link step.
+  if (justAuthed) {
+    const rawPath = `${window.location.pathname}${window.location.search}`;
+    const cleaned = new URL(rawPath, window.location.origin);
+    cleaned.searchParams.delete("auth");
+    cleaned.searchParams.delete("message");
+    const returnTo = `${cleaned.pathname}${cleaned.search}`;
+    const params = new URLSearchParams({
+      auth: isNew ? "created" : "signed-in",
+    });
+    if (
+      returnTo &&
+      returnTo !== "/" &&
+      returnTo !== "/link-liqd" &&
+      returnTo !== "/link-liqd/" &&
+      !returnTo.startsWith("/link-liqd")
+    ) {
+      params.set("returnTo", returnTo);
+    }
+    window.location.replace(`/link-liqd/?${params.toString()}`);
     return;
   }
 
@@ -231,7 +300,7 @@ function maybeShowStakeLinkPrompt(user) {
     return;
   }
 
-  showStakeLinkModal({ forceReset: justAuthed });
+  showStakeLinkModal({ forceReset: false, isNew: Boolean(user?.isNew) });
 }
 
 async function submitStakeLink() {
@@ -388,7 +457,7 @@ function initStakeBadge() {
   badge.addEventListener("click", async () => {
     const name = String(currentAuthUser?.stakeUsername || "").trim();
     if (!name) {
-      showStakeLinkModal({ forceReset: false });
+      window.location.assign("/link-liqd/");
       return;
     }
 
@@ -621,5 +690,9 @@ function initAuth() {
 
   loadAuthState();
 }
+
+window.getCurrentAuthUser = function getCurrentAuthUser() {
+  return currentAuthUser;
+};
 
 initAuth();

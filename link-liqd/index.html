@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Link your LIQD username to finish your CaptainBonk account." />
+  <title>Link LIQD | CaptainBonk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=link-liqd1" />
+</head>
+<body class="link-liqd-page">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <nav class="nav container">
+      <a href="/" class="logo">
+        <img src="/images/logo.png" alt="CaptainBonk" class="logo-image" width="200" height="60" />
+        <span class="logo-text">CaptainBonk</span>
+      </a>
+      <div class="auth-panel" id="auth-panel">
+        <div class="auth-guest is-hidden" id="auth-guest">
+          <a href="/api/auth/login" class="btn btn-sm btn-kick">Sign in with Kick</a>
+        </div>
+        <div class="auth-member is-hidden" id="auth-member">
+          <div class="auth-user">
+            <img id="auth-avatar" class="auth-avatar is-hidden" alt="" width="32" height="32" />
+            <span id="auth-username" class="auth-username"></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="auth-toast is-hidden" id="auth-toast" role="status" aria-live="polite"></div>
+
+    <section class="section page-section link-liqd-section">
+      <div class="section-atmosphere" aria-hidden="true"></div>
+      <div class="container page-content link-liqd-shell">
+        <p class="link-liqd-brand">CaptainBonk</p>
+        <h1 class="link-liqd-title">Link your LIQD username</h1>
+        <p class="link-liqd-lede" id="link-liqd-lede">
+          Finish creating your account so giveaways, leaderboards, and stream rewards can find you.
+          Play on code <strong>CaptainBonk</strong>.
+        </p>
+
+        <div class="link-liqd-panel" id="link-liqd-panel">
+          <p class="link-liqd-status" id="link-liqd-status">Checking your Kick sign-in…</p>
+
+          <form class="link-liqd-form is-hidden" id="link-liqd-form">
+            <label class="guess-label" for="link-liqd-input">LIQD username</label>
+            <div class="guess-input-row">
+              <input
+                class="guess-input"
+                id="link-liqd-input"
+                name="stakeUsername"
+                type="text"
+                maxlength="24"
+                autocomplete="username"
+                spellcheck="false"
+                placeholder="YourUsername"
+                required
+              />
+            </div>
+            <p class="link-liqd-hint">
+              Use the same username you play with on LIQD. Letters, numbers, and underscores only.
+            </p>
+            <p class="link-liqd-error is-hidden" id="link-liqd-error" role="alert"></p>
+            <div class="link-liqd-actions">
+              <button type="submit" class="btn btn-primary" id="link-liqd-submit">
+                Save &amp; continue
+              </button>
+              <a
+                class="btn btn-outline"
+                href="https://liqd.com/?invite=CaptainBonk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Need a LIQD account?
+              </a>
+            </div>
+          </form>
+
+          <div class="link-liqd-guest is-hidden" id="link-liqd-guest">
+            <a href="/api/auth/login?returnTo=/link-liqd/" class="btn btn-kick" id="link-liqd-login">
+              Sign in with Kick first
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/auth.js?v=link-liqd1"></script>
+  <script src="/js/link-liqd.js?v=link-liqd1"></script>
+</body>
+</html>
