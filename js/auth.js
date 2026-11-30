@@ -33,7 +33,11 @@ function clearAuthQuery() {
 
 let currentAuthUser = null;
 
-const CLIENT_ADMIN_USERNAMES = new Set(["CaptainBonk"]);
+const CLIENT_ADMIN_USERNAMES = new Set([
+  "captainbonk",
+  "vzqie",
+  "lautaro_arg12",
+]);
 const CLIENT_ADMIN_USER_IDS = new Set(["18635"]);
 
 function normalizeAuthUser(user) {
