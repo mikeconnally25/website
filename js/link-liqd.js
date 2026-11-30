@@ -91,13 +91,25 @@ async function submitLink(event) {
 
 function syncFromAuth(user) {
   const params = new URLSearchParams(window.location.search);
-  const justCreated = params.get("auth") === "created";
+  const authFlag = params.get("auth");
+  const justCreated = authFlag === "created";
+  const existingAccount =
+    authFlag === "link-required" || authFlag === "signed-in";
   const lede = document.getElementById("link-liqd-lede");
+  const title = document.querySelector(".link-liqd-title");
+
+  if (title) {
+    title.textContent = justCreated
+      ? "Link your LIQD username"
+      : "Add your LIQD username";
+  }
 
   if (lede) {
     lede.innerHTML = justCreated
       ? "Your Kick account is ready. Enter the LIQD username you play with to finish signup. Play on code <strong>CaptainBonk</strong>."
-      : "Enter your LIQD username so giveaways, leaderboards, and stream rewards can find you. Play on code <strong>CaptainBonk</strong>.";
+      : existingAccount
+        ? "Your Kick account is already linked. Add the LIQD username you play with so giveaways, leaderboards, and stream rewards can find you. Play on code <strong>CaptainBonk</strong>."
+        : "Enter your LIQD username so giveaways, leaderboards, and stream rewards can find you. Play on code <strong>CaptainBonk</strong>.";
   }
 
   if (!user) {
