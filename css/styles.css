@@ -16317,3 +16317,69 @@ button.one-v-one-name:focus-visible {
 @media (max-width: 640px) {
   .logo-image { height: 40px; max-width: min(180px, 58vw); }
 }
+
+/* —— Chat Calls —— */
+.chat-calls-shell {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.chat-calls-spotlight {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .chat-calls-spotlight {
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.85fr);
+    align-items: start;
+  }
+}
+
+.chat-calls-queue-card,
+.chat-calls-pick-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.chat-calls-list-wrap {
+  max-height: min(52vh, 28rem);
+  margin-top: 0.85rem;
+}
+
+.chat-calls-pick-copy {
+  margin: 0.35rem 0 1rem;
+}
+
+.chat-calls-pick-btn {
+  width: 100%;
+  min-height: 3rem;
+  font-size: 1.05rem;
+}
+
+.chat-calls-pick-result {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(232, 197, 107, 0.12);
+  border: 1px solid rgba(232, 197, 107, 0.28);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.chat-calls-pick-result.is-hidden {
+  display: none;
+}
+
+.chat-calls-page .requests-hub-command-code + .requests-hub-command-note {
+  flex: 1;
+}
+
+.chat-calls-hero code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  padding: 0.08em 0.35em;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}

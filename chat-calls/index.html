@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chat Calls — Kick viewers request slots and CaptainBonk picks one at random." />
+  <title>Chat Calls | CaptainBonk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=chat-calls1" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <nav class="nav container">
+      <a href="/" class="logo">
+        <img src="/images/logo.png" alt="CaptainBonk" class="logo-image" width="200" height="60" />
+        <span class="logo-text">CaptainBonk</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="/#watch">Watch</a></li>
+        <li class="is-hidden" id="admin-nav-commands">
+          <a href="/commands/">Commands</a>
+        </li>
+        <li><a href="/#menu">Menu</a></li>
+        <li><a href="/#house-games">House Games</a></li>
+        <li><a href="/#links">Links</a></li>
+        <li class="is-hidden" id="admin-nav-accounts">
+          <a href="/accounts/">Accounts</a>
+        </li>
+        <li>
+          <div class="auth-panel" id="auth-panel">
+            <div class="auth-guest" id="auth-guest">
+              <a href="/api/auth/login" class="btn btn-sm btn-kick">Sign in with Kick</a>
+            </div>
+            <div class="auth-member is-hidden" id="auth-member">
+              <div class="auth-user">
+                <img id="auth-avatar" class="auth-avatar is-hidden" alt="" width="32" height="32" />
+                <span id="auth-username" class="auth-username"></span>
+                <span id="auth-admin-badge" class="auth-admin-badge is-hidden">Admin</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" id="auth-logout">Sign out</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="auth-toast is-hidden" id="auth-toast" role="status" aria-live="polite"></div>
+
+    <section class="section page-section chat-calls-page">
+      <div class="container page-content chat-calls-shell">
+        <a href="/#menu" class="back-link">← Back to menu</a>
+
+        <div class="giveaways-hero chat-calls-hero">
+          <div class="giveaways-hero-copy">
+            <p class="giveaways-hero-brand">CaptainBonk</p>
+            <h1 class="giveaways-hero-title">Chat Calls</h1>
+            <p class="giveaways-hero-subtitle">
+              Kick viewers request slots with <code>!r</code> / <code>!s</code>. Pick one at random when the queue is full.
+            </p>
+          </div>
+        </div>
+
+        <div class="chat-calls-spotlight">
+          <div class="requests-hub bj21-panel chat-calls-queue-card" id="slot-requests-panel">
+            <span class="bj21-panel-glow" aria-hidden="true"></span>
+            <div class="requests-hub-header">
+              <div>
+                <p class="section-eyebrow">Live queue</p>
+                <h2 class="requests-hub-title">Requested slots</h2>
+              </div>
+              <div class="requests-hub-meta">
+                <span class="requests-hub-count" id="slot-requests-count">0 requests</span>
+                <span class="requests-hub-status requests-hub-status--closed" id="requests-panel-status">
+                  Requests closed
+                </span>
+              </div>
+            </div>
+
+            <div class="requests-hub-command">
+              <div class="requests-hub-command-row">
+                <code class="requests-hub-command-code">!r</code>
+                <p class="requests-hub-command-note">
+                  Type <strong>!r slot name</strong> or <strong>!s slot name</strong> in Kick chat · up to
+                  <strong>3</strong> each · playable games on
+                  <a href="https://liqd.com" target="_blank" rel="noopener noreferrer">LIQD</a>
+                </p>
+              </div>
+              <p class="requests-hub-aff-note is-hidden" id="slot-request-access-note"></p>
+            </div>
+
+            <div class="requests-hub-notice is-hidden" id="slot-request-closed">
+              <p>Requests are closed right now. Check back when the stream turns Chat Calls on.</p>
+            </div>
+
+            <div class="requests-hub-notice is-hidden" id="slot-request-guest">
+              <p>Sign in with Kick to request here, or type <strong>!s &lt;slot&gt;</strong> in chat.</p>
+              <a href="/api/auth/login" class="btn btn-primary btn-sm">Sign in with Kick</a>
+            </div>
+
+            <div class="requests-hub-form is-hidden" id="slot-request-panel">
+              <p class="requests-hub-form-text">Or submit a request on the site:</p>
+              <form class="slot-request-form" id="slot-request-form">
+                <label class="guess-label" for="slot-request-select">Slot</label>
+                <select class="slot-request-select" id="slot-request-select" required>
+                  <option value="">Choose a slot...</option>
+                </select>
+                <button type="submit" class="btn btn-primary" id="slot-request-submit">
+                  Submit request
+                </button>
+                <p class="requests-hub-limit is-hidden" id="slot-request-limit-note"></p>
+                <p class="guess-status is-hidden" id="slot-request-status" role="status" aria-live="polite"></p>
+              </form>
+              <p class="requests-hub-catalog" id="slot-catalog-count">Loading slots...</p>
+            </div>
+
+            <div class="requests-hub-list-wrap chat-calls-list-wrap">
+              <p class="requests-hub-empty" id="slot-requests-empty">No slot requests yet.</p>
+              <ul class="slot-requests-list is-hidden" id="slot-requests-list"></ul>
+            </div>
+          </div>
+
+          <div class="bj21-panel chat-calls-pick-card">
+            <span class="bj21-panel-glow" aria-hidden="true"></span>
+            <div class="requests-hub-header">
+              <div>
+                <p class="section-eyebrow">Random select</p>
+                <h2 class="requests-hub-title">Pick a call</h2>
+              </div>
+              <span class="requests-hub-count" id="chat-calls-pick-pool">Need requests</span>
+            </div>
+            <p class="admin-panel-text chat-calls-pick-copy">
+              Rolls through the live queue and lands on one requested slot at random.
+            </p>
+            <button type="button" class="btn btn-primary chat-calls-pick-btn" id="slot-requests-pick" disabled>
+              Pick random
+            </button>
+            <p class="requests-hub-pick-result chat-calls-pick-result is-hidden" id="slot-requests-pick-result" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="admin-panel giveaways-admin is-hidden" id="chat-calls-admin-panel">
+          <div class="giveaways-admin-top">
+            <div>
+              <p class="admin-panel-label">Chat Calls</p>
+              <p class="admin-panel-text" id="slot-requests-toggle-status">
+                Slot requests are closed
+              </p>
+            </div>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                id="slot-requests-toggle"
+                aria-labelledby="slot-requests-toggle-status"
+              />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="giveaways-admin-top giveaways-admin-aff">
+            <div>
+              <p class="admin-panel-label">AFF only</p>
+              <p class="admin-panel-text" id="slot-requests-aff-status">
+                Affiliate restriction off
+              </p>
+            </div>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                id="slot-requests-aff-toggle"
+                aria-labelledby="slot-requests-aff-status"
+              />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="giveaways-admin-top giveaways-admin-aff">
+            <div>
+              <p class="admin-panel-label">SUB only</p>
+              <p class="admin-panel-text" id="slot-requests-sub-status">
+                Subscriber restriction off
+              </p>
+            </div>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                id="slot-requests-sub-toggle"
+                aria-labelledby="slot-requests-sub-status"
+              />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="giveaways-admin-grid">
+            <div class="giveaways-admin-block giveaways-admin-tools">
+              <p class="guess-label">Queue</p>
+              <p class="admin-panel-text">Wipe the call list before the next round.</p>
+              <button type="button" class="btn btn-sm btn-outline" id="slot-requests-clear">
+                Clear requests
+              </button>
+            </div>
+            <div class="giveaways-admin-block giveaways-admin-kick">
+              <p class="guess-label">Kick chat</p>
+              <p class="admin-panel-text" id="kick-chat-status">
+                Checking Kick chat subscription…
+              </p>
+              <p class="requests-hub-kick-meta" id="kick-bot-status"></p>
+              <div class="requests-hub-kick-actions">
+                <a href="/api/kick/bot/login" class="btn btn-sm btn-kick" id="kick-bot-connect">
+                  Connect chat bot
+                </a>
+                <button type="button" class="btn btn-sm btn-primary" id="kick-chat-subscribe">
+                  Enable !s in chat
+                </button>
+                <button type="button" class="btn btn-sm btn-outline" id="kick-test-command">
+                  Test queue
+                </button>
+              </div>
+              <p class="requests-hub-kick-meta is-hidden" id="kick-webhook-log"></p>
+            </div>
+          </div>
+
+          <p class="guess-status is-hidden" id="chat-calls-admin-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">CaptainBonk</span>
+        <p>Gambling entertainment stream. 18+ only.</p>
+      </div>
+      <p class="disclaimer">
+        Gambling can be addictive. Please play responsibly. This channel is for entertainment purposes only.
+        If you or someone you know has a gambling problem, call <strong>1-800-GAMBLER</strong> or visit
+        <a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">BeGambleAware.org</a>.
+      </p>
+      <p class="copyright">&copy; <span id="year"></span> CaptainBonk. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=menu-sitewide2"></script>
+  <script src="/js/auth.js?v=admin-lautaro1"></script>
+  <script src="/js/chat-calls.js?v=chat-calls1"></script>
+</body>
+</html>
