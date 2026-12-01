@@ -507,5 +507,5 @@ app.listen(PORT, () => {
   console.log(`CaptainBonk site running at http://localhost:${PORT}`);
   console.log(`Kick redirect URI: ${process.env.KICK_REDIRECT_URI || `http://localhost:${PORT}/api/auth/callback`}`);
   startLocalChatPromoScheduler();
-  console.log("Kick chat promo: combined message every 10m");
+  console.log("Kick chat promo: LIQD signup every 10m while live");
 });
