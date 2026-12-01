@@ -69,6 +69,9 @@ import {
   handleUserAffGrant,
   handleAffiliateRosterGet,
   handleAffiliateRosterSave,
+  handleAffiliateRosterSyncToken,
+  handleAffiliateRosterSyncStatus,
+  handleAffiliateRosterImportSync,
   handleUserBan,
   handleUserRemove,
   handleUserSetStake,
@@ -279,6 +282,18 @@ app.get("/api/users/affiliate-roster", (req, res) =>
 );
 app.post("/api/users/affiliate-roster", (req, res) =>
   handleAffiliateRosterSave(req, res)
+);
+app.post("/api/users/affiliate-roster/sync-token", (req, res) =>
+  handleAffiliateRosterSyncToken(req, res)
+);
+app.get("/api/users/affiliate-roster/sync-status", (req, res) =>
+  handleAffiliateRosterSyncStatus(req, res)
+);
+app.post("/api/users/affiliate-roster/import-sync", (req, res) =>
+  handleAffiliateRosterImportSync(req, res)
+);
+app.options("/api/users/affiliate-roster/import-sync", (req, res) =>
+  handleAffiliateRosterImportSync(req, res)
 );
 app.post("/api/users/ban", (req, res) => handleUserBan(req, res));
 app.post("/api/users/remove", (req, res) => handleUserRemove(req, res));

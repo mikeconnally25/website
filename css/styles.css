@@ -4104,6 +4104,18 @@ button.one-v-one-name:focus-visible {
   background: rgba(255, 179, 71, 0.06);
 }
 
+.accounts-aff-sync-box {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 179, 71, 0.18);
+}
+
+.accounts-aff-sync-box.is-hidden {
+  display: none;
+}
+
 .accounts-alts-header {
   display: flex;
   align-items: flex-start;

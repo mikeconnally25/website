@@ -65,9 +65,10 @@ AFF badges and auto-verify no longer use the old Stake Google Sheet. They look u
 
 Configure one of:
 
-1. **Admin paste** — Accounts page → LIQD AFF roster (saved in Redis).
-2. **Remote URL** — set `AFFILIATE_ROSTER_URL` to a public Google Sheet gviz URL or a JSON username list.
-3. **Sheet id** — `AFFILIATE_SHEET_ID` + optional `AFFILIATE_SHEET_GID`.
+1. **Sync from LIQD** — Accounts page → **Sync from LIQD** (opens the Affiliates dashboard, paste the console script while logged in).
+2. **Admin paste** — Accounts page → LIQD AFF roster (saved in Redis).
+3. **Remote URL** — set `AFFILIATE_ROSTER_URL` to a public Google Sheet gviz URL or a JSON username list.
+4. **Sheet id** — `AFFILIATE_SHEET_ID` + optional `AFFILIATE_SHEET_GID`.
 
 Optional overrides: `AFFILIATE_SITE=liqd`, `AFFILIATE_CODE=CaptainBonk`. Weekly raffle wager sheets use `AFFILIATE_RAFFLE_ROSTER_URL` / `AFFILIATE_RAFFLE_SHEET_GID` (no hardcoded Stake sheet).
 

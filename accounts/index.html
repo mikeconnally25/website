@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=menu-sitewide2" />
+  <link rel="stylesheet" href="/css/styles.css?v=affsync1" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -107,11 +107,11 @@
                 <p class="accounts-eyebrow">Affiliates</p>
                 <h3 class="accounts-alts-title" id="affiliate-roster-title">LIQD AFF roster</h3>
                 <p class="accounts-alts-copy">
-                  Replaces the old affiliate sheet. Paste LIQD usernames on code
+                  Sync from your LIQD Affiliates dashboard, or paste usernames on code
                   <strong id="affiliate-roster-code">CaptainBonk</strong>
-                  (one per line), or set
+                  (one per line). You can also set
                   <code>AFFILIATE_ROSTER_URL</code> /
-                  <code>AFFILIATE_SHEET_ID</code> in Vercel to pull from your new sheet.
+                  <code>AFFILIATE_SHEET_ID</code> in Vercel.
                 </p>
               </div>
               <span class="accounts-count-pill" id="affiliate-roster-count">0 usernames</span>
@@ -125,13 +125,30 @@
               placeholder="one LIQD username per line"
             ></textarea>
             <div class="accounts-search-row" style="margin-top: 0.75rem;">
-              <button type="button" class="btn btn-sm btn-primary" id="affiliate-roster-save">
+              <button type="button" class="btn btn-sm btn-primary" id="affiliate-roster-sync-liqd">
+                Sync from LIQD
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" id="affiliate-roster-save">
                 Save AFF roster
               </button>
               <button type="button" class="btn btn-sm btn-outline" id="affiliate-roster-refresh">
                 Refresh
               </button>
               <p class="accounts-search-hint" id="affiliate-roster-meta"></p>
+            </div>
+            <div class="accounts-aff-sync-box is-hidden" id="affiliate-roster-sync-box">
+              <p class="accounts-search-hint" id="affiliate-roster-sync-status"></p>
+              <label class="guess-label" for="affiliate-roster-sync-script">LIQD console script</label>
+              <textarea
+                class="guess-input"
+                id="affiliate-roster-sync-script"
+                rows="5"
+                readonly
+                spellcheck="false"
+              ></textarea>
+              <button type="button" class="btn btn-sm btn-outline" id="affiliate-roster-sync-copy">
+                Copy script
+              </button>
             </div>
           </section>
 
@@ -223,6 +240,6 @@
 
   <script src="/js/main.js?v=menu-sitewide2"></script>
   <script src="/js/auth.js?v=admin-lautaro1"></script>
-  <script src="/js/accounts.js?v=affroster1"></script>
+  <script src="/js/accounts.js?v=affsync1"></script>
 </body>
 </html>
