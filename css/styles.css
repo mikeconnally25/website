@@ -16383,3 +16383,14 @@ button.one-v-one-name:focus-visible {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
 }
+
+.requests-hub-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.requests-hub-title-link:hover,
+.requests-hub-title-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
