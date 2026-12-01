@@ -243,6 +243,7 @@ function ensureMenuSubnav() {
     {
       label: "Play",
       items: [
+        ["/chat-calls/", "Chat Calls", "Kick !r / !s picks"],
         ["/bonus-hunt/", "Bonus Hunt", "Track the hunt"],
         ["/average-x/", "Average X", "Spin averages"],
         ["/guess-the-balance/", "Guess Balance", "Call the end bank"],
