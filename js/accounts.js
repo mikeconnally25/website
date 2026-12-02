@@ -941,10 +941,21 @@ async function saveAffiliateRoster() {
       throw new Error(data.error || "Could not save AFF roster.");
     }
     paintAffiliateRoster(data);
+    await loadAccounts();
+    const badgeNote =
+      typeof data.badgesUpdated === "number" && data.badgesUpdated > 0
+        ? ` Updated AFF on ${data.badgesUpdated} linked account${
+            data.badgesUpdated === 1 ? "" : "s"
+          }.`
+        : data.badgesOnRoster
+          ? ` ${data.badgesOnRoster} linked account${
+              data.badgesOnRoster === 1 ? "" : "s"
+            } already matched the roster.`
+          : "";
     setAccountsStatus(
       `Saved ${data.count || 0} LIQD AFF usernames for code ${
         data.affiliateCode || "CaptainBonk"
-      }.`,
+      }.${badgeNote}`,
       "success"
     );
   } catch (error) {
@@ -1681,9 +1692,16 @@ function ensureAffiliateSyncMessageListener() {
         }
 
         await loadAffiliateRoster();
+        await loadAccounts();
         hideAffiliateSyncScript();
+        const badgeNote =
+          typeof result.badgesUpdated === "number" && result.badgesUpdated > 0
+            ? ` AFF granted to ${result.badgesUpdated} linked account${
+                result.badgesUpdated === 1 ? "" : "s"
+              }.`
+            : "";
         setAccountsStatus(
-          `Synced ${result.count || data.usernames.length} LIQD affiliate usernames.`,
+          `Synced ${result.count || data.usernames.length} LIQD affiliate usernames.${badgeNote}`,
           "success"
         );
 
@@ -1699,6 +1717,7 @@ function ensureAffiliateSyncMessageListener() {
         resolveAffiliateSyncCompletion(data.token, {
           complete: true,
           count: result.count || data.usernames.length,
+          badgesUpdated: result.badgesUpdated || 0,
         });
       } catch (error) {
         // Ack failure only — let the LIQD script fall back to direct fetch.
@@ -1770,10 +1789,18 @@ async function startLiqdAffiliateSync() {
   }
 
   await loadAffiliateRoster();
+  await loadAccounts();
   hideAffiliateSyncScript();
   const count = Number(status.count) || 0;
+  const badgesUpdated = Number(status.badgesUpdated) || 0;
+  const badgeNote =
+    badgesUpdated > 0
+      ? ` AFF granted to ${badgesUpdated} linked account${
+          badgesUpdated === 1 ? "" : "s"
+        }.`
+      : "";
   setAccountsStatus(
-    `Synced ${count} LIQD affiliate username${count === 1 ? "" : "s"} from the Affiliates dashboard.`,
+    `Synced ${count} LIQD affiliate username${count === 1 ? "" : "s"} from the Affiliates dashboard.${badgeNote}`,
     "success"
   );
 }
@@ -1836,6 +1863,7 @@ async function clearAffiliateRoster() {
     throw new Error(data.error || "Could not clear AFF roster.");
   }
   paintAffiliateRoster(data);
+  await loadAccounts();
   setAccountsStatus("AFF roster cleared. Paste usernames to rebuild it.", "success");
 }
 
