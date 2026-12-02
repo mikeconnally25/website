@@ -1051,8 +1051,16 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     "account", "accounts", "referrals", "referral", "campaign", "campaigns",
     "total", "active", "inactive", "deposit", "deposits", "ngr", "ftd",
     "visits", "click", "clicks", "home", "casino", "slots", "live", "null",
-    "undefined", "true", "false", "usd", "eur", "btc", "eth", "bonus",
-    "email", "country", "status", "date", "registered", "registration",
+    "undefined", "true", "false", "bonus", "email", "country", "status",
+    "date", "registered", "registration", "currency", "currencies", "crypto",
+    "wallet", "balance", "balances", "fiat", "token", "tokens", "coin",
+    "coins", "asset", "assets", "cash", "money", "credit", "debit", "visa",
+    "mastercard", "usd", "eur", "gbp", "cad", "aud", "jpy", "cny", "inr",
+    "brl", "mxn", "rub", "try", "pln", "sek", "nok", "dkk", "chf", "nzd",
+    "zar", "btc", "xbt", "eth", "ltc", "bch", "xrp", "xlm", "ada", "dot",
+    "sol", "trx", "doge", "shib", "matic", "polygon", "avax", "link", "uni",
+    "atom", "near", "apt", "arb", "op", "ton", "sui", "pepe", "usdt", "usdc",
+    "busd", "dai", "tusd", "usdd", "fdusd", "pyusd", "bnb", "wbtc", "steth",
   ]);
 
   const looksLikeUsername = (value) => {
@@ -1060,16 +1068,20 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     if (!/^[A-Za-z0-9_]{3,24}$/.test(name)) return false;
     if (BLOCKED.has(name.toLowerCase())) return false;
     if (/^\\d+$/.test(name)) return false;
+    // SoftSwiss currency tickers are usually short ALL-CAPS codes.
+    if (/^[A-Z]{2,6}$/.test(name) && name === name.toUpperCase()) return false;
     return true;
   };
 
+  // Strict account-username keys only — never currency "name"/"code"/"player".
   const STRING_USERNAME_KEYS = new Set([
     "username", "user_name", "userName", "nick", "nickname", "login",
     "player_name", "playerName", "player_username", "playerUsername",
     "referred_username", "referredUsername", "referral_username",
     "referralUsername", "account_username", "accountUsername",
-    "player", "user", "name",
   ]);
+
+  const SKIP_OBJECT_KEYS = /^(currenc|crypto|wallet|balance|payment|asset|coin|ticker|code|symbol)/i;
 
   const collectUsernamesFromJson = (value, out, depth = 0) => {
     if (depth > 14 || value == null) return;
@@ -1079,13 +1091,12 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     }
     if (typeof value !== "object") return;
     for (const [key, child] of Object.entries(value)) {
+      if (SKIP_OBJECT_KEYS.test(key)) continue;
       if (
         STRING_USERNAME_KEYS.has(key) &&
         typeof child === "string" &&
         looksLikeUsername(child)
       ) {
-        // Skip generic display "name" unless it looks like a handle (no spaces).
-        if (key === "name" && /\\s/.test(child)) continue;
         out.add(child.trim());
       } else if (child && typeof child === "object") {
         collectUsernamesFromJson(child, out, depth + 1);
@@ -1200,12 +1211,18 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     const urls = entries
       .map((entry) => String(entry.name || ""))
       .filter((url) =>
-        /affiliate|affil|referral|player|partner|report|statistic|campaign|user|graphql/i.test(
+        /affiliate|affil|referral|referred|partner\\/players|reports?\\/players|client\\/players/i.test(
           url
         )
       )
+      .filter(
+        (url) =>
+          !/currenc|crypto|wallet|balance|payment|cashier|deposit|withdraw|game|slot|catalog/i.test(
+            url
+          )
+      )
       .filter((url, index, list) => list.indexOf(url) === index)
-      .slice(0, 50);
+      .slice(0, 40);
 
     for (const url of urls) {
       try {
@@ -1220,28 +1237,29 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     }
   };
 
+  const headerLooksLikeUsername = (text) =>
+    /^(user\\s*name|username|player\\s*name|account|nick(name)?|login)$/i.test(
+      String(text || "").trim()
+    );
+
   const collectFromUsernameColumns = (out) => {
     const tables = [...document.querySelectorAll("table,[role='table']")];
     for (const table of tables) {
       const rows = [...table.querySelectorAll("tr,[role='row']")];
       if (rows.length < 2) continue;
-      const sampleRows = rows.slice(0, Math.min(rows.length, 40));
-      const colCount = Math.max(
-        ...sampleRows.map((row) => row.children.length),
-        0
+      const headerRow = rows[0];
+      const headers = [...headerRow.children].map((cell) =>
+        String(cell.textContent || "").trim()
       );
-      for (let col = 0; col < colCount; col += 1) {
-        const values = sampleRows
-          .map((row) => String(row.children[col]?.textContent || "").trim())
-          .filter(Boolean);
-        if (values.length < 2) continue;
-        const usernameHits = values.filter(looksLikeUsername).length;
-        const headerish = /user\\s*name|username|player|account|nick|login/i.test(
-          values[0] || ""
-        );
-        const ratio = usernameHits / Math.max(values.length, 1);
-        if (!(headerish || ratio >= 0.45)) continue;
-        for (const row of rows) {
+      const usernameCols = [];
+      headers.forEach((header, index) => {
+        if (headerLooksLikeUsername(header)) usernameCols.push(index);
+      });
+      // Only scrape columns that are explicitly labeled as usernames —
+      // never guess from cell content (that pulled BTC/ETH/USDT before).
+      if (!usernameCols.length) continue;
+      for (const col of usernameCols) {
+        for (const row of rows.slice(1)) {
           const text = String(row.children[col]?.textContent || "").trim();
           if (looksLikeUsername(text)) out.add(text);
         }
@@ -1251,12 +1269,11 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
 
   const collectFromDomHints = (out) => {
     for (const el of document.querySelectorAll(
-      "[data-username],[data-user-name],[data-player],[data-nick],[data-nickname]"
+      "[data-username],[data-user-name],[data-nick],[data-nickname]"
     )) {
       for (const attr of [
         "data-username",
         "data-user-name",
-        "data-player",
         "data-nick",
         "data-nickname",
       ]) {
@@ -1264,14 +1281,13 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
         if (looksLikeUsername(value)) out.add(value.trim());
       }
     }
+    // Profile URL path segments only — do not scrape arbitrary link text.
     for (const link of document.querySelectorAll("a[href]")) {
       const href = String(link.getAttribute("href") || "");
       const match = href.match(
         /\\/(?:user|player|profile|users|players)\\/([A-Za-z0-9_]{3,24})(?:\\/|$|\\?)/i
       );
       if (match && looksLikeUsername(match[1])) out.add(match[1]);
-      const text = String(link.textContent || "").trim();
-      if (looksLikeUsername(text)) out.add(text);
     }
   };
 
@@ -1646,10 +1662,30 @@ async function pasteAffiliateUsernamesFromClipboard() {
     .split(/[\n,]+/)
     .map((value) => value.trim())
     .filter(Boolean);
+  const blockedPaste = new Set([
+    "btc",
+    "eth",
+    "usdt",
+    "usdc",
+    "sol",
+    "ltc",
+    "xrp",
+    "doge",
+    "bnb",
+    "usd",
+    "eur",
+    "liqd",
+    "captainbonk",
+  ]);
   const incoming = String(text || "")
     .split(/[\s,;|\t]+/)
     .map((value) => value.trim())
-    .filter((value) => /^[A-Za-z0-9_]{3,24}$/.test(value));
+    .filter((value) => {
+      if (!/^[A-Za-z0-9_]{3,24}$/.test(value)) return false;
+      if (blockedPaste.has(value.toLowerCase())) return false;
+      if (/^[A-Z]{2,6}$/.test(value) && value === value.toUpperCase()) return false;
+      return true;
+    });
 
   if (!incoming.length) {
     throw new Error(
