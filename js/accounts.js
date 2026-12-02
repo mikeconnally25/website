@@ -1778,23 +1778,7 @@ async function startLiqdAffiliateSync() {
   );
 }
 
-async function pasteAffiliateUsernamesFromClipboard() {
-  let text = "";
-  try {
-    text = await navigator.clipboard.readText();
-  } catch {
-    throw new Error(
-      "Could not read clipboard. Paste usernames into the AFF roster box and click Save."
-    );
-  }
-
-  const area = document.getElementById("affiliate-roster-text");
-  if (!area) throw new Error("AFF roster box not found.");
-
-  const existing = String(area.value || "")
-    .split(/[\n,]+/)
-    .map((value) => value.trim())
-    .filter(Boolean);
+function filterAffiliateUsernameList(values) {
   const blockedPaste = new Set([
     "btc",
     "eth",
@@ -1809,16 +1793,68 @@ async function pasteAffiliateUsernamesFromClipboard() {
     "eur",
     "liqd",
     "captainbonk",
+    "admin",
+    "username",
+    "player",
+    "affiliate",
   ]);
-  const incoming = String(text || "")
-    .split(/[\s,;|\t]+/)
-    .map((value) => value.trim())
-    .filter((value) => {
-      if (!/^[A-Za-z0-9_]{3,24}$/.test(value)) return false;
-      if (blockedPaste.has(value.toLowerCase())) return false;
-      if (/^[A-Z]{2,6}$/.test(value) && value === value.toUpperCase()) return false;
-      return true;
-    });
+  const seen = new Set();
+  const out = [];
+  for (const raw of values) {
+    const value = String(raw || "").trim();
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(value)) continue;
+    if (blockedPaste.has(value.toLowerCase())) continue;
+    if (/^[A-Z]{2,6}$/.test(value) && value === value.toUpperCase()) continue;
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(value);
+  }
+  return out;
+}
+
+async function clearAffiliateRoster() {
+  const area = document.getElementById("affiliate-roster-text");
+  if (!area) throw new Error("AFF roster box not found.");
+  if (
+    !window.confirm(
+      "Clear the entire LIQD AFF roster? You can paste a fresh username list afterward."
+    )
+  ) {
+    return;
+  }
+  area.value = "";
+  hideAffiliateSyncScript();
+  const response = await fetch("/api/users/affiliate-roster", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ usernames: [], source: "manual-clear" }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || "Could not clear AFF roster.");
+  }
+  paintAffiliateRoster(data);
+  setAccountsStatus("AFF roster cleared. Paste usernames to rebuild it.", "success");
+}
+
+async function pasteAffiliateUsernamesFromClipboard() {
+  let text = "";
+  try {
+    text = await navigator.clipboard.readText();
+  } catch {
+    throw new Error(
+      "Could not read clipboard. Paste usernames into the AFF roster box and click Save."
+    );
+  }
+
+  const area = document.getElementById("affiliate-roster-text");
+  if (!area) throw new Error("AFF roster box not found.");
+
+  const incoming = filterAffiliateUsernameList(
+    String(text || "").split(/[\s,;|\t]+/)
+  );
 
   if (!incoming.length) {
     throw new Error(
@@ -1826,16 +1862,8 @@ async function pasteAffiliateUsernamesFromClipboard() {
     );
   }
 
-  const seen = new Set(existing.map((value) => value.toLowerCase()));
-  const merged = [...existing];
-  for (const name of incoming) {
-    const key = name.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(name);
-  }
-
-  area.value = merged.join("\n");
+  // Replace the whole roster — restart clean instead of merging junk.
+  area.value = incoming.join("\n");
   await saveAffiliateRoster();
 }
 
@@ -1942,6 +1970,22 @@ function initSearch() {
       } catch (error) {
         setAccountsStatus(
           error.message || "Could not paste usernames.",
+          "error"
+        );
+      } finally {
+        button.disabled = false;
+      }
+    });
+  document
+    .getElementById("affiliate-roster-clear")
+    ?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await clearAffiliateRoster();
+      } catch (error) {
+        setAccountsStatus(
+          error.message || "Could not clear AFF roster.",
           "error"
         );
       } finally {
