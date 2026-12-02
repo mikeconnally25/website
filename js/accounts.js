@@ -1105,22 +1105,45 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   };
 
   const ingestJsonText = (text, out) => {
-    if (!text || text.length < 2) return;
+    if (!text || text.length < 2) return 0;
+    const before = out.size;
     try {
       collectUsernamesFromJson(JSON.parse(text), out);
     } catch {}
+    return out.size - before;
   };
 
   const captured = new Set();
+  const hitUrls = new Set();
+  const rememberHitUrl = (url) => {
+    const value = String(url || "").trim();
+    if (!value) return;
+    if (/currenc|crypto|wallet|balance|payment|cashier|deposit|withdraw|game|slot|catalog/i.test(value)) {
+      return;
+    }
+    if (
+      /affiliate|affil|referral|referred|players|player|partner|report|statistic|graphql/i.test(
+        value
+      )
+    ) {
+      hitUrls.add(value);
+    }
+  };
+
   const originalFetch = window.fetch.bind(window);
   window.fetch = async (...args) => {
     const response = await originalFetch(...args);
     try {
+      const requestUrl =
+        typeof args[0] === "string"
+          ? args[0]
+          : args[0]?.url || response.url || "";
       const clone = response.clone();
       const type = String(clone.headers.get("content-type") || "");
       if (type.includes("json") || type.includes("text") || !type) {
         const text = await clone.text();
-        ingestJsonText(text, captured);
+        const added = ingestJsonText(text, captured);
+        if (added > 0) rememberHitUrl(requestUrl || response.url);
       }
     } catch {}
     return response;
@@ -1136,11 +1159,78 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     this.addEventListener("load", function () {
       try {
         if (typeof this.responseText === "string") {
-          ingestJsonText(this.responseText, captured);
+          const added = ingestJsonText(this.responseText, captured);
+          if (added > 0) rememberHitUrl(this.__cbAffUrl);
         }
       } catch {}
     });
     return originalSend.apply(this, args);
+  };
+
+  const withPageParams = (url, page, perPage) => {
+    try {
+      const next = new URL(url, location.origin);
+      if (next.searchParams.has("page")) next.searchParams.set("page", String(page));
+      else if (next.searchParams.has("p")) next.searchParams.set("p", String(page));
+      else next.searchParams.set("page", String(page));
+
+      if (next.searchParams.has("per_page")) {
+        next.searchParams.set("per_page", String(perPage));
+      } else if (next.searchParams.has("perPage")) {
+        next.searchParams.set("perPage", String(perPage));
+      } else if (next.searchParams.has("limit")) {
+        next.searchParams.set("limit", String(perPage));
+      } else {
+        next.searchParams.set("per_page", String(perPage));
+      }
+
+      if (next.searchParams.has("offset")) {
+        next.searchParams.set("offset", String((page - 1) * perPage));
+      }
+      return next.toString();
+    } catch {
+      return null;
+    }
+  };
+
+  const fetchJsonUsernames = async (url, out) => {
+    try {
+      const response = await originalFetch(url, {
+        credentials: "include",
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
+      if (!response.ok) return 0;
+      return ingestJsonText(await response.text(), out);
+    } catch {
+      return 0;
+    }
+  };
+
+  const paginateUrl = async (url, out) => {
+    let totalAdded = 0;
+    let stagnant = 0;
+    for (let page = 1; page <= 80; page += 1) {
+      const paged = withPageParams(url, page, 100);
+      if (!paged) break;
+      const before = out.size;
+      const added = await fetchJsonUsernames(paged, out);
+      totalAdded += added;
+      if (out.size === before) {
+        stagnant += 1;
+        if (page === 1) {
+          // Some endpoints ignore page params — one plain fetch is enough.
+          break;
+        }
+        if (stagnant >= 2) break;
+      } else {
+        stagnant = 0;
+      }
+      notify("cb-aff-sync-progress", {
+        message: "Loaded " + out.size + " usernames (page " + page + ")…",
+      });
+    }
+    return totalAdded;
   };
 
   const probeKnownApis = async (out) => {
@@ -1162,24 +1252,17 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
       "/api/reports/players",
       "/frontend_api/client/players",
       "/frontend_api/reports/players",
+      "/frontend_api/client/statistics/players",
     ];
     for (const path of paths) {
-      try {
-        const response = await originalFetch(path, {
-          credentials: "include",
-          headers: { Accept: "application/json" },
-          cache: "no-store",
-        });
-        if (!response.ok) continue;
-        ingestJsonText(await response.text(), out);
-        if (out.size) {
-          console.log("LIQD AFF API hit:", path, out.size);
-          return;
-        }
-      } catch {}
+      const before = out.size;
+      await paginateUrl(path, out);
+      if (out.size > before) {
+        console.log("LIQD AFF API hit:", path, out.size - before, "→", out.size);
+        rememberHitUrl(path);
+      }
     }
 
-    // SoftSwiss GraphQL probe — referred players / affiliate stats.
     const gqlEndpoint = location.origin.replace(/\\/$/, "") + "/_api/graphql";
     const queries = [
       "query { currentUser { id username referredUsers { id username nick nickname login } referrals { id username nick nickname login } } }",
@@ -1197,11 +1280,8 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
           body: JSON.stringify({ query }),
         });
         if (!response.ok) continue;
-        ingestJsonText(await response.text(), out);
-        if (out.size) {
-          console.log("LIQD AFF GraphQL hit", out.size);
-          return;
-        }
+        const added = ingestJsonText(await response.text(), out);
+        if (added) console.log("LIQD AFF GraphQL hit", added);
       } catch {}
     }
   };
@@ -1211,7 +1291,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     const urls = entries
       .map((entry) => String(entry.name || ""))
       .filter((url) =>
-        /affiliate|affil|referral|referred|partner\\/players|reports?\\/players|client\\/players/i.test(
+        /affiliate|affil|referral|referred|players|partner|report|statistic/i.test(
           url
         )
       )
@@ -1225,20 +1305,14 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
       .slice(0, 40);
 
     for (const url of urls) {
-      try {
-        const response = await originalFetch(url, {
-          credentials: "include",
-          headers: { Accept: "application/json" },
-          cache: "no-store",
-        });
-        if (!response.ok) continue;
-        ingestJsonText(await response.text(), out);
-      } catch {}
+      const before = out.size;
+      await paginateUrl(url, out);
+      if (out.size > before) rememberHitUrl(url);
     }
   };
 
   const headerLooksLikeUsername = (text) =>
-    /^(user\\s*name|username|player\\s*name|account|nick(name)?|login)$/i.test(
+    /user\\s*name|username|player\\s*name|nick(name)?|^login$/i.test(
       String(text || "").trim()
     );
 
@@ -1255,8 +1329,6 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
       headers.forEach((header, index) => {
         if (headerLooksLikeUsername(header)) usernameCols.push(index);
       });
-      // Only scrape columns that are explicitly labeled as usernames —
-      // never guess from cell content (that pulled BTC/ETH/USDT before).
       if (!usernameCols.length) continue;
       for (const col of usernameCols) {
         for (const row of rows.slice(1)) {
@@ -1281,7 +1353,6 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
         if (looksLikeUsername(value)) out.add(value.trim());
       }
     }
-    // Profile URL path segments only — do not scrape arbitrary link text.
     for (const link of document.querySelectorAll("a[href]")) {
       const href = String(link.getAttribute("href") || "");
       const match = href.match(
@@ -1297,6 +1368,33 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     for (const part of selected.split(/[\\s,;|\\t]+/)) {
       if (looksLikeUsername(part)) out.add(part.trim());
     }
+  };
+
+  const clickPagination = () => {
+    const candidates = [
+      ...document.querySelectorAll(
+        "button, a, [role='button'], .pagination a, .pagination button"
+      ),
+    ];
+    const next = candidates.find((el) => {
+      if (el.disabled || el.getAttribute("aria-disabled") === "true") return false;
+      const label = String(
+        el.getAttribute("aria-label") || el.textContent || ""
+      )
+        .trim()
+        .toLowerCase();
+      return (
+        label === "next" ||
+        label === ">" ||
+        label === "›" ||
+        label === "»" ||
+        label.includes("next page") ||
+        /^next\\b/.test(label)
+      );
+    });
+    if (!next) return false;
+    next.click();
+    return true;
   };
 
   const uploadViaOpener = (usernames) =>
@@ -1364,7 +1462,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     }
 
     notify("cb-aff-sync-progress", {
-      message: "Collecting LIQD affiliate account usernames…",
+      message: "Collecting all LIQD affiliate usernames…",
     });
 
     const found = new Set();
@@ -1373,14 +1471,42 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     for (const name of captured) found.add(name);
 
     console.log(
-      "CaptainBonk AFF sync armed. If the player list looks empty, refresh/filter the Affiliates table now (waiting ~12s)."
+      "CaptainBonk AFF sync: paging through Affiliates. Leave this tab open."
     );
-    for (let i = 0; i < 12 && found.size < 1; i += 1) {
-      await wait(1000);
+
+    // Keep collecting for a while and walk UI pages — do not stop at first page (~10–25 rows).
+    let lastCount = found.size;
+    let stagnantRounds = 0;
+    for (let i = 0; i < 40; i += 1) {
+      await wait(700);
       for (const name of captured) found.add(name);
       collectFromUsernameColumns(found);
       collectFromDomHints(found);
       collectFromSelection(found);
+
+      const clicked = clickPagination();
+      if (clicked) {
+        await wait(900);
+        for (const name of captured) found.add(name);
+        collectFromUsernameColumns(found);
+      }
+
+      notify("cb-aff-sync-progress", {
+        message: "Collecting usernames… " + found.size + " so far",
+      });
+
+      if (found.size === lastCount) {
+        stagnantRounds += 1;
+        if (stagnantRounds >= 6 && found.size > 0 && !clicked) break;
+      } else {
+        stagnantRounds = 0;
+        lastCount = found.size;
+      }
+    }
+
+    // Paginate every API URL that produced usernames during the wait.
+    for (const url of [...hitUrls]) {
+      await paginateUrl(url, found);
     }
 
     for (const name of captured) found.add(name);
@@ -1391,7 +1517,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     const usernames = [...found].sort((a, b) => a.localeCompare(b));
     if (!usernames.length) {
       throw new Error(
-        "No account usernames found. Open the player/username list on Affiliates, refresh it, select the username column text, then paste this script again. Or copy usernames and use Paste usernames on Accounts."
+        "No account usernames found. Open the player/username list on Affiliates, set rows-per-page high, then paste this script again. Or copy the username column and use Paste usernames on Accounts."
       );
     }
 
@@ -1409,7 +1535,14 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
           (openerError.message || openerError) +
           "). Trying direct fetch…"
       );
-      data = await uploadViaFetch(usernames);
+      try {
+        data = await uploadViaFetch(usernames);
+      } catch (fetchError) {
+        throw new Error(
+          (fetchError?.message || "Upload failed") +
+            " — keep the CaptainBonk Accounts tab open, or copy usernames and use Paste usernames."
+        );
+      }
     }
 
     console.log(
@@ -1620,8 +1753,8 @@ async function startLiqdAffiliateSync() {
 
   const help = liqdWindow
     ? copied
-      ? "LIQD Affiliates opened and script copied. Wait for the player list, then F12 → Console → paste → Enter. Keep this Accounts tab open."
-      : "LIQD Affiliates opened. Copy the script below, paste it in the LIQD console, then wait here."
+      ? "LIQD Affiliates opened and script copied. Open the player/username list, set rows-per-page high if available, then F12 → Console → paste → Enter. Keep this Accounts tab open while it pages through all names."
+      : "LIQD Affiliates opened. Copy the script below, paste it in the LIQD console on the player list, then wait here."
     : "Popup blocked. Open https://liqd.com/profile?tab=Affiliates yourself, then paste the script in the console.";
 
   showAffiliateSyncScript(script, help);
