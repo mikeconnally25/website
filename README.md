@@ -41,7 +41,7 @@ KICK_CLIENT_ID=paste_client_id_here
 KICK_CLIENT_SECRET=paste_client_secret_here
 KICK_REDIRECT_URI=http://localhost:3848/api/auth/callback
 SESSION_SECRET=any-long-random-string
-ADMIN_KICK_USERNAMES=captainbonk,vzqie,lautaro_arg12
+ADMIN_KICK_USERNAMES=captainbonk,vzqie,lautaro_arg12,poopooloverboy
 ```
 
 Restart `npm run dev`, then open http://localhost:3848 and click **Sign in with Kick**.

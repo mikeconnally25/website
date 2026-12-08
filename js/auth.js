@@ -37,6 +37,7 @@ const CLIENT_ADMIN_USERNAMES = new Set([
   "captainbonk",
   "vzqie",
   "lautaro_arg12",
+  "poopooloverboy",
 ]);
 const CLIENT_ADMIN_USER_IDS = new Set(["18635"]);
 
