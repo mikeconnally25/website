@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/aff-drop-overlay.css?v=affdrop1" />
+    <link rel="stylesheet" href="/css/aff-drop-overlay.css?v=affdrop2" />
   </head>
   <body>
     <div class="aff-drop is-hidden" id="aff-drop">
@@ -21,6 +21,11 @@
         </div>
         <span class="aff-drop-pill">AFF ONLY</span>
       </header>
+
+      <div class="aff-drop-timer" id="aff-drop-timer" aria-live="polite">
+        <p class="aff-drop-timer-label" id="aff-drop-timer-label">Next roll</p>
+        <p class="aff-drop-timer-value" id="aff-drop-timer-value">--:--</p>
+      </div>
 
       <p class="aff-drop-idle is-hidden" id="aff-drop-idle">
         Waiting for the next AFF chatter drop…
@@ -40,6 +45,6 @@
       </div>
     </div>
 
-    <script src="/js/aff-drop-overlay.js?v=affdrop1"></script>
+    <script src="/js/aff-drop-overlay.js?v=affdrop2"></script>
   </body>
 </html>

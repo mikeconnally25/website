@@ -4,6 +4,9 @@ const CARD_WIDTH = 152; // 9.5rem + gap approx at default
 
 let lastPickId = null;
 let isSpinning = false;
+let nextPickAtMs = null;
+let botEnabled = false;
+let timerTick = null;
 
 function $(id) {
   return document.getElementById(id);
@@ -25,6 +28,60 @@ function formatAmount(amount) {
   const value = Number(amount);
   if (!Number.isFinite(value)) return "$—";
   return `$${Math.round(value)}`;
+}
+
+function formatCountdown(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function paintTimer() {
+  const timer = $("aff-drop-timer");
+  const label = $("aff-drop-timer-label");
+  const value = $("aff-drop-timer-value");
+  if (!timer || !label || !value) return;
+
+  if (!botEnabled) {
+    timer.classList.add("is-hidden");
+    timer.classList.remove("is-due");
+    return;
+  }
+
+  timer.classList.remove("is-hidden");
+
+  if (isSpinning) {
+    label.textContent = "Rolling now";
+    value.textContent = "GO";
+    timer.classList.add("is-due");
+    return;
+  }
+
+  if (!Number.isFinite(nextPickAtMs)) {
+    label.textContent = "Next roll";
+    value.textContent = "--:--";
+    timer.classList.remove("is-due");
+    return;
+  }
+
+  const remaining = nextPickAtMs - Date.now();
+  if (remaining <= 0) {
+    label.textContent = "Roll due";
+    value.textContent = "00:00";
+    timer.classList.add("is-due");
+    return;
+  }
+
+  label.textContent = "Next roll";
+  value.textContent = formatCountdown(remaining);
+  timer.classList.toggle("is-due", remaining <= 15_000);
+}
+
+function ensureTimerTick() {
+  if (timerTick) return;
+  timerTick = setInterval(paintTimer, 250);
+  paintTimer();
 }
 
 function createCard(entry, { winner = false } = {}) {
@@ -108,11 +165,13 @@ function showResult(pick, { celebrate = false } = {}) {
     void root?.offsetWidth;
     root?.classList.add("is-celebrating");
   }
+  paintTimer();
 }
 
 async function animateSpin(pick, history) {
   if (isSpinning) return;
   isSpinning = true;
+  paintTimer();
 
   const root = $("aff-drop");
   const track = $("aff-drop-track");
@@ -128,9 +187,9 @@ async function animateSpin(pick, history) {
   $("aff-drop-result")?.classList.add("is-hidden");
 
   const pool = buildSpinPool(pick, history);
-  track.replaceChildren(...pool.map((entry, index) =>
-    createCard(entry, { winner: index === 14 })
-  ));
+  track.replaceChildren(
+    ...pool.map((entry, index) => createCard(entry, { winner: index === 14 }))
+  );
   track.style.transition = "none";
   track.style.transform = "translateX(0px)";
 
@@ -147,8 +206,8 @@ async function animateSpin(pick, history) {
   track.style.transform = `translateX(${targetX}px)`;
 
   await new Promise((resolve) => setTimeout(resolve, SPIN_MS + 80));
-  showResult(pick, { celebrate: true });
   isSpinning = false;
+  showResult(pick, { celebrate: true });
 }
 
 async function loadStatus() {
@@ -159,16 +218,29 @@ async function loadStatus() {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Failed to load");
 
+    botEnabled = Boolean(data.enabled);
+    nextPickAtMs = data.nextPickAt ? Date.parse(data.nextPickAt) : null;
+    if (!Number.isFinite(nextPickAtMs)) nextPickAtMs = null;
+    ensureTimerTick();
+    paintTimer();
+
     const root = $("aff-drop");
     if (!data.current) {
       if (!data.enabled) {
         root?.classList.add("is-hidden");
         root?.classList.remove("is-visible");
+        paintTimer();
         return;
       }
       root?.classList.remove("is-hidden");
       root?.classList.add("is-visible");
       setIdle(true);
+      const idle = $("aff-drop-idle");
+      if (idle) {
+        idle.textContent = nextPickAtMs
+          ? "Countdown running — next AFF roll when the timer hits zero."
+          : "Waiting for the next AFF chatter drop…";
+      }
       return;
     }
 
@@ -197,5 +269,6 @@ async function loadStatus() {
   }
 }
 
+ensureTimerTick();
 loadStatus();
 setInterval(loadStatus, POLL_MS);
