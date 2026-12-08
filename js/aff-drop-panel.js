@@ -101,7 +101,8 @@ function paintAffDropStatus(data) {
       } else if (data?.enabled && data?.nextPickAt) {
         meta.textContent = `Next drop in ${formatAffDropCountdown(data.nextPickAt)} (live + AFF chatters only)`;
       } else {
-        meta.textContent = "Turn it on to start the 10-minute cycle.";
+        meta.textContent =
+          "Turn it on to start random 5–25 minute cycles (AFF chatters from the last 10 seconds).";
       }
     }
   }

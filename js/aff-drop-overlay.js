@@ -272,10 +272,10 @@ async function applyStatus(data, { fromTick = false } = {}) {
       } else if (data.reason === "no-eligible" || /No AFF chatters/i.test(data.lastError || "")) {
         idle.textContent =
           data.lastError ||
-          "No AFF chatters ready — timer restarted. Need linked LIQD on the roster.";
+          "No AFF chat in the last 10 seconds — timer restarted. Need the AFF pill + a fresh message.";
       } else {
         idle.textContent = nextPickAtMs
-          ? "Countdown running — rolls automatically at 00:00."
+          ? "Countdown running — rolls at 00:00 for AFF chatters from the last 10 seconds."
           : "Waiting for the next AFF chatter drop…";
       }
     }
