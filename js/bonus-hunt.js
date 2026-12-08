@@ -16,7 +16,7 @@ let slotRequests = [];
 let pickedRequestId = null;
 let pickRolling = false;
 let mySlotRequests = [];
-let slotRequestLimit = 3;
+let slotRequestLimit = null;
 const pendingSlotRequestRemovals = new Set();
 let slotBetDrafts = new Map();
 let bonusPayoutDrafts = new Map();
@@ -1809,7 +1809,10 @@ function updateRequestPanels() {
   const isAdmin = Boolean(isHuntAdmin());
   const isSignedIn = Boolean(currentUser);
   const open = acceptingRequests;
-  const atLimit = mySlotRequests.length >= slotRequestLimit;
+  const hasLimit =
+    Number.isFinite(Number(slotRequestLimit)) && Number(slotRequestLimit) > 0;
+  const atLimit =
+    hasLimit && mySlotRequests.length >= Number(slotRequestLimit);
 
   closedPanel?.classList.toggle("is-hidden", open || isAdmin);
   requestPanel?.classList.toggle("is-hidden", !open || isAdmin || !isSignedIn);
@@ -1832,8 +1835,15 @@ function updateRequestPanels() {
   if (limitNote) {
     if (!open || isAdmin || !isSignedIn) {
       limitNote.classList.add("is-hidden");
+    } else if (!hasLimit) {
+      limitNote.classList.remove("is-hidden");
+      limitNote.textContent = mySlotRequests.length
+        ? `You have ${mySlotRequests.length} slot request${
+            mySlotRequests.length === 1 ? "" : "s"
+          } in the queue. Request as many as you want.`
+        : "Request as many slots as you want.";
     } else {
-      const remaining = Math.max(0, slotRequestLimit - mySlotRequests.length);
+      const remaining = Math.max(0, Number(slotRequestLimit) - mySlotRequests.length);
       limitNote.classList.remove("is-hidden");
       if (atLimit) {
         limitNote.textContent = `You have ${slotRequestLimit} slot requests in the queue.`;
@@ -2479,7 +2489,8 @@ async function loadSlotRequests({ forceRender = false } = {}) {
     }
     slotRequests = incoming;
     mySlotRequests = data.myRequests || (data.myRequest ? [data.myRequest] : []);
-    slotRequestLimit = Number(data.requestLimit) || 3;
+    slotRequestLimit =
+      data.requestLimit == null ? null : Number(data.requestLimit) || null;
 
     if (forceRender || !isEditingSlotRequestBet()) {
       renderSlotRequests(slotRequests);
@@ -4967,7 +4978,9 @@ function initSlotRequestForm() {
       return;
     }
 
-    if (mySlotRequests.length >= slotRequestLimit) {
+    const hasLimit =
+      Number.isFinite(Number(slotRequestLimit)) && Number(slotRequestLimit) > 0;
+    if (hasLimit && mySlotRequests.length >= Number(slotRequestLimit)) {
       setRequestStatus(
         `You already have ${slotRequestLimit} slot requests in the queue.`,
         "error"
@@ -5011,14 +5024,16 @@ function initSlotRequestForm() {
 
       form.reset();
       mySlotRequests = data.myRequests || mySlotRequests;
-      slotRequestLimit = Number(data.requestLimit) || slotRequestLimit;
+      slotRequestLimit =
+        data.requestLimit == null ? null : Number(data.requestLimit) || null;
       updateRequestPanels();
-      const remaining = Math.max(0, slotRequestLimit - mySlotRequests.length);
-      const remainingNote =
-        remaining > 0
-          ? ` ${remaining} request${remaining === 1 ? "" : "s"} remaining.`
-          : " Queue full.";
-      setRequestStatus(`Requested ${data.request.slotName}.${remainingNote}`, "success");
+      const count = mySlotRequests.length;
+      setRequestStatus(
+        `Requested ${data.request.slotName}. You now have ${count} request${
+          count === 1 ? "" : "s"
+        } in the queue.`,
+        "success"
+      );
       await loadSlotRequests();
     } catch {
       setRequestStatus("Could not submit request. Try again.", "error");

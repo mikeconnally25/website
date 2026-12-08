@@ -5,7 +5,7 @@ let slotCatalog = [];
 let acceptingRequests = false;
 let affiliatesOnly = false;
 let subscribersOnly = false;
-let slotRequestLimit = 3;
+let slotRequestLimit = null;
 let pickedRequestId = null;
 let pickRolling = false;
 let pollTimer = null;
@@ -171,8 +171,15 @@ function updateRequestPanels() {
   const limitNote = document.getElementById("slot-request-limit-note");
   if (limitNote) {
     const mine = mySlotRequests.length;
+    const hasLimit =
+      Number.isFinite(Number(slotRequestLimit)) && Number(slotRequestLimit) > 0;
     if (mine > 0) {
-      limitNote.textContent = `You have ${mine} of ${slotRequestLimit} requests in the queue.`;
+      limitNote.textContent = hasLimit
+        ? `You have ${mine} of ${slotRequestLimit} requests in the queue.`
+        : `You have ${mine} request${mine === 1 ? "" : "s"} in the queue. Request as many as you want.`;
+      limitNote.classList.remove("is-hidden");
+    } else if (!hasLimit && acceptingRequests && currentUser) {
+      limitNote.textContent = "Request as many slots as you want.";
       limitNote.classList.remove("is-hidden");
     } else {
       limitNote.classList.add("is-hidden");
@@ -374,7 +381,8 @@ async function loadRequests() {
     acceptingRequests = Boolean(data.acceptingRequests);
     affiliatesOnly = Boolean(data.affiliatesOnly);
     subscribersOnly = Boolean(data.subscribersOnly);
-    slotRequestLimit = Number(data.requestLimit) || 3;
+    slotRequestLimit =
+      data.requestLimit == null ? null : Number(data.requestLimit) || null;
     let incoming = data.requests || [];
     if (pendingRemovals.size) {
       incoming = incoming.filter((entry) => !pendingRemovals.has(entry.id));
