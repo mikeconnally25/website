@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AFF Drop Overlay Source</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/aff-drop-overlay.css?v=affdrop1" />
+  </head>
+  <body>
+    <div class="aff-drop is-hidden" id="aff-drop">
+      <header class="aff-drop-head">
+        <div>
+          <p class="aff-drop-brand">CaptainBonk</p>
+          <h1 class="aff-drop-title">AFF Drop</h1>
+        </div>
+        <span class="aff-drop-pill">AFF ONLY</span>
+      </header>
+
+      <p class="aff-drop-idle is-hidden" id="aff-drop-idle">
+        Waiting for the next AFF chatter drop…
+      </p>
+
+      <div class="aff-drop-stage" id="aff-drop-stage">
+        <div class="aff-drop-fade-left" aria-hidden="true"></div>
+        <div class="aff-drop-fade-right" aria-hidden="true"></div>
+        <div class="aff-drop-marker" aria-hidden="true"></div>
+        <div class="aff-drop-track" id="aff-drop-track"></div>
+      </div>
+
+      <div class="aff-drop-result is-hidden" id="aff-drop-result">
+        <p class="aff-drop-amount" id="aff-drop-amount">$0</p>
+        <p class="aff-drop-name" id="aff-drop-name">@winner</p>
+        <p class="aff-drop-meta" id="aff-drop-meta">AFF drop</p>
+      </div>
+    </div>
+
+    <script src="/js/aff-drop-overlay.js?v=affdrop1"></script>
+  </body>
+</html>

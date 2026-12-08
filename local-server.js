@@ -107,6 +107,13 @@ import {
   handleBotRepliesSave,
 } from "./lib/bot-replies-handlers.js";
 import { startLocalChatPromoScheduler } from "./lib/chat-promos.js";
+import { startLocalAffDropScheduler } from "./lib/aff-drop-bot.js";
+import {
+  handleAffDropClear,
+  handleAffDropPick,
+  handleAffDropStatus,
+  handleAffDropToggle,
+} from "./lib/aff-drop-handlers.js";
 import {
   handlePointsAward,
   handlePointsAwardChat,
@@ -462,6 +469,14 @@ app.post("/api/giveaways/entries/clear", (req, res) =>
   handleGiveawayEntriesClear(req, res)
 );
 app.post("/api/giveaways/reveal", (req, res) => handleGiveawayReveal(req, res));
+app.get("/api/giveaways/aff-drop", (req, res) => handleAffDropStatus(req, res));
+app.post("/api/giveaways/aff-drop/toggle", (req, res) =>
+  handleAffDropToggle(req, res)
+);
+app.post("/api/giveaways/aff-drop/pick", (req, res) => handleAffDropPick(req, res));
+app.post("/api/giveaways/aff-drop/clear", (req, res) =>
+  handleAffDropClear(req, res)
+);
 app.get("/api/weekly-raffles/status", (req, res) =>
   handleWeeklyRaffleStatus(req, res)
 );
@@ -507,5 +522,7 @@ app.listen(PORT, () => {
   console.log(`CaptainBonk site running at http://localhost:${PORT}`);
   console.log(`Kick redirect URI: ${process.env.KICK_REDIRECT_URI || `http://localhost:${PORT}/api/auth/callback`}`);
   startLocalChatPromoScheduler();
+  startLocalAffDropScheduler();
   console.log("Kick chat promo: LIQD signup every 10m while live");
+  console.log("AFF drop bot: random AFF chatter every 10m while enabled + live");
 });

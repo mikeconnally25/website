@@ -5480,6 +5480,168 @@ button.one-v-one-name:focus-visible {
   }
 }
 
+.aff-drop-panel {
+  animation: giveaways-fade-up 0.65s ease-out;
+}
+
+.aff-drop-panel-copy {
+  margin: 0.35rem 0 0;
+  max-width: 42rem;
+  color: var(--text-muted, rgba(232, 224, 210, 0.68));
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.aff-drop-panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.25rem;
+}
+
+.aff-drop-panel-main,
+.aff-drop-panel-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.aff-drop-current {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid rgba(212, 168, 90, 0.18);
+  background:
+    radial-gradient(ellipse 80% 120% at 0% 0%, rgba(242, 205, 122, 0.14), transparent 55%),
+    rgba(8, 12, 18, 0.55);
+}
+
+.aff-drop-current-label,
+.aff-drop-current-meta {
+  margin: 0;
+  color: var(--text-muted, rgba(232, 224, 210, 0.62));
+  font-size: 0.86rem;
+}
+
+.aff-drop-current-amount {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  background: linear-gradient(115deg, #fff6e4, var(--accent-bright) 50%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aff-drop-current-winner {
+  margin: 0.15rem 0 0;
+  font-family: "Syne", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.aff-drop-history-list {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.aff-drop-history-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.aff-drop-history-amount {
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.aff-drop-history-copy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.aff-drop-history-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aff-drop-history-copy span,
+.aff-drop-history-empty,
+.aff-drop-url-note,
+.aff-drop-url-label {
+  color: var(--text-muted, rgba(232, 224, 210, 0.6));
+  font-size: 0.84rem;
+}
+
+.aff-drop-history-empty {
+  margin: 0.45rem 0 0;
+}
+
+.aff-drop-admin {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid rgba(212, 168, 90, 0.14);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.aff-drop-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.aff-drop-overlay-board {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.aff-drop-overlay-preview {
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(212, 168, 90, 0.16);
+  background:
+    linear-gradient(135deg, rgba(20, 28, 38, 0.9), rgba(6, 10, 14, 0.95)),
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.03) 0% 25%, transparent 0% 50%)
+      0 0 / 16px 16px;
+  aspect-ratio: 16 / 10;
+}
+
+.aff-drop-overlay-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.aff-drop-url-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem;
+}
+
+@media (max-width: 900px) {
+  .aff-drop-panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .bonus-hunt-summary {
   margin-bottom: 1rem;
 }

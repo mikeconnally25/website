@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=kick-chat-fix1" />
+  <link rel="stylesheet" href="/css/styles.css?v=aff-drop1" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -221,6 +221,92 @@
           <p class="guess-status is-hidden" id="giveaways-admin-status" role="status" aria-live="polite"></p>
         </div>
 
+        <section class="giveaways-card aff-drop-panel" id="aff-drop-panel" aria-labelledby="aff-drop-title">
+          <div class="giveaways-header">
+            <div>
+              <p class="giveaways-eyebrow">Auto bot</p>
+              <h2 class="giveaways-title" id="aff-drop-title">AFF Drop</h2>
+              <p class="aff-drop-panel-copy">
+                Every 10 minutes while live, picks a random recent Kick chatter with the AFF pill and a cash drop from $5–$25.
+              </p>
+            </div>
+            <span class="giveaways-count" id="aff-drop-eligible-count">0 AFF ready</span>
+          </div>
+
+          <div class="aff-drop-panel-grid">
+            <div class="aff-drop-panel-main">
+              <div class="aff-drop-current" id="aff-drop-current">
+                <p class="aff-drop-current-label">Latest drop</p>
+                <p class="aff-drop-current-amount" id="aff-drop-current-amount">—</p>
+                <p class="aff-drop-current-winner" id="aff-drop-current-winner">Bot is idle</p>
+                <p class="aff-drop-current-meta" id="aff-drop-current-meta">Turn it on to start the 10-minute cycle.</p>
+              </div>
+
+              <div class="aff-drop-history">
+                <p class="guess-label">Recent winners</p>
+                <ol class="aff-drop-history-list" id="aff-drop-history-list"></ol>
+                <p class="aff-drop-history-empty" id="aff-drop-history-empty">No drops yet.</p>
+              </div>
+            </div>
+
+            <div class="aff-drop-panel-side">
+              <div class="aff-drop-admin is-hidden" id="aff-drop-admin">
+                <div class="giveaways-admin-top">
+                  <div>
+                    <p class="admin-panel-label">Bot power</p>
+                    <p class="admin-panel-text" id="aff-drop-toggle-status">AFF drop bot is off</p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="aff-drop-toggle" aria-labelledby="aff-drop-toggle-status" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                  </label>
+                </div>
+
+                <div class="aff-drop-admin-actions">
+                  <button type="button" class="btn btn-sm btn-primary" id="aff-drop-pick-now">
+                    Pick now
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline" id="aff-drop-clear">
+                    Clear overlay
+                  </button>
+                </div>
+
+                <p class="guess-status is-hidden" id="aff-drop-admin-status" role="status" aria-live="polite"></p>
+              </div>
+
+              <div class="aff-drop-overlay-board">
+                <p class="guess-label">OBS overlay</p>
+                <p class="admin-panel-text">
+                  Browser source width 720 · height 420. Spins when a new AFF winner lands.
+                </p>
+                <div class="aff-drop-overlay-preview">
+                  <iframe
+                    title="AFF drop overlay preview"
+                    src="/giveaways/aff-drop/overlay/source.html"
+                    loading="lazy"
+                  ></iframe>
+                </div>
+                <label class="aff-drop-url-label" for="aff-drop-overlay-url">Browser source URL</label>
+                <div class="aff-drop-url-row">
+                  <input
+                    class="guess-input"
+                    id="aff-drop-overlay-url"
+                    type="text"
+                    readonly
+                  />
+                  <button type="button" class="btn btn-sm btn-primary" id="aff-drop-overlay-copy">
+                    Copy
+                  </button>
+                </div>
+                <p class="aff-drop-url-note" id="aff-drop-overlay-copy-status" role="status" aria-live="polite"></p>
+                <a class="btn btn-sm btn-outline" href="/giveaways/aff-drop/overlay/" target="_blank" rel="noopener noreferrer">
+                  Open overlay page
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div class="giveaways-layout">
           <div class="giveaways-layout-side">
             <div class="giveaways-card giveaways-entrants-card">
@@ -266,6 +352,7 @@
 
   <script src="/js/main.js?v=chat-calls-drawer1"></script>
   <script src="/js/auth.js?v=admin-lautaro1"></script>
-  <script src="/js/giveaways.js?v=kick-chat-fix1"></script>
+  <script src="/js/giveaways.js?v=aff-drop1"></script>
+  <script src="/js/aff-drop-panel.js?v=affdrop1"></script>
 </body>
 </html>
