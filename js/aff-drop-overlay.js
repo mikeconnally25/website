@@ -1,12 +1,16 @@
 const POLL_MS = 2500;
 const SPIN_MS = 4200;
 const CARD_WIDTH = 152; // 9.5rem + gap approx at default
+const TICK_COOLDOWN_MS = 2500;
 
 let lastPickId = null;
 let isSpinning = false;
 let nextPickAtMs = null;
 let botEnabled = false;
 let timerTick = null;
+let tickInFlight = false;
+let lastTickAttemptAt = 0;
+let latestHistory = [];
 
 function $(id) {
   return document.getElementById(id);
@@ -37,6 +41,16 @@ function formatCountdown(ms) {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
+function applyTimerFields(data) {
+  botEnabled = Boolean(data?.enabled);
+  nextPickAtMs = data?.nextPickAt ? Date.parse(data.nextPickAt) : null;
+  if (!Number.isFinite(nextPickAtMs)) nextPickAtMs = null;
+  if (Array.isArray(data?.history)) {
+    latestHistory = data.history;
+  }
+  paintTimer();
+}
+
 function paintTimer() {
   const timer = $("aff-drop-timer");
   const label = $("aff-drop-timer-label");
@@ -51,7 +65,7 @@ function paintTimer() {
 
   timer.classList.remove("is-hidden");
 
-  if (isSpinning) {
+  if (isSpinning || tickInFlight) {
     label.textContent = "Rolling now";
     value.textContent = "GO";
     timer.classList.add("is-due");
@@ -67,9 +81,10 @@ function paintTimer() {
 
   const remaining = nextPickAtMs - Date.now();
   if (remaining <= 0) {
-    label.textContent = "Roll due";
+    label.textContent = "Rolling now";
     value.textContent = "00:00";
     timer.classList.add("is-due");
+    void maybeRequestRoll();
     return;
   }
 
@@ -210,6 +225,97 @@ async function animateSpin(pick, history) {
   showResult(pick, { celebrate: true });
 }
 
+async function presentPick(pick, history, { forceAnimate = false } = {}) {
+  if (!pick?.id) return;
+  if (pick.id === lastPickId && !forceAnimate) {
+    if (!isSpinning) showResult(pick, { celebrate: false });
+    return;
+  }
+
+  const shouldAnimate =
+    forceAnimate ||
+    lastPickId !== null ||
+    Date.now() - Date.parse(pick.pickedAt || "") < 90_000;
+  lastPickId = pick.id;
+
+  if (shouldAnimate) {
+    await animateSpin(pick, history || []);
+  } else {
+    showResult(pick, { celebrate: false });
+    const track = $("aff-drop-track");
+    if (track) {
+      track.replaceChildren(createCard(pick, { winner: true }));
+      track.style.transition = "none";
+      track.style.transform = "translateX(0px)";
+    }
+  }
+}
+
+async function applyStatus(data, { fromTick = false } = {}) {
+  applyTimerFields(data);
+
+  const root = $("aff-drop");
+  if (!data.current) {
+    if (!data.enabled) {
+      root?.classList.add("is-hidden");
+      root?.classList.remove("is-visible");
+      paintTimer();
+      return;
+    }
+    root?.classList.remove("is-hidden");
+    root?.classList.add("is-visible");
+    setIdle(true);
+    const idle = $("aff-drop-idle");
+    if (idle) {
+      if (data.reason === "offline" || /offline|live/i.test(data.lastError || "")) {
+        idle.textContent = "Stream is offline — timer waiting to roll when live.";
+      } else if (data.reason === "no-eligible" || /No AFF chatters/i.test(data.lastError || "")) {
+        idle.textContent =
+          data.lastError ||
+          "No AFF chatters ready — timer restarted. Need linked LIQD on the roster.";
+      } else {
+        idle.textContent = nextPickAtMs
+          ? "Countdown running — rolls automatically at 00:00."
+          : "Waiting for the next AFF chatter drop…";
+      }
+    }
+    return;
+  }
+
+  await presentPick(data.current, data.history || latestHistory, {
+    forceAnimate: fromTick && Boolean(data.pick || data.ok),
+  });
+}
+
+async function maybeRequestRoll() {
+  if (!botEnabled || isSpinning || tickInFlight) return;
+  if (!Number.isFinite(nextPickAtMs) || Date.now() < nextPickAtMs) return;
+  if (Date.now() - lastTickAttemptAt < TICK_COOLDOWN_MS) return;
+
+  tickInFlight = true;
+  lastTickAttemptAt = Date.now();
+  paintTimer();
+
+  try {
+    const response = await fetch("/api/giveaways/aff-drop/tick", {
+      method: "POST",
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || "Tick failed");
+    }
+
+    await applyStatus(data, { fromTick: Boolean(data.ok && data.pick) });
+  } catch (error) {
+    console.error("AFF drop tick:", error.message);
+  } finally {
+    tickInFlight = false;
+    paintTimer();
+  }
+}
+
 async function loadStatus() {
   try {
     const response = await fetch("/api/giveaways/aff-drop", {
@@ -217,53 +323,7 @@ async function loadStatus() {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Failed to load");
-
-    botEnabled = Boolean(data.enabled);
-    nextPickAtMs = data.nextPickAt ? Date.parse(data.nextPickAt) : null;
-    if (!Number.isFinite(nextPickAtMs)) nextPickAtMs = null;
-    ensureTimerTick();
-    paintTimer();
-
-    const root = $("aff-drop");
-    if (!data.current) {
-      if (!data.enabled) {
-        root?.classList.add("is-hidden");
-        root?.classList.remove("is-visible");
-        paintTimer();
-        return;
-      }
-      root?.classList.remove("is-hidden");
-      root?.classList.add("is-visible");
-      setIdle(true);
-      const idle = $("aff-drop-idle");
-      if (idle) {
-        idle.textContent = nextPickAtMs
-          ? "Countdown running — next AFF roll when the timer hits zero."
-          : "Waiting for the next AFF chatter drop…";
-      }
-      return;
-    }
-
-    const pick = data.current;
-    if (pick.id !== lastPickId) {
-      const shouldAnimate =
-        lastPickId !== null ||
-        Date.now() - Date.parse(pick.pickedAt || "") < 90_000;
-      lastPickId = pick.id;
-      if (shouldAnimate) {
-        await animateSpin(pick, data.history || []);
-      } else {
-        showResult(pick, { celebrate: false });
-        const track = $("aff-drop-track");
-        if (track) {
-          track.replaceChildren(createCard(pick, { winner: true }));
-          track.style.transition = "none";
-          track.style.transform = "translateX(0px)";
-        }
-      }
-    } else if (!isSpinning) {
-      showResult(pick, { celebrate: false });
-    }
+    await applyStatus(data);
   } catch (error) {
     console.error("AFF drop overlay:", error.message);
   }

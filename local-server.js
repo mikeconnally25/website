@@ -112,6 +112,7 @@ import {
   handleAffDropClear,
   handleAffDropPick,
   handleAffDropStatus,
+  handleAffDropTick,
   handleAffDropToggle,
 } from "./lib/aff-drop-handlers.js";
 import {
@@ -474,6 +475,8 @@ app.post("/api/giveaways/aff-drop/toggle", (req, res) =>
   handleAffDropToggle(req, res)
 );
 app.post("/api/giveaways/aff-drop/pick", (req, res) => handleAffDropPick(req, res));
+app.get("/api/giveaways/aff-drop/tick", (req, res) => handleAffDropTick(req, res));
+app.post("/api/giveaways/aff-drop/tick", (req, res) => handleAffDropTick(req, res));
 app.post("/api/giveaways/aff-drop/clear", (req, res) =>
   handleAffDropClear(req, res)
 );

@@ -16,7 +16,7 @@
     },
     {
       "path": "/api/cron/aff-drop",
-      "schedule": "*/10 * * * *"
+      "schedule": "* * * * *"
     }
   ],
   "redirects": [
