@@ -208,7 +208,7 @@ function ensureStakeLinkModal() {
           </button>
           <a
             class="btn btn-sm btn-outline"
-            href="https://thrill.com/?invite=CaptainBonk"
+            href="https://thrill.com/?r=7FCD9EFF-1764190841"
             target="_blank"
             rel="noopener noreferrer"
           >
