@@ -75,6 +75,7 @@ import {
   handleUserBan,
   handleUserRemove,
   handleUserSetStake,
+  handleUsersUnlinkAllStake,
 } from "./lib/user-handlers.js";
 import {
   handleGiveawayAffiliatesOnly,
@@ -306,6 +307,9 @@ app.options("/api/users/affiliate-roster/import-sync", (req, res) =>
 app.post("/api/users/ban", (req, res) => handleUserBan(req, res));
 app.post("/api/users/remove", (req, res) => handleUserRemove(req, res));
 app.post("/api/users/set-stake", (req, res) => handleUserSetStake(req, res));
+app.post("/api/users/unlink-all-stake", (req, res) =>
+  handleUsersUnlinkAllStake(req, res)
+);
 app.get("/api/points/leaderboard", (req, res) =>
   handlePointsLeaderboard(req, res)
 );

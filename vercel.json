@@ -17,6 +17,10 @@
     {
       "path": "/api/cron/aff-drop",
       "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/unlink-stake-usernames",
+      "schedule": "* * * * *"
     }
   ],
   "redirects": [
