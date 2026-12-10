@@ -1,4 +1,4 @@
-import { handleBonusHuntSlotsSyncLiqd } from "../../../lib/bonus-hunt-handlers.js";
+import { handleBonusHuntSlotsSyncThrill } from "../../../lib/bonus-hunt-handlers.js";
 
 export default function handler(req, res) {
   if (req.method !== "POST") {
@@ -6,5 +6,5 @@ export default function handler(req, res) {
     return res.end("Method not allowed");
   }
 
-  return handleBonusHuntSlotsSyncLiqd(req, res);
+  return handleBonusHuntSlotsSyncThrill(req, res);
 }

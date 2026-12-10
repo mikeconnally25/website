@@ -169,7 +169,7 @@ function showResult(pick, { celebrate = false } = {}) {
   if (amount) amount.textContent = formatAmount(pick.amount);
   if (name) name.textContent = `@${pick.username}`;
   if (meta) {
-    const stake = pick.stakeUsername ? ` · LIQD ${pick.stakeUsername}` : "";
+    const stake = pick.stakeUsername ? ` · Thrill ${pick.stakeUsername}` : "";
     meta.textContent = `AFF drop${stake} · from ${pick.eligibleCount || "?"} eligible`;
   }
 

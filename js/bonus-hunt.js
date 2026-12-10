@@ -1043,8 +1043,8 @@ function formatCatalogCountSummary() {
   let summary = parts.length
     ? `${parts.join(" · ")} (${unique} unique)`
     : unique === 1
-      ? "1 unique LIQD game"
-      : `${unique} unique LIQD games`;
+      ? "1 unique Thrill game"
+      : `${unique} unique Thrill games`;
 
   const updatedLabel = formatCatalogUpdatedAt(slotCatalogUpdatedAt);
   if (updatedLabel) {
@@ -1058,7 +1058,7 @@ function updateSlotCatalogNote() {
   const note = document.getElementById("slot-catalog-note");
   const summary = slotCatalog.length
     ? formatCatalogCountSummary()
-    : "No slots loaded yet. Use Sync LIQD above.";
+    : "No slots loaded yet. Use Sync Thrill above.";
 
   if (note && isHuntAdmin()) {
     note.textContent = summary;
@@ -4264,19 +4264,19 @@ function initAdminForm() {
         host.endsWith(".stake.ac") ||
         host === "stake.games" ||
         host.endsWith(".stake.games") ||
-        host === "liqd.com" ||
-        host.endsWith(".liqd.com") ||
-        host === "liqd.gg" ||
-        host.endsWith(".liqd.gg") ||
-        host === "liqd.com" ||
-        host.endsWith(".liqd.com")
+        host === "thrill.com" ||
+        host.endsWith(".thrill.com") ||
+        host === "thrill.com" ||
+        host.endsWith(".thrill.com") ||
+        host === "thrill.com" ||
+        host.endsWith(".thrill.com")
       );
     } catch {
       return false;
     }
   }
 
-  function buildLiqdSyncScript({ token, apiBase, openerOrigins }) {
+  function buildThrillSyncScript({ token, apiBase, openerOrigins }) {
     const importUrl = `${apiBase}/api/bonus-hunt/slots/import-sync`;
     const allowedOpeners = Array.isArray(openerOrigins)
       ? openerOrigins
@@ -4285,9 +4285,9 @@ function initAdminForm() {
   const token = ${JSON.stringify(token)};
   const importUrl = ${JSON.stringify(importUrl)};
   const openerOrigins = ${JSON.stringify(allowedOpeners)};
-  const lockKey = "__bhLiqdSyncLock_" + token.slice(0, 12);
+  const lockKey = "__bhThrillSyncLock_" + token.slice(0, 12);
   if (window[lockKey]) {
-    console.warn("LIQD sync already running for this token.");
+    console.warn("Thrill sync already running for this token.");
     return;
   }
   window[lockKey] = true;
@@ -4303,7 +4303,7 @@ function initAdminForm() {
     notify("bh-slot-sync-progress", { message });
   const notifyFailure = (error) =>
     notify("bh-slot-sync-failed", {
-      message: error?.message || String(error) || "LIQD sync failed.",
+      message: error?.message || String(error) || "Thrill sync failed.",
     });
   const notifyDone = (payload) =>
     notify("bh-slot-sync-complete", payload || {});
@@ -4397,7 +4397,7 @@ function initAdminForm() {
 
   let slots = [];
   try {
-    notifyProgress("Fetching LIQD catalog…");
+    notifyProgress("Fetching Thrill catalog…");
     const soft = await fetch("/api/games/allowed_desktop", {
       credentials: "include",
       headers: { Accept: "application/json" },
@@ -4408,7 +4408,7 @@ function initAdminForm() {
       notifyProgress("SoftSwiss catalog loaded (" + slots.length + " matched)…");
     }
   } catch (error) {
-    console.warn("SoftSwiss LIQD fetch failed", error);
+    console.warn("SoftSwiss Thrill fetch failed", error);
   }
 
   if (!slots.length) {
@@ -4450,7 +4450,7 @@ function initAdminForm() {
           slots.push(...mapGame(row, tab.groupSlug));
         }
         notifyProgress(
-          "LIQD " + tab.groupSlug + " page " + page + " (" + slots.length + " games)…"
+          "Thrill " + tab.groupSlug + " page " + page + " (" + slots.length + " games)…"
         );
         const lastPage = Number(
           payload?.meta?.last_page || payload?.last_page || payload?.pagination?.last_page || 0
@@ -4477,14 +4477,14 @@ function initAdminForm() {
 
   if (!slots.length) {
     const err = new Error(
-      "No LIQD slots / live / game shows found on this page. Make sure you are on liqd.com in an allowed region."
+      "No Thrill slots / live / game shows found on this page. Make sure you are on thrill.com in an allowed region."
     );
     notifyFailure(err);
     window[lockKey] = false;
     throw err;
   }
 
-  notifyProgress("Uploading " + slots.length + " LIQD games…");
+  notifyProgress("Uploading " + slots.length + " Thrill games…");
   try {
     const response = await fetch(importUrl, {
       method: "POST",
@@ -4492,20 +4492,20 @@ function initAdminForm() {
       body: JSON.stringify({
         token,
         payload: {
-          source: "liqd",
+          source: "thrill",
           slots,
         },
       }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.error || "Could not upload LIQD catalog.");
+      throw new Error(data.error || "Could not upload Thrill catalog.");
     }
     notifyDone({
       count: data.unique || data.count || slots.length,
       withThumbnails: data.withThumbnails || 0,
     });
-    console.log("LIQD sync done:", slots.length, "games");
+    console.log("Thrill sync done:", slots.length, "games");
   } catch (error) {
     notifyFailure(error);
     throw error;
@@ -4809,11 +4809,11 @@ function initAdminForm() {
     );
   }
 
-  async function startLiqdBrowserSync() {
-    const label = "LIQD";
+  async function startThrillBrowserSync() {
+    const label = "Thrill";
     ensureStakeSyncMessageListener();
     hideSyncScriptFallback();
-    setCatalogSyncStatus("Preparing LIQD browser sync…", "pending");
+    setCatalogSyncStatus("Preparing Thrill browser sync…", "pending");
 
     const tokenResponse = await fetch("/api/bonus-hunt/slots/sync-token", {
       method: "POST",
@@ -4826,17 +4826,17 @@ function initAdminForm() {
       );
     }
 
-    const script = buildLiqdSyncScript({
+    const script = buildThrillSyncScript({
       token: tokenData.token,
       apiBase: resolveSyncApiBase(),
       openerOrigins: resolveOpenerOrigins(),
     });
 
-    const liqdWindow = window.open("https://liqd.com/casino/slots", "_blank");
-    if (!liqdWindow) {
+    const thrillWindow = window.open("https://thrill.com/casino/slots", "_blank");
+    if (!thrillWindow) {
       showSyncScriptFallback(script, label);
       throw new Error(
-        "Popup blocked. Allow popups, open liqd.com, then paste the script into the LIQD console."
+        "Popup blocked. Allow popups, open thrill.com, then paste the script into the Thrill console."
       );
     }
 
@@ -4850,8 +4850,8 @@ function initAdminForm() {
 
     setCatalogSyncStatus(
       copied
-        ? "LIQD script copied. Keep this tab open. On LIQD: wait for the page, then F12 → Console → paste → Enter."
-        : "LIQD: clipboard blocked — copy the script below, then paste in the LIQD console."
+        ? "Thrill script copied. Keep this tab open. On Thrill: wait for the page, then F12 → Console → paste → Enter."
+        : "Thrill: clipboard blocked — copy the script below, then paste in the Thrill console."
     );
 
     const timeoutMs = 25 * 60 * 1000;
@@ -4869,17 +4869,17 @@ function initAdminForm() {
     const logoNote =
       status.withThumbnails > 0 ? ` · ${status.withThumbnails} with logos` : "";
     setCatalogSyncStatus(
-      `LIQD synced. ${formatCatalogCountSummary()}${logoNote}`,
+      `Thrill synced. ${formatCatalogCountSummary()}${logoNote}`,
       "success"
     );
   }
 
-  document.getElementById("slot-sync-liqd")?.addEventListener("click", async (event) => {
+  document.getElementById("slot-sync-thrill")?.addEventListener("click", async (event) => {
     const button = event.currentTarget;
     button.disabled = true;
-    setCatalogSyncStatus("Syncing LIQD slots, live games, and game shows…", "pending");
+    setCatalogSyncStatus("Syncing Thrill slots, live games, and game shows…", "pending");
     try {
-      const response = await fetch("/api/bonus-hunt/slots/sync-liqd", {
+      const response = await fetch("/api/bonus-hunt/slots/sync-thrill", {
         method: "POST",
         credentials: "include",
         headers: { Accept: "application/json" },
@@ -4890,7 +4890,7 @@ function initAdminForm() {
         const logoNote =
           data.withThumbnails > 0 ? ` · ${data.withThumbnails} with logos` : "";
         setCatalogSyncStatus(
-          `LIQD synced. ${formatCatalogCountSummary()}${logoNote}`,
+          `Thrill synced. ${formatCatalogCountSummary()}${logoNote}`,
           "success"
         );
         return;
@@ -4898,28 +4898,28 @@ function initAdminForm() {
 
       if (data.regionBlocked || /region|blocked|451|HTML instead of JSON/i.test(data.error || "")) {
         setCatalogSyncStatus(
-          "Server cannot reach LIQD from this region — switching to browser sync…",
+          "Server cannot reach Thrill from this region — switching to browser sync…",
           "pending"
         );
-        await startLiqdBrowserSync();
+        await startThrillBrowserSync();
         return;
       }
 
-      throw new Error(data.error || "Could not sync from LIQD.");
+      throw new Error(data.error || "Could not sync from Thrill.");
     } catch (error) {
       try {
         if (/region|blocked|451|HTML instead of JSON|Failed to fetch/i.test(error.message || "")) {
-          await startLiqdBrowserSync();
+          await startThrillBrowserSync();
           return;
         }
       } catch (browserError) {
         setCatalogSyncStatus(
-          browserError.message || error.message || "Could not sync from LIQD.",
+          browserError.message || error.message || "Could not sync from Thrill.",
           "error"
         );
         return;
       }
-      setCatalogSyncStatus(error.message || "Could not sync from LIQD.", "error");
+      setCatalogSyncStatus(error.message || "Could not sync from Thrill.", "error");
     } finally {
       button.disabled = false;
     }

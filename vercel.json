@@ -29,6 +29,21 @@
       "source": "/slots-bonus-buys/",
       "destination": "/slot-tournaments/",
       "permanent": true
+    },
+    {
+      "source": "/link-liqd",
+      "destination": "/link-thrill/",
+      "permanent": true
+    },
+    {
+      "source": "/link-liqd/",
+      "destination": "/link-thrill/",
+      "permanent": true
+    },
+    {
+      "source": "/api/bonus-hunt/slots/sync-liqd",
+      "destination": "/api/bonus-hunt/slots/sync-thrill",
+      "permanent": false
     }
   ],
   "rewrites": [

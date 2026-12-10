@@ -863,12 +863,12 @@ body.stake-link-open {
   overflow: hidden;
 }
 
-.link-liqd-page .header {
+.link-thrill-page .header {
   position: relative;
   z-index: 2;
 }
 
-.link-liqd-section {
+.link-thrill-section {
   position: relative;
   min-height: calc(100vh - 5rem);
   display: grid;
@@ -877,7 +877,7 @@ body.stake-link-open {
   padding-bottom: 4rem;
 }
 
-.link-liqd-shell {
+.link-thrill-shell {
   position: relative;
   z-index: 1;
   max-width: 34rem;
@@ -885,7 +885,7 @@ body.stake-link-open {
   gap: 0.85rem;
 }
 
-.link-liqd-brand {
+.link-thrill-brand {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 8vw, 3.6rem);
@@ -895,14 +895,14 @@ body.stake-link-open {
   color: var(--accent-bright, #f2cd7a);
 }
 
-.link-liqd-title {
+.link-thrill-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 4.5vw, 2.2rem);
   line-height: 1.05;
 }
 
-.link-liqd-lede {
+.link-thrill-lede {
   margin: 0;
   color: var(--text-muted);
   font-size: 1.02rem;
@@ -910,7 +910,7 @@ body.stake-link-open {
   max-width: 32rem;
 }
 
-.link-liqd-panel {
+.link-thrill-panel {
   margin-top: 0.75rem;
   display: grid;
   gap: 0.9rem;
@@ -921,42 +921,42 @@ body.stake-link-open {
     linear-gradient(165deg, rgba(22, 26, 32, 0.92), rgba(10, 12, 16, 0.88));
 }
 
-.link-liqd-status {
+.link-thrill-status {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
 
-.link-liqd-form {
+.link-thrill-form {
   display: grid;
   gap: 0.7rem;
 }
 
-.link-liqd-hint {
+.link-thrill-hint {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.86rem;
 }
 
-.link-liqd-error {
+.link-thrill-error {
   margin: 0;
   color: #f0a0a0;
   font-size: 0.88rem;
 }
 
-.link-liqd-actions {
+.link-thrill-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: 0.25rem;
 }
 
-.link-liqd-actions .btn {
+.link-thrill-actions .btn {
   flex: 1 1 10rem;
   justify-content: center;
 }
 
-.link-liqd-guest {
+.link-thrill-guest {
   display: grid;
   gap: 0.75rem;
 }
@@ -13892,7 +13892,7 @@ button.one-v-one-name:focus-visible {
   filter: drop-shadow(0 0 14px rgba(154, 140, 255, 0.55));
 }
 
-.level-up-card[data-tier="liqd"] .level-up-icon {
+.level-up-card[data-tier="thrill"] .level-up-icon {
   filter: drop-shadow(0 0 16px rgba(255, 233, 160, 0.65));
 }
 
@@ -13957,7 +13957,7 @@ button.one-v-one-name:focus-visible {
   background: linear-gradient(180deg, #d0c8ff, #6a48c8);
 }
 
-.level-up-card[data-tier="liqd"] .level-up-badge {
+.level-up-card[data-tier="thrill"] .level-up-badge {
   color: #1a1404;
   background: linear-gradient(180deg, #fff4c8, #d4a020);
   border: 1px solid rgba(255, 255, 255, 0.25);

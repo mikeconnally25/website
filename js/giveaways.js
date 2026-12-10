@@ -199,7 +199,7 @@ function buildEntryItem(entry, index) {
 
   const badge = document.createElement("span");
   badge.className = "giveaways-entry-badge";
-  badge.textContent = entry.eligible ? "LIQD linked" : "Entered";
+  badge.textContent = entry.eligible ? "Thrill linked" : "Entered";
 
   copy.append(user, badge);
   item.append(rank, copy);
@@ -374,7 +374,7 @@ function ensureWinnerProfileModal() {
           <dd id="winner-profile-kick">—</dd>
         </div>
         <div class="winner-profile-field">
-          <dt>LIQD</dt>
+          <dt>Thrill</dt>
           <dd id="winner-profile-stake">—</dd>
         </div>
       </dl>
@@ -446,7 +446,7 @@ function showWinnerResult(winner, animated = false) {
   nameBtn.type = "button";
   nameBtn.className = "case-reel-winner-name";
   nameBtn.textContent = winner.username || "winner";
-  nameBtn.title = "View Kick and LIQD usernames";
+  nameBtn.title = "View Kick and Thrill usernames";
   nameBtn.addEventListener("click", () => {
     showWinnerProfile(winner);
   });

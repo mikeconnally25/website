@@ -149,7 +149,7 @@ async function loadSlotStats() {
     document.getElementById("slot-stats-results")?.classList.add("is-hidden");
     document.getElementById("slot-stats-results")?.replaceChildren();
     if (empty) {
-      empty.textContent = "Type a game name from the LIQD catalog.";
+      empty.textContent = "Type a game name from the Thrill catalog.";
       empty.classList.remove("is-hidden");
     }
     renderSlotStatsDetail(null);
@@ -172,7 +172,7 @@ async function loadSlotStats() {
     }
     if (empty) {
       empty.textContent = data.catalogEmpty
-        ? "No games loaded yet. Sync LIQD on Bonus Hunt."
+        ? "No games loaded yet. Sync Thrill on Bonus Hunt."
         : "No matching slots.";
     }
     renderSlotStatsMatches();

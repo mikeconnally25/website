@@ -6,11 +6,11 @@ function getAuthMessage() {
   if (!auth) return null;
 
   if (auth === "created") {
-    return "Account created with Kick. Link your LIQD username to finish signup.";
+    return "Account created with Kick. Link your Thrill username to finish signup.";
   }
   if (auth === "signed-in") return "Signed in with Kick.";
   if (auth === "link-required") {
-    return "Add your LIQD username to keep using the site.";
+    return "Add your Thrill username to keep using the site.";
   }
   if (auth === "error") {
     if (message === "Client authentication failed") {
@@ -99,7 +99,7 @@ function bindStakeCopy(element, username) {
 
   element.dataset.stakeCopy = name;
   element.classList.add("is-stake-copy");
-  if (!element.title) element.title = "Copy LIQD username";
+  if (!element.title) element.title = "Copy Thrill username";
   if (!element.dataset.stakeCopyBound) {
     element.dataset.stakeCopyBound = "1";
     if (element.tagName !== "BUTTON" && element.tagName !== "A") {
@@ -136,8 +136,8 @@ window.createStakeCopyButton = function createStakeCopyButton(username, classNam
   return bindStakeCopy(button, name);
 };
 
-function isLinkLiqdPage() {
-  return /^\/link-liqd\/?$/.test(window.location.pathname);
+function isLinkThrillPage() {
+  return /^\/link-thrill\/?$/.test(window.location.pathname);
 }
 
 function updateStakeLinkCopy({ isNew = false, existingKick = false } = {}) {
@@ -154,15 +154,15 @@ function updateStakeLinkCopy({ isNew = false, existingKick = false } = {}) {
     title.textContent = isNew
       ? "Finish creating your account"
       : existingKick
-        ? "Add your LIQD username"
-        : "Link your LIQD username";
+        ? "Add your Thrill username"
+        : "Link your Thrill username";
   }
   if (copy) {
     copy.innerHTML = isNew
-      ? "Enter the LIQD username you play with to finish signup. We use it for giveaways, leaderboards, and stream rewards. Play on code <strong>CaptainBonk</strong>."
+      ? "Enter the Thrill username you play with to finish signup. We use it for giveaways, leaderboards, and stream rewards. Play on code <strong>CaptainBonk</strong>."
       : existingKick
-        ? "Your Kick name is already linked. Add the LIQD username you play with so giveaways, leaderboards, and stream rewards can find you. Play on code <strong>CaptainBonk</strong>."
-        : "Enter your LIQD username to finish signing in. We use it for leaderboards, giveaways, and stream games. Play on code <strong>CaptainBonk</strong> for exclusive rewards.";
+        ? "Your Kick name is already linked. Add the Thrill username you play with so giveaways, leaderboards, and stream rewards can find you. Play on code <strong>CaptainBonk</strong>."
+        : "Enter your Thrill username to finish signing in. We use it for leaderboards, giveaways, and stream games. Play on code <strong>CaptainBonk</strong> for exclusive rewards.";
   }
   if (submit) {
     submit.textContent = isNew || existingKick ? "Save & continue" : "Link account";
@@ -181,13 +181,13 @@ function ensureStakeLinkModal() {
     <div class="stake-link-backdrop" aria-hidden="true"></div>
     <div class="stake-link-dialog" role="dialog" aria-modal="true" aria-labelledby="stake-link-title">
       <p class="stake-link-eyebrow">Required to finish signup</p>
-      <h2 class="stake-link-title" id="stake-link-title">Link your LIQD username</h2>
+      <h2 class="stake-link-title" id="stake-link-title">Link your Thrill username</h2>
       <p class="stake-link-copy" id="stake-link-copy">
-        Enter your LIQD username to finish signing in. We use it for leaderboards, giveaways, and stream games.
+        Enter your Thrill username to finish signing in. We use it for leaderboards, giveaways, and stream games.
         Play on code <strong>CaptainBonk</strong> for exclusive rewards.
       </p>
       <form class="stake-link-form" id="stake-link-form">
-        <label class="guess-label" for="stake-link-input">LIQD username</label>
+        <label class="guess-label" for="stake-link-input">Thrill username</label>
         <div class="guess-input-row">
           <input
             class="guess-input"
@@ -208,11 +208,11 @@ function ensureStakeLinkModal() {
           </button>
           <a
             class="btn btn-sm btn-outline"
-            href="https://liqd.com/?invite=CaptainBonk"
+            href="https://thrill.com/?invite=CaptainBonk"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Get LIQD
+            Get Thrill
           </a>
         </div>
       </form>
@@ -244,7 +244,7 @@ function hideStakeLinkModal() {
 }
 
 function showStakeLinkModal({ forceReset = false, isNew = false } = {}) {
-  if (isLinkLiqdPage()) return;
+  if (isLinkThrillPage()) return;
 
   ensureStakeLinkModal();
   updateStakeLinkCopy({ isNew });
@@ -269,7 +269,7 @@ function showStakeLinkModal({ forceReset = false, isNew = false } = {}) {
   }
 }
 
-function buildLinkLiqdUrl(user, { justAuthed = false } = {}) {
+function buildLinkThrillUrl(user, { justAuthed = false } = {}) {
   const isNew =
     Boolean(user?.isNew) ||
     new URLSearchParams(window.location.search).get("auth") === "created";
@@ -287,14 +287,14 @@ function buildLinkLiqdUrl(user, { justAuthed = false } = {}) {
   if (
     returnTo &&
     returnTo !== "/" &&
-    returnTo !== "/link-liqd" &&
-    returnTo !== "/link-liqd/" &&
-    !returnTo.startsWith("/link-liqd")
+    returnTo !== "/link-thrill" &&
+    returnTo !== "/link-thrill/" &&
+    !returnTo.startsWith("/link-thrill")
   ) {
     params.set("returnTo", returnTo);
   }
   const qs = params.toString();
-  return qs ? `/link-liqd/?${qs}` : "/link-liqd/";
+  return qs ? `/link-thrill/?${qs}` : "/link-thrill/";
 }
 
 function maybeShowStakeLinkPrompt(user) {
@@ -305,8 +305,8 @@ function maybeShowStakeLinkPrompt(user) {
   // Clear any legacy skip flag from older builds.
   sessionStorage.removeItem("bj21-stake-prompt-dismissed");
 
-  // Dedicated link page owns the LIQD form.
-  if (isLinkLiqdPage()) {
+  // Dedicated link page owns the Thrill form.
+  if (isLinkThrillPage()) {
     hideStakeLinkModal();
     return;
   }
@@ -316,8 +316,8 @@ function maybeShowStakeLinkPrompt(user) {
     return;
   }
 
-  // Kick-linked accounts still missing LIQD must add it — new and existing.
-  window.location.replace(buildLinkLiqdUrl(user, { justAuthed }));
+  // Kick-linked accounts still missing Thrill must add it — new and existing.
+  window.location.replace(buildLinkThrillUrl(user, { justAuthed }));
 }
 
 async function submitStakeLink() {
@@ -326,7 +326,7 @@ async function submitStakeLink() {
   const stakeUsername = input?.value.trim();
 
   if (!stakeUsername) {
-    setStakeLinkError("Enter your LIQD username.");
+    setStakeLinkError("Enter your Thrill username.");
     return;
   }
 
@@ -343,7 +343,7 @@ async function submitStakeLink() {
     const data = await response.json();
 
     if (!response.ok) {
-      setStakeLinkError(data.error || "Could not link LIQD username.");
+      setStakeLinkError(data.error || "Could not link Thrill username.");
       return;
     }
 
@@ -355,12 +355,12 @@ async function submitStakeLink() {
     if (toast) {
       toast.textContent =
         data.user.stakeCodeVerified || data.user.affGranted
-          ? `LIQD username linked and verified on code CaptainBonk.`
-          : `LIQD username linked. Play on code CaptainBonk for exclusive rewards.`;
+          ? `Thrill username linked and verified on code CaptainBonk.`
+          : `Thrill username linked. Play on code CaptainBonk for exclusive rewards.`;
       toast.classList.remove("is-hidden", "is-error");
     }
   } catch {
-    setStakeLinkError("Could not link LIQD username. Try again.");
+    setStakeLinkError("Could not link Thrill username. Try again.");
   } finally {
     if (submitBtn) submitBtn.disabled = false;
   }
@@ -402,14 +402,14 @@ function renderAuthState(user) {
       );
       const stakeLabel = user.stakeUsername
         ? isVerified
-          ? `LIQD: ${user.stakeUsername} (verified)`
-          : `LIQD: ${user.stakeUsername}`
-        : "Link LIQD";
+          ? `Thrill: ${user.stakeUsername} (verified)`
+          : `Thrill: ${user.stakeUsername}`
+        : "Link Thrill";
       stakeBadge.textContent = stakeLabel;
       stakeBadge.dataset.stakeLabel = stakeLabel;
       stakeBadge.title = user.stakeUsername
-        ? "Copy LIQD username"
-        : "Link LIQD username";
+        ? "Copy Thrill username"
+        : "Link Thrill username";
       stakeBadge.classList.toggle("is-linked", Boolean(user.stakeUsername));
       stakeBadge.classList.toggle(
         "is-verified",
@@ -474,7 +474,7 @@ function initStakeBadge() {
   badge.addEventListener("click", async () => {
     const name = String(currentAuthUser?.stakeUsername || "").trim();
     if (!name) {
-      window.location.assign("/link-liqd/");
+      window.location.assign("/link-thrill/");
       return;
     }
 
@@ -482,7 +482,7 @@ function initStakeBadge() {
     badge.textContent = copied ? "Copied" : "Could not copy";
     window.setTimeout(() => {
       if (badge.textContent === "Copied" || badge.textContent === "Could not copy") {
-        badge.textContent = badge.dataset.stakeLabel || `LIQD: ${name}`;
+        badge.textContent = badge.dataset.stakeLabel || `Thrill: ${name}`;
       }
     }, 1200);
   });

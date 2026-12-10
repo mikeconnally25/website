@@ -1286,7 +1286,7 @@ function ensurePredictorProfileModal() {
           <dd id="st-predictor-profile-kick">—</dd>
         </div>
         <div class="winner-profile-field">
-          <dt>LIQD</dt>
+          <dt>Thrill</dt>
           <dd id="st-predictor-profile-stake">—</dd>
         </div>
         <div class="winner-profile-field">
@@ -1350,7 +1350,7 @@ function createPredictorNameButton(row, className) {
   button.type = "button";
   button.className = className;
   button.textContent = username;
-  button.title = "View Kick and LIQD usernames";
+  button.title = "View Kick and Thrill usernames";
   button.addEventListener("click", () => {
     showPredictorProfile(row);
   });
@@ -1782,7 +1782,7 @@ function setPickerOpen(nextOpen) {
   if (label) {
     label.textContent = pickerOpen
       ? "Hide slot list"
-      : "Choose a LIQD game…";
+      : "Choose a Thrill game…";
   }
   if (pickerOpen) {
     renderSlotPickerOptions();
@@ -1867,12 +1867,12 @@ function renderSlotPickerOptions() {
 
   if (empty) {
     if (!slotCatalog.length) {
-      empty.textContent = "Loading LIQD slots…";
+      empty.textContent = "Loading Thrill slots…";
       empty.classList.remove("is-hidden");
     } else if (!visibleCount) {
       empty.textContent = query
         ? "No matching slots."
-        : "No LIQD games found.";
+        : "No Thrill games found.";
       empty.classList.remove("is-hidden");
     } else {
       empty.classList.add("is-hidden");
@@ -1888,7 +1888,7 @@ function renderSlotPickerOptions() {
         (total, group) => total + catalogSlotsForGroup(group).length,
         0
       );
-      meta.textContent = `${sectionCount} LIQD games`;
+      meta.textContent = `${sectionCount} Thrill games`;
     }
   }
 }
@@ -2032,7 +2032,7 @@ async function loadSlotCatalog({ force = false } = {}) {
   catalogLoadPromise = (async () => {
     const meta = document.getElementById("st-assign-catalog-meta");
     if (meta && !slotCatalog.length) {
-      meta.textContent = "Loading LIQD slots…";
+      meta.textContent = "Loading Thrill slots…";
     }
 
     try {
@@ -2061,16 +2061,16 @@ async function loadSlotCatalog({ force = false } = {}) {
       return slotCatalog;
     } catch (error) {
       if (meta) {
-        meta.textContent = error.message || "Could not load LIQD slot catalog.";
+        meta.textContent = error.message || "Could not load Thrill slot catalog.";
       }
       const empty = document.getElementById("st-assign-slot-empty");
       if (empty && pickerOpen) {
-        empty.textContent = error.message || "Could not load LIQD slots.";
+        empty.textContent = error.message || "Could not load Thrill slots.";
         empty.classList.remove("is-hidden");
       }
       const claimEmpty = document.getElementById("st-claim-slot-empty");
       if (claimEmpty && claimPickerOpen) {
-        claimEmpty.textContent = error.message || "Could not load LIQD slots.";
+        claimEmpty.textContent = error.message || "Could not load Thrill slots.";
         claimEmpty.classList.remove("is-hidden");
       }
       throw error;
@@ -2519,7 +2519,7 @@ function setClaimPickerOpen(open, { entryId = null, username = "" } = {}) {
         if (claimPickerOpen) renderClaimSlotPickerOptions();
       })
       .catch((error) => {
-        setClaimStatus(error.message || "Could not load LIQD slots.", "error");
+        setClaimStatus(error.message || "Could not load Thrill slots.", "error");
         renderClaimSlotPickerOptions();
       });
     window.setTimeout(() => {
@@ -2596,12 +2596,12 @@ function renderClaimSlotPickerOptions() {
 
   if (empty) {
     if (!slotCatalog.length) {
-      empty.textContent = "Loading LIQD slots…";
+      empty.textContent = "Loading Thrill slots…";
       empty.classList.remove("is-hidden");
     } else if (!visibleCount) {
       empty.textContent = query
         ? "No matching slots."
-        : "No LIQD games found.";
+        : "No Thrill games found.";
       empty.classList.remove("is-hidden");
     } else {
       empty.classList.add("is-hidden");

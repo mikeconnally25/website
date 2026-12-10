@@ -404,8 +404,8 @@ function renderAccounts(users) {
     if (!user.stakeUsername) stakeLabel.className = "accounts-kick-id";
     stakeLabel.textContent = user.stakeUsername
       ? user.stakeCodeVerified
-        ? `LIQD: ${user.stakeUsername} (verified)`
-        : `LIQD: ${user.stakeUsername} (unverified)`
+        ? `Thrill: ${user.stakeUsername} (verified)`
+        : `Thrill: ${user.stakeUsername} (unverified)`
       : `Kick ID ${user.kickUserId}`;
 
     const editStakeBtn = document.createElement("button");
@@ -413,21 +413,21 @@ function renderAccounts(users) {
     editStakeBtn.className = "btn btn-sm btn-outline accounts-stake-edit";
     editStakeBtn.textContent = user.stakeUsername ? "Edit" : "Link";
     editStakeBtn.title = user.stakeUsername
-      ? "Edit linked LIQD username"
-      : "Link a LIQD username";
+      ? "Edit linked Thrill username"
+      : "Link a Thrill username";
 
     const showStakeEditor = () => {
       stakeRow.replaceChildren();
 
       const prefix = document.createElement("span");
       prefix.className = "accounts-kick-id";
-      prefix.textContent = "LIQD:";
+      prefix.textContent = "Thrill:";
 
       const input = document.createElement("input");
       input.type = "text";
       input.className = "accounts-stake-input";
       input.value = user.stakeUsername || "";
-      input.placeholder = "LIQD username";
+      input.placeholder = "Thrill username";
       input.autocomplete = "off";
       input.spellcheck = false;
       input.maxLength = 24;
@@ -536,7 +536,7 @@ function renderAccounts(users) {
         user.lastLoginLocation || user.lastLoginIp || "—"
       ),
       createMetaItem(
-        "LIQD linked",
+        "Thrill linked",
         user.stakeLinkedAt ? formatDate(user.stakeLinkedAt) : "Not linked"
       )
     );
@@ -783,7 +783,7 @@ async function removeAccount(kickUserId, username, button) {
 async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, cancelButton) {
   if (saveButton) saveButton.disabled = true;
   if (cancelButton) cancelButton.disabled = true;
-  setAccountsStatus("Updating LIQD username...");
+  setAccountsStatus("Updating Thrill username...");
 
   try {
     const response = await fetch("/api/users/set-stake", {
@@ -799,8 +799,8 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
     } catch {
       setAccountsStatus(
         response.ok
-          ? "Could not update LIQD username."
-          : `Could not update LIQD username (${response.status}).`,
+          ? "Could not update Thrill username."
+          : `Could not update Thrill username (${response.status}).`,
         "error"
       );
       return;
@@ -808,7 +808,7 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
 
     if (!response.ok) {
       setAccountsStatus(
-        data.error || "Could not update LIQD username.",
+        data.error || "Could not update Thrill username.",
         "error"
       );
       return;
@@ -816,10 +816,10 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
 
     allUsers = data.users || [];
     altClusters = data.altClusters || [];
-    setAccountsStatus("LIQD username updated.", "success");
+    setAccountsStatus("Thrill username updated.", "success");
     renderFilteredAccounts();
   } catch {
-    setAccountsStatus("Could not update LIQD username.", "error");
+    setAccountsStatus("Could not update Thrill username.", "error");
   } finally {
     if (saveButton) saveButton.disabled = false;
     if (cancelButton) cancelButton.disabled = false;
@@ -900,7 +900,7 @@ function paintAffiliateRoster(data) {
   if (meta) {
     const source = data?.source ? ` · ${data.source}` : "";
     const updated = data?.updatedAt ? ` · updated ${formatDateTime(data.updatedAt)}` : "";
-    meta.textContent = `${data?.affiliateSite || "liqd"} / ${
+    meta.textContent = `${data?.affiliateSite || "thrill"} / ${
       data?.affiliateCode || "CaptainBonk"
     }${source}${updated}`;
   }
@@ -953,7 +953,7 @@ async function saveAffiliateRoster() {
             } already matched the roster.`
           : "";
     setAccountsStatus(
-      `Saved ${data.count || 0} LIQD AFF usernames for code ${
+      `Saved ${data.count || 0} Thrill AFF usernames for code ${
         data.affiliateCode || "CaptainBonk"
       }.${badgeNote}`,
       "success"
@@ -1017,10 +1017,10 @@ function isAffiliateSyncMessageOrigin(origin) {
   try {
     const host = new URL(origin).hostname.toLowerCase().replace(/^www\./, "");
     return (
-      host === "liqd.com" ||
-      host.endsWith(".liqd.com") ||
-      host === "liqd.gg" ||
-      host.endsWith(".liqd.gg") ||
+      host === "thrill.com" ||
+      host.endsWith(".thrill.com") ||
+      host === "thrill.com" ||
+      host.endsWith(".thrill.com") ||
       host === "affilka.com" ||
       host.endsWith(".affilka.com") ||
       host.includes("affilka") ||
@@ -1031,7 +1031,7 @@ function isAffiliateSyncMessageOrigin(origin) {
   }
 }
 
-function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
+function buildThrillAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   const importUrl = `${apiBase}/api/users/affiliate-roster/import-sync`;
   const allowedOpeners = Array.isArray(openerOrigins)
     ? openerOrigins
@@ -1043,7 +1043,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   const openerOrigins = ${JSON.stringify(allowedOpeners)};
   const lockKey = "__cbAffSyncLock_" + token.slice(0, 12);
   if (window[lockKey]) {
-    console.warn("LIQD affiliate sync already running for this token.");
+    console.warn("Thrill affiliate sync already running for this token.");
     return;
   }
   window[lockKey] = true;
@@ -1057,7 +1057,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   };
 
   const BLOCKED = new Set([
-    "liqd", "captainbonk", "admin", "profile", "affiliates", "affiliate",
+    "thrill", "captainbonk", "admin", "profile", "affiliates", "affiliate",
     "dashboard", "reports", "statistics", "players", "player", "username",
     "account", "accounts", "referrals", "referral", "campaign", "campaigns",
     "total", "active", "inactive", "deposit", "deposits", "ngr", "ftd",
@@ -1269,7 +1269,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
       const before = out.size;
       await paginateUrl(path, out);
       if (out.size > before) {
-        console.log("LIQD AFF API hit:", path, out.size - before, "→", out.size);
+        console.log("Thrill AFF API hit:", path, out.size - before, "→", out.size);
         rememberHitUrl(path);
       }
     }
@@ -1292,7 +1292,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
         });
         if (!response.ok) continue;
         const added = ingestJsonText(await response.text(), out);
-        if (added) console.log("LIQD AFF GraphQL hit", added);
+        if (added) console.log("Thrill AFF GraphQL hit", added);
       } catch {}
     }
   };
@@ -1453,12 +1453,12 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   try {
     const host = location.hostname.replace(/^www\\./, "").toLowerCase();
     const allowedHost =
-      /liqd\\.(com|gg)$/i.test(host) ||
+      /thrill\\.(com|gg)$/i.test(host) ||
       host.includes("affilka") ||
       host.includes("partner");
     if (!allowedHost) {
       throw new Error(
-        "Run this on liqd.com Affiliates (or the Affilka/partners iframe URL) while signed in."
+        "Run this on thrill.com Affiliates (or the Affilka/partners iframe URL) while signed in."
       );
     }
 
@@ -1473,7 +1473,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     }
 
     notify("cb-aff-sync-progress", {
-      message: "Collecting all LIQD affiliate usernames…",
+      message: "Collecting all Thrill affiliate usernames…",
     });
 
     const found = new Set();
@@ -1539,7 +1539,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     let data;
     try {
       data = await uploadViaOpener(usernames);
-      console.log("Uploaded via Accounts tab (bypasses LIQD CSP).");
+      console.log("Uploaded via Accounts tab (bypasses Thrill CSP).");
     } catch (openerError) {
       console.warn(
         "Opener upload unavailable (" +
@@ -1567,7 +1567,7 @@ function buildLiqdAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     alert(
       "Synced " +
         (data.count || usernames.length) +
-        " LIQD account usernames to CaptainBonk."
+        " Thrill account usernames to CaptainBonk."
     );
   } catch (error) {
     console.error(error);
@@ -1611,7 +1611,7 @@ async function pollAffiliateSyncToken(token, { timeoutMs = 15 * 60 * 1000 } = {}
     }
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
-  throw new Error("Affiliate sync timed out. Paste the script in the LIQD console and try again.");
+  throw new Error("Affiliate sync timed out. Paste the script in the Thrill console and try again.");
 }
 
 function waitForAffiliateSyncCompletion(token) {
@@ -1621,7 +1621,7 @@ function waitForAffiliateSyncCompletion(token) {
         affiliateSyncCompletionWaiters.delete(token);
         reject(
           new Error(
-            "Affiliate sync timed out. Paste the script in the LIQD console and try again."
+            "Affiliate sync timed out. Paste the script in the Thrill console and try again."
           )
         );
       }
@@ -1667,7 +1667,7 @@ function ensureAffiliateSyncMessageListener() {
       return;
     }
 
-    // CSP-safe upload path: LIQD posts usernames here; Accounts POSTs to our API.
+    // CSP-safe upload path: Thrill posts usernames here; Accounts POSTs to our API.
     if (data.source !== "cb-aff-sync" || !Array.isArray(data.usernames)) {
       return;
     }
@@ -1675,7 +1675,7 @@ function ensureAffiliateSyncMessageListener() {
     void (async () => {
       try {
         setAccountsStatus(
-          `Receiving ${data.usernames.length} LIQD usernames…`
+          `Receiving ${data.usernames.length} Thrill usernames…`
         );
         const response = await fetch("/api/users/affiliate-roster/import-sync", {
           method: "POST",
@@ -1701,7 +1701,7 @@ function ensureAffiliateSyncMessageListener() {
               }.`
             : "";
         setAccountsStatus(
-          `Synced ${result.count || data.usernames.length} LIQD affiliate usernames.${badgeNote}`,
+          `Synced ${result.count || data.usernames.length} Thrill affiliate usernames.${badgeNote}`,
           "success"
         );
 
@@ -1720,7 +1720,7 @@ function ensureAffiliateSyncMessageListener() {
           badgesUpdated: result.badgesUpdated || 0,
         });
       } catch (error) {
-        // Ack failure only — let the LIQD script fall back to direct fetch.
+        // Ack failure only — let the Thrill script fall back to direct fetch.
         event.source?.postMessage(
           {
             source: "cb-aff-sync-ack",
@@ -1735,9 +1735,9 @@ function ensureAffiliateSyncMessageListener() {
   });
 }
 
-async function startLiqdAffiliateSync() {
+async function startThrillAffiliateSync() {
   ensureAffiliateSyncMessageListener();
-  setAccountsStatus("Preparing LIQD affiliate sync…");
+  setAccountsStatus("Preparing Thrill affiliate sync…");
   hideAffiliateSyncScript();
 
   const tokenResponse = await fetch("/api/users/affiliate-roster/sync-token", {
@@ -1751,14 +1751,14 @@ async function startLiqdAffiliateSync() {
     );
   }
 
-  const script = buildLiqdAffiliateSyncScript({
+  const script = buildThrillAffiliateSyncScript({
     token: tokenData.token,
     apiBase: resolveAffiliateSyncApiBase(),
     openerOrigins: resolveAffiliateOpenerOrigins(),
   });
 
-  const liqdWindow = window.open(
-    "https://liqd.com/profile?tab=Affiliates",
+  const thrillWindow = window.open(
+    "https://thrill.com/profile?tab=Affiliates",
     "_blank"
   );
 
@@ -1770,11 +1770,11 @@ async function startLiqdAffiliateSync() {
     copied = false;
   }
 
-  const help = liqdWindow
+  const help = thrillWindow
     ? copied
-      ? "LIQD Affiliates opened and script copied. Open the player/username list, set rows-per-page high if available, then F12 → Console → paste → Enter. Keep this Accounts tab open while it pages through all names."
-      : "LIQD Affiliates opened. Copy the script below, paste it in the LIQD console on the player list, then wait here."
-    : "Popup blocked. Open https://liqd.com/profile?tab=Affiliates yourself, then paste the script in the console.";
+      ? "Thrill Affiliates opened and script copied. Open the player/username list, set rows-per-page high if available, then F12 → Console → paste → Enter. Keep this Accounts tab open while it pages through all names."
+      : "Thrill Affiliates opened. Copy the script below, paste it in the Thrill console on the player list, then wait here."
+    : "Popup blocked. Open https://thrill.com/profile?tab=Affiliates yourself, then paste the script in the console.";
 
   showAffiliateSyncScript(script, help);
   setAccountsStatus(help);
@@ -1800,7 +1800,7 @@ async function startLiqdAffiliateSync() {
         }.`
       : "";
   setAccountsStatus(
-    `Synced ${count} LIQD affiliate username${count === 1 ? "" : "s"} from the Affiliates dashboard.${badgeNote}`,
+    `Synced ${count} Thrill affiliate username${count === 1 ? "" : "s"} from the Affiliates dashboard.${badgeNote}`,
     "success"
   );
 }
@@ -1818,7 +1818,7 @@ function filterAffiliateUsernameList(values) {
     "bnb",
     "usd",
     "eur",
-    "liqd",
+    "thrill",
     "captainbonk",
     "admin",
     "username",
@@ -1845,7 +1845,7 @@ async function clearAffiliateRoster() {
   if (!area) throw new Error("AFF roster box not found.");
   if (
     !window.confirm(
-      "Clear the entire LIQD AFF roster? You can paste a fresh username list afterward."
+      "Clear the entire Thrill AFF roster? You can paste a fresh username list afterward."
     )
   ) {
     return;
@@ -1886,7 +1886,7 @@ async function pasteAffiliateUsernamesFromClipboard() {
 
   if (!incoming.length) {
     throw new Error(
-      "Clipboard has no usernames. Copy the username column from LIQD Affiliates, then try again."
+      "Clipboard has no usernames. Copy the username column from Thrill Affiliates, then try again."
     );
   }
 
@@ -1973,15 +1973,15 @@ function initSearch() {
       void loadAffiliateRoster();
     });
   document
-    .getElementById("affiliate-roster-sync-liqd")
+    .getElementById("affiliate-roster-sync-thrill")
     ?.addEventListener("click", async (event) => {
       const button = event.currentTarget;
       button.disabled = true;
       try {
-        await startLiqdAffiliateSync();
+        await startThrillAffiliateSync();
       } catch (error) {
         setAccountsStatus(
-          error.message || "Could not sync LIQD affiliates.",
+          error.message || "Could not sync Thrill affiliates.",
           "error"
         );
       } finally {
@@ -2027,7 +2027,7 @@ function initSearch() {
       if (!area?.value) return;
       try {
         await copyTextToClipboard(area.value);
-        setAccountsStatus("LIQD sync script copied.", "success");
+        setAccountsStatus("Thrill sync script copied.", "success");
       } catch {
         setAccountsStatus("Could not copy script. Select it manually.", "error");
       }

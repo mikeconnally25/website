@@ -59,19 +59,19 @@ Update the Kick app Redirect URL to that same production callback (Kick usually 
 
 Without real Client ID/Secret, public pages still load; sign-in stays broken.
 
-## Affiliate roster (LIQD / code `CaptainBonk`)
+## Affiliate roster (Thrill / code `CaptainBonk`)
 
-AFF badges and auto-verify no longer use the old Stake Google Sheet. They look up LIQD usernames for affiliate code **CaptainBonk**.
+AFF badges and auto-verify no longer use the old Stake Google Sheet. They look up Thrill usernames for affiliate code **CaptainBonk**.
 
 Configure one of:
 
-1. **Sync from LIQD** — Accounts → **Sync from LIQD** (keep Accounts open; paste the console script on the Affiliates player list). Upload uses the Accounts tab so LIQD CSP cannot block it.
-2. **Paste usernames** — copy the username column from LIQD, then Accounts → **Paste usernames**.
-3. **Admin paste** — Accounts → LIQD AFF roster textarea → Save (Redis).
+1. **Sync from Thrill** — Accounts → **Sync from Thrill** (keep Accounts open; paste the console script on the Affiliates player list). Upload uses the Accounts tab so Thrill CSP cannot block it.
+2. **Paste usernames** — copy the username column from Thrill, then Accounts → **Paste usernames**.
+3. **Admin paste** — Accounts → Thrill AFF roster textarea → Save (Redis).
 4. **Remote URL** — set `AFFILIATE_ROSTER_URL` to a public Google Sheet gviz URL or a JSON username list.
 5. **Sheet id** — `AFFILIATE_SHEET_ID` + optional `AFFILIATE_SHEET_GID`.
 
-Optional overrides: `AFFILIATE_SITE=liqd`, `AFFILIATE_CODE=CaptainBonk`. Weekly raffle wager sheets use `AFFILIATE_RAFFLE_ROSTER_URL` / `AFFILIATE_RAFFLE_SHEET_GID` (no hardcoded Stake sheet).
+Optional overrides: `AFFILIATE_SITE=thrill`, `AFFILIATE_CODE=CaptainBonk`. Weekly raffle wager sheets use `AFFILIATE_RAFFLE_ROSTER_URL` / `AFFILIATE_RAFFLE_SHEET_GID` (no hardcoded Stake sheet).
 
 ## What’s included
 

@@ -84,7 +84,7 @@ function paintAffDropStatus(data) {
     if (winner) winner.textContent = `@${current.username}`;
     if (meta) {
       const stake = current.stakeUsername
-        ? `LIQD ${current.stakeUsername} · `
+        ? `Thrill ${current.stakeUsername} · `
         : "";
       meta.textContent = `${stake}picked ${formatAffDropWhen(current.pickedAt)} · ${
         current.eligibleCount || "?"

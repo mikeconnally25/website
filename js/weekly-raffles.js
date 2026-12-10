@@ -306,7 +306,7 @@
       if (stakeName && kickName) {
         sub.textContent = `Kick · ${kickName}`;
       } else if (stakeName) {
-        sub.textContent = "LIQD raffle champion";
+        sub.textContent = "Thrill raffle champion";
       } else if (kickName) {
         sub.textContent = `Kick · ${kickName}`;
       } else {
