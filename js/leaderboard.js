@@ -112,16 +112,39 @@ function parseSheetDate(value) {
   if (!match) return null;
   const month = MONTHS[match[2].toLowerCase()];
   if (month === undefined) return null;
-  return new Date(2000 + Number(match[3]), month, Number(match[1]));
+  return new Date(Date.UTC(2000 + Number(match[3]), month, Number(match[1])));
+}
+
+function parseBoardDate(value) {
+  if (value == null || value === "") return null;
+  const sheet = parseSheetDate(value);
+  if (sheet) return sheet;
+  const raw = String(value).trim();
+  if (/^\d+$/.test(raw)) {
+    const numeric = Number(raw);
+    const at = numeric < 1e12 ? numeric * 1000 : numeric;
+    const date = new Date(at);
+    return Number.isFinite(date.getTime()) ? date : null;
+  }
+  const at = Date.parse(raw);
+  if (!Number.isFinite(at)) return null;
+  return new Date(at);
 }
 
 function formatPeriod(start, end) {
-  const from = parseSheetDate(start);
-  const to = parseSheetDate(end);
+  const from = parseBoardDate(start);
+  let to = parseBoardDate(end);
   if (!from || !to) {
     return start && end ? `${start} – ${end}` : "—";
   }
-  const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  if (/T00:00:00/.test(String(end || ""))) {
+    to = new Date(to.getTime() - 1);
+  }
+  const day = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
   return `${day.format(from)} – ${day.format(to)}`;
 }
 
@@ -756,7 +779,7 @@ function switchTab(tab) {
     lede.innerHTML =
       next === "unc"
         ? 'When the monthly leaderboard ends, 1st gets a <strong>$100 tip</strong>, 2nd gets <strong>$50</strong>, and 3rd gets <strong>$25</strong>.'
-        : 'Top 10 wagered on code <strong>CaptainBonk</strong>.';
+        : 'Top LIQD wager totals for code <strong>CaptainBonk</strong> this month. FunCoins rankings update separately.';
   }
 
   const rulesBtn = document.getElementById("leaderboard-rules-toggle");

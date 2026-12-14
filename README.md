@@ -65,7 +65,7 @@ AFF badges and auto-verify look up LIQD usernames for affiliate code **CaptainBo
 
 Configure one of:
 
-1. **Partner API** — set server secret `LIQD_AFF`. Accounts → **Sync from LIQD** calls `GET https://liqd.com/api/partner/v1/leaderboard` and replaces the roster. A cron refreshes it every 10 minutes when the key is set.
+1. **Partner API** — set server secret `LIQD_AFF`. Accounts → **Sync from LIQD** calls `GET https://liqd.com/api/partner/v1/leaderboard` and replaces the roster. A cron refreshes it every 10 minutes when the key is set. The public `/leaderboard/` page reads the same monthly wager totals and shows the top 10. The key stays on the server.
 2. **Sync from LIQD page** — if `LIQD_AFF` is missing, **Sync from LIQD** opens the Affiliates player list. Keep Accounts open and paste the console script there.
 3. **Paste usernames** — copy the username column from LIQD, then Accounts → **Paste usernames**.
 4. **Admin paste** — Accounts → LIQD AFF roster textarea → Save (Redis).
