@@ -16557,3 +16557,181 @@ button.one-v-one-name:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.12em;
 }
+
+.challenges-shell {
+  width: min(100% - 2rem, 52rem);
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.challenges-title {
+  margin: 0.2rem 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.challenges-lede,
+.challenges-list-head p,
+.challenges-admin-head p,
+.challenge-dates,
+.challenge-meta,
+.challenge-description,
+.challenge-progress {
+  color: var(--text-muted);
+}
+
+.challenges-admin,
+.challenges-list-panel,
+.challenges-claims {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(8, 16, 24, 0.55);
+}
+
+.challenges-admin h2,
+.challenges-list-head h2,
+.challenges-claims h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+}
+
+.challenges-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.challenges-form label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.challenges-form input,
+.challenges-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 168, 90, 0.22);
+  background: rgba(7, 9, 13, 0.8);
+  color: var(--text);
+  font: inherit;
+}
+
+.challenges-form-wide,
+.challenges-form button {
+  grid-column: 1 / -1;
+}
+
+.challenges-empty {
+  margin: 0.8rem 0 0;
+  color: var(--text-muted);
+}
+
+.challenges-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.challenge-card {
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 168, 90, 0.16);
+  background: rgba(14, 19, 26, 0.8);
+}
+
+.challenge-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.challenge-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.challenge-status {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(212, 168, 90, 0.14);
+  color: var(--accent-bright);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.challenge-status.is-closed,
+.challenge-status.is-ended {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.challenge-dates,
+.challenge-meta,
+.challenge-description,
+.challenge-progress {
+  margin: 0.4rem 0 0;
+}
+
+.challenge-bar {
+  height: 0.45rem;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.challenge-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8f6a2e, #f2cd7a);
+}
+
+.challenge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.challenge-actions .btn:disabled,
+.challenge-actions .btn:disabled:hover,
+.challenge-actions .btn:disabled:focus-visible {
+  opacity: 1;
+  cursor: not-allowed;
+  color: rgba(242, 238, 230, 0.78);
+  background: rgba(212, 168, 90, 0.22);
+  border-color: rgba(212, 168, 90, 0.28);
+  box-shadow: none;
+}
+
+.challenges-claim-list {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenges-claim-list li {
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 700px) {
+  .challenges-form {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-card-head {
+    flex-direction: column;
+  }
+}

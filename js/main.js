@@ -255,6 +255,7 @@ function ensureMenuSubnav() {
       label: "Compete",
       items: [
         ["/leaderboard/", "Leaderboard", "Monthly supporters"],
+        ["/challenges/", "Challenges", "Wager goals and claims"],
         ["/slot-tournaments/", "Tournaments", "Bracket runs"],
         ["/league/", "League", "Season standings"],
         ["/weekly-raffles/", "Weekly Raffles", "Enter the draw"],

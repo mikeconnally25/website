@@ -74,6 +74,10 @@ Configure one of:
 
 Optional overrides: `AFFILIATE_SITE=liqd`, `AFFILIATE_CODE=CaptainBonk`. Weekly raffle wager sheets use `AFFILIATE_RAFFLE_ROSTER_URL` / `AFFILIATE_RAFFLE_SHEET_GID` (no hardcoded Stake sheet).
 
+## Challenges
+
+Admins add challenges on `/challenges/`. Each challenge has a title, reward, Eastern Time start and end dates, and a LIQD wager target. Signed-in players who linked a LIQD username see their wager for those dates from the partner leaderboard and can claim once the target is met. Claims are listed for admins on the same page.
+
 ## What’s included
 
 Same layout family as the reference site: house games, live Kick player, Discord/Kick links, community chat UI, giveaways, leaderboards, store, slot tools, and related API routes.

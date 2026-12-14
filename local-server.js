@@ -64,6 +64,12 @@ import {
 } from "./lib/guess-handlers.js";
 import { handleLeaderboardGet } from "./lib/leaderboard-handlers.js";
 import {
+  handleChallengeClaim,
+  handleChallengeClose,
+  handleChallengeCreate,
+  handleChallengesGet,
+} from "./lib/challenge-handlers.js";
+import {
   handleUsersList,
   handleStakeLink,
   handleUserAffGrant,
@@ -284,6 +290,10 @@ app.get("/api/kick/bot/status", (req, res) => handleKickBotStatus(req, res));
 app.get("/api/kick/credentials-check", (req, res) => handleKickCredentialsCheck(req, res));
 app.get("/api/kick/setup-status", (req, res) => handleKickSetupStatus(req, res));
 app.get("/api/leaderboard", (req, res) => handleLeaderboardGet(req, res));
+app.get("/api/challenges", (req, res) => handleChallengesGet(req, res));
+app.post("/api/challenges", (req, res) => handleChallengeCreate(req, res));
+app.post("/api/challenges/claim", (req, res) => handleChallengeClaim(req, res));
+app.post("/api/challenges/close", (req, res) => handleChallengeClose(req, res));
 app.get("/api/users", (req, res) => handleUsersList(req, res));
 app.post("/api/users/link-stake", (req, res) => handleStakeLink(req, res));
 app.post("/api/users/aff-grant", (req, res) => handleUserAffGrant(req, res));

@@ -24,5 +24,6 @@ data/slot-tournament-predictions.json
 data/chat-promos-state.json
 data/site-chat.json
 data/game-state.json
+data/challenges.json
 .vercel
 .env*

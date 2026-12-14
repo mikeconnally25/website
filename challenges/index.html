@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Challenges — LIQD wager goals for CaptainBonk players." />
+  <title>Challenges | CaptainBonk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=challenges2" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <nav class="nav container">
+      <a href="/" class="logo">
+        <img src="/images/logo.png" alt="CaptainBonk" class="logo-image" width="200" height="60" />
+        <span class="logo-text">CaptainBonk</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="/#watch">Watch</a></li>
+        <li class="is-hidden" id="admin-nav-commands">
+          <a href="/commands/">Commands</a>
+        </li>
+        <li><a href="/#menu">Menu</a></li>
+        <li><a href="/#house-games">House Games</a></li>
+        <li><a href="/#links">Links</a></li>
+        <li class="is-hidden" id="admin-nav-accounts">
+          <a href="/accounts/">Accounts</a>
+        </li>
+        <li>
+          <div class="auth-panel" id="auth-panel">
+            <div class="auth-guest" id="auth-guest">
+              <a href="/api/auth/login" class="btn btn-sm btn-kick">Sign in with Kick</a>
+            </div>
+            <div class="auth-member is-hidden" id="auth-member">
+              <div class="auth-user">
+                <img id="auth-avatar" class="auth-avatar is-hidden" alt="" width="32" height="32" />
+                <span id="auth-username" class="auth-username"></span>
+                <span id="auth-admin-badge" class="auth-admin-badge is-hidden">Admin</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" id="auth-logout">Sign out</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="auth-toast is-hidden" id="auth-toast" role="status" aria-live="polite"></div>
+
+    <section class="section page-section challenges-page">
+      <div class="section-atmosphere" aria-hidden="true"></div>
+      <div class="container challenges-shell">
+        <a href="/#menu" class="back-link">← Back to menu</a>
+
+        <header class="challenges-top">
+          <div>
+            <p class="section-eyebrow">CaptainBonk</p>
+            <h1 class="challenges-title">Challenges</h1>
+            <p class="challenges-lede">Hit a LIQD wager goal between two dates, then claim it here. Dates use Eastern Time.</p>
+          </div>
+        </header>
+
+        <p class="guess-status is-hidden" id="challenges-status" role="status" aria-live="polite"></p>
+
+        <section class="challenges-admin is-hidden" id="challenges-admin" aria-labelledby="challenges-admin-title">
+          <div class="challenges-admin-head">
+            <h2 id="challenges-admin-title">Add a challenge</h2>
+            <p>Set the wager target and the dates LIQD should count.</p>
+          </div>
+          <form class="challenges-form" id="challenge-form">
+            <label>
+              Title
+              <input id="challenge-title" name="title" maxlength="80" required placeholder="December wager goal" />
+            </label>
+            <label>
+              Reward
+              <input id="challenge-reward" name="reward" maxlength="80" placeholder="$25 tip" />
+            </label>
+            <label>
+              Start date
+              <input id="challenge-start" name="startsOn" type="date" required />
+            </label>
+            <label>
+              End date
+              <input id="challenge-end" name="endsOn" type="date" required />
+            </label>
+            <label>
+              Wager target
+              <input id="challenge-target" name="targetWagered" type="number" min="0.01" step="0.01" required placeholder="1000" />
+            </label>
+            <label class="challenges-form-wide">
+              Details
+              <textarea id="challenge-description" name="description" maxlength="400" rows="3" placeholder="Play on code CaptainBonk. Wagers count from the start date through the end date."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" id="challenge-save">Add challenge</button>
+          </form>
+        </section>
+
+        <section class="challenges-list-panel" aria-labelledby="challenges-list-title">
+          <div class="challenges-list-head">
+            <h2 id="challenges-list-title">Open challenges</h2>
+            <p id="challenges-viewer-note">Sign in and link LIQD to see your wager progress.</p>
+          </div>
+          <p class="challenges-empty" id="challenges-empty">No challenges are posted yet.</p>
+          <div class="challenges-list" id="challenges-list"></div>
+        </section>
+
+        <section class="challenges-claims is-hidden" id="challenges-claims" aria-labelledby="challenges-claims-title">
+          <h2 id="challenges-claims-title">Claims</h2>
+          <p class="challenges-empty is-hidden" id="challenges-claims-empty">No one has claimed a challenge yet.</p>
+          <ul class="challenges-claim-list" id="challenges-claim-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">CaptainBonk</span>
+        <p>Gambling entertainment stream. 18+ only.</p>
+      </div>
+      <p class="disclaimer">
+        Gambling can be addictive. Please play responsibly. This channel is for entertainment purposes only.
+        If you or someone you know has a gambling problem, call <strong>1-800-GAMBLER</strong> or visit
+        <a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">BeGambleAware.org</a>.
+      </p>
+      <p class="copyright">&copy; <span id="year"></span> CaptainBonk. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=challenges-menu1"></script>
+  <script src="/js/auth.js?v=admin-lautaro1"></script>
+  <script src="/js/challenges.js?v=challenges1"></script>
+</body>
+</html>
