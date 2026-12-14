@@ -39,18 +39,18 @@
       "permanent": true
     },
     {
-      "source": "/link-liqd",
-      "destination": "/link-thrill/",
+      "source": "/link-thrill",
+      "destination": "/link-liqd/",
       "permanent": true
     },
     {
-      "source": "/link-liqd/",
-      "destination": "/link-thrill/",
+      "source": "/link-thrill/",
+      "destination": "/link-liqd/",
       "permanent": true
     },
     {
-      "source": "/api/bonus-hunt/slots/sync-liqd",
-      "destination": "/api/bonus-hunt/slots/sync-thrill",
+      "source": "/api/bonus-hunt/slots/sync-thrill",
+      "destination": "/api/bonus-hunt/slots/sync-liqd",
       "permanent": false
     }
   ],

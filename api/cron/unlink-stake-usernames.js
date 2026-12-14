@@ -37,9 +37,9 @@ export default async function handler(req, res) {
     const result = await maybeUnlinkAllStakeUsernamesMigration();
     sendJson(res, 200, { ok: true, ...result });
   } catch (error) {
-    console.error("Unlink Thrill usernames cron failed:", error.message);
+    console.error("Unlink LIQD usernames cron failed:", error.message);
     sendJson(res, 500, {
-      error: error.message || "Could not unlink Thrill usernames.",
+      error: error.message || "Could not unlink LIQD usernames.",
     });
   }
 }

@@ -1,8 +1,8 @@
 /**
- * Official Thrill VIP ranks (cumulative wager thresholds from thrill.com VIP)
+ * Official LIQD VIP ranks (cumulative wager thresholds from liqd.com VIP)
  * plus CaptainBonk streamer bonuses on matching climb points.
  */
-const THRILL_LEVELS = [
+const LIQD_LEVELS = [
   { id: "water", tier: "water", name: "Water", wager: 0 },
   { id: "bronze-1", tier: "bronze", name: "Bronze I", wager: 5_000, roman: "I" },
   {
@@ -11,7 +11,7 @@ const THRILL_LEVELS = [
     name: "Bronze II",
     wager: 10_000,
     roman: "II",
-    thrillBonus: 15,
+    liqdBonus: 15,
     CaptainBonkBonus: 15,
   },
   { id: "bronze-3", tier: "bronze", name: "Bronze III", wager: 20_000, roman: "III" },
@@ -22,7 +22,7 @@ const THRILL_LEVELS = [
     name: "Silver II",
     wager: 60_000,
     roman: "II",
-    thrillBonus: 50,
+    liqdBonus: 50,
     CaptainBonkBonus: 50,
   },
   {
@@ -31,7 +31,7 @@ const THRILL_LEVELS = [
     name: "Silver III",
     wager: 100_000,
     roman: "III",
-    thrillBonus: 100,
+    liqdBonus: 100,
     CaptainBonkBonus: 75,
   },
   { id: "gold-1", tier: "gold", name: "Gold I", wager: 150_000, roman: "I" },
@@ -41,7 +41,7 @@ const THRILL_LEVELS = [
     name: "Gold II",
     wager: 230_000,
     roman: "II",
-    thrillBonus: 200,
+    liqdBonus: 200,
     CaptainBonkBonus: 100,
   },
   {
@@ -50,7 +50,7 @@ const THRILL_LEVELS = [
     name: "Gold III",
     wager: 350_000,
     roman: "III",
-    thrillBonus: 400,
+    liqdBonus: 400,
     CaptainBonkBonus: 200,
   },
   {
@@ -59,7 +59,7 @@ const THRILL_LEVELS = [
     name: "Sapphire I",
     wager: 500_000,
     roman: "I",
-    thrillBonus: 800,
+    liqdBonus: 800,
     CaptainBonkBonus: 400,
   },
   { id: "sapphire-2", tier: "sapphire", name: "Sapphire II", wager: 700_000, roman: "II" },
@@ -71,7 +71,7 @@ const THRILL_LEVELS = [
     name: "Emerald I",
     wager: 2_500_000,
     roman: "I",
-    thrillBonus: 1600,
+    liqdBonus: 1600,
     CaptainBonkBonus: 800,
     reload: true,
   },
@@ -81,7 +81,7 @@ const THRILL_LEVELS = [
     name: "Emerald II",
     wager: 3_500_000,
     roman: "II",
-    thrillBonus: 3200,
+    liqdBonus: 3200,
     CaptainBonkBonus: 1600,
     reload: true,
   },
@@ -93,7 +93,7 @@ const THRILL_LEVELS = [
     name: "Ruby I",
     wager: 10_000_000,
     roman: "I",
-    thrillBonus: 6400,
+    liqdBonus: 6400,
     CaptainBonkBonus: 3200,
     reload: true,
   },
@@ -105,7 +105,7 @@ const THRILL_LEVELS = [
     name: "Ruby IV",
     wager: 35_000_000,
     roman: "IV",
-    thrillBonus: 12800,
+    liqdBonus: 12800,
     CaptainBonkBonus: 6400,
     reload: true,
   },
@@ -115,7 +115,7 @@ const THRILL_LEVELS = [
     name: "Diamond I",
     wager: 50_000_000,
     roman: "I",
-    thrillBonus: 25600,
+    liqdBonus: 25600,
     CaptainBonkBonus: 12800,
     reload: true,
   },
@@ -126,7 +126,7 @@ const THRILL_LEVELS = [
     name: "Diamond III",
     wager: 100_000_000,
     roman: "III",
-    thrillBonus: 51200,
+    liqdBonus: 51200,
     CaptainBonkBonus: 20000,
     reload: true,
   },
@@ -136,7 +136,7 @@ const THRILL_LEVELS = [
     name: "Diamond IV",
     wager: 150_000_000,
     roman: "IV",
-    thrillBonus: 102400,
+    liqdBonus: 102400,
     CaptainBonkBonus: 30000,
     reload: true,
   },
@@ -146,7 +146,7 @@ const THRILL_LEVELS = [
     name: "Obsidian I",
     wager: 250_000_000,
     roman: "I",
-    thrillBonus: 204800,
+    liqdBonus: 204800,
     CaptainBonkBonus: 40000,
     reload: true,
   },
@@ -157,15 +157,15 @@ const THRILL_LEVELS = [
     name: "Obsidian III",
     wager: 500_000_000,
     roman: "III",
-    thrillBonus: 409600,
+    liqdBonus: 409600,
     CaptainBonkBonus: 80000,
     reload: true,
   },
   { id: "obsidian-4", tier: "obsidian", name: "Obsidian IV", wager: 700_000_000, roman: "IV", reload: true },
   {
-    id: "thrill",
-    tier: "thrill",
-    name: "Thrill",
+    id: "liqd",
+    tier: "liqd",
+    name: "LIQD",
     wager: 1_000_000_000,
     reload: true,
   },
@@ -181,7 +181,7 @@ const TIER_COLORS = {
   ruby: { main: "#f0456a", glow: "#ff8aa4", deep: "#8a1234" },
   diamond: { main: "#5ec8ff", glow: "#c5eeff", deep: "#1a6aa0" },
   obsidian: { main: "#9a8cff", glow: "#d0c8ff", deep: "#3a2878" },
-  thrill: { main: "#ffe9a0", glow: "#ffffff", deep: "#b08a20" },
+  liqd: { main: "#ffe9a0", glow: "#ffffff", deep: "#b08a20" },
 };
 
 function formatUsd(value) {
@@ -202,23 +202,23 @@ function formatMoney(value) {
 }
 
 function rewardCopy(level) {
-  if (level.thrillBonus != null && level.CaptainBonkBonus != null) {
+  if (level.liqdBonus != null && level.CaptainBonkBonus != null) {
     const reload = level.reload
       ? " + recent gameplay bonus + daily reload bonus"
       : " + recent gameplay bonus";
-    return `<strong>Thrill</strong> Gives <strong>${formatMoney(
-      level.thrillBonus
+    return `<strong>LIQD</strong> Gives <strong>${formatMoney(
+      level.liqdBonus
     )}</strong>${reload} &amp; <strong>CaptainBonk</strong> gives <strong>${formatMoney(
       level.CaptainBonkBonus
     )}</strong> extra on top.`;
   }
   if (level.wager === 0) {
-    return "Starting rank on Thrill. Keep wagering under code <strong>CaptainBonk</strong> to climb.";
+    return "Starting rank on LIQD. Keep wagering under code <strong>CaptainBonk</strong> to climb.";
   }
   if (level.reload) {
-    return "Thrill rank-up bonus varies by play. Open a Discord ticket when you hit this rank for the CaptainBonk bonus. Emerald+ may unlock host reloads.";
+    return "LIQD rank-up bonus varies by play. Open a Discord ticket when you hit this rank for the CaptainBonk bonus. Emerald+ may unlock host reloads.";
   }
-  return "Thrill rank-up bonus varies by play. Open a Discord ticket when you hit this rank for the CaptainBonk bonus.";
+  return "LIQD rank-up bonus varies by play. Open a Discord ticket when you hit this rank for the CaptainBonk bonus.";
 }
 
 function iconSvg(level) {
@@ -310,7 +310,7 @@ function iconSvg(level) {
     </svg>`;
   }
 
-  // Thrill top rank
+  // LIQD top rank
   return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <defs>
       <radialGradient id="${uid}-g" cx="32" cy="32" r="28" gradientUnits="userSpaceOnUse">
@@ -330,7 +330,7 @@ function renderLevels() {
   if (!grid) return;
 
   grid.replaceChildren();
-  for (const level of THRILL_LEVELS) {
+  for (const level of LIQD_LEVELS) {
     const card = document.createElement("article");
     card.className = "level-up-card";
     card.dataset.tier = level.tier;

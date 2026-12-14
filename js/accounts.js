@@ -404,8 +404,8 @@ function renderAccounts(users) {
     if (!user.stakeUsername) stakeLabel.className = "accounts-kick-id";
     stakeLabel.textContent = user.stakeUsername
       ? user.stakeCodeVerified
-        ? `Thrill: ${user.stakeUsername} (verified)`
-        : `Thrill: ${user.stakeUsername} (unverified)`
+        ? `LIQD: ${user.stakeUsername} (verified)`
+        : `LIQD: ${user.stakeUsername} (unverified)`
       : `Kick ID ${user.kickUserId}`;
 
     const editStakeBtn = document.createElement("button");
@@ -413,21 +413,21 @@ function renderAccounts(users) {
     editStakeBtn.className = "btn btn-sm btn-outline accounts-stake-edit";
     editStakeBtn.textContent = user.stakeUsername ? "Edit" : "Link";
     editStakeBtn.title = user.stakeUsername
-      ? "Edit linked Thrill username"
-      : "Link a Thrill username";
+      ? "Edit linked LIQD username"
+      : "Link a LIQD username";
 
     const showStakeEditor = () => {
       stakeRow.replaceChildren();
 
       const prefix = document.createElement("span");
       prefix.className = "accounts-kick-id";
-      prefix.textContent = "Thrill:";
+      prefix.textContent = "LIQD:";
 
       const input = document.createElement("input");
       input.type = "text";
       input.className = "accounts-stake-input";
       input.value = user.stakeUsername || "";
-      input.placeholder = "Thrill username";
+      input.placeholder = "LIQD username";
       input.autocomplete = "off";
       input.spellcheck = false;
       input.maxLength = 24;
@@ -536,7 +536,7 @@ function renderAccounts(users) {
         user.lastLoginLocation || user.lastLoginIp || "—"
       ),
       createMetaItem(
-        "Thrill linked",
+        "LIQD linked",
         user.stakeLinkedAt ? formatDate(user.stakeLinkedAt) : "Not linked"
       )
     );
@@ -783,7 +783,7 @@ async function removeAccount(kickUserId, username, button) {
 async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, cancelButton) {
   if (saveButton) saveButton.disabled = true;
   if (cancelButton) cancelButton.disabled = true;
-  setAccountsStatus("Updating Thrill username...");
+  setAccountsStatus("Updating LIQD username...");
 
   try {
     const response = await fetch("/api/users/set-stake", {
@@ -799,8 +799,8 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
     } catch {
       setAccountsStatus(
         response.ok
-          ? "Could not update Thrill username."
-          : `Could not update Thrill username (${response.status}).`,
+          ? "Could not update LIQD username."
+          : `Could not update LIQD username (${response.status}).`,
         "error"
       );
       return;
@@ -808,7 +808,7 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
 
     if (!response.ok) {
       setAccountsStatus(
-        data.error || "Could not update Thrill username.",
+        data.error || "Could not update LIQD username.",
         "error"
       );
       return;
@@ -816,10 +816,10 @@ async function setAccountStakeUsername(kickUserId, stakeUsername, saveButton, ca
 
     allUsers = data.users || [];
     altClusters = data.altClusters || [];
-    setAccountsStatus("Thrill username updated.", "success");
+    setAccountsStatus("LIQD username updated.", "success");
     renderFilteredAccounts();
   } catch {
-    setAccountsStatus("Could not update Thrill username.", "error");
+    setAccountsStatus("Could not update LIQD username.", "error");
   } finally {
     if (saveButton) saveButton.disabled = false;
     if (cancelButton) cancelButton.disabled = false;
@@ -1021,8 +1021,8 @@ function isAffiliateSyncMessageOrigin(origin) {
       host.endsWith(".liqd.com") ||
       host === "liqd.gg" ||
       host.endsWith(".liqd.gg") ||
-      host === "thrill.com" ||
-      host.endsWith(".thrill.com") ||
+      host === "liqd.com" ||
+      host.endsWith(".liqd.com") ||
       host === "affilka.com" ||
       host.endsWith(".affilka.com") ||
       host.includes("affilka") ||
@@ -1033,7 +1033,7 @@ function isAffiliateSyncMessageOrigin(origin) {
   }
 }
 
-function buildThrillAffiliateSyncScript({ token, apiBase, openerOrigins }) {
+function buildLIQDAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   const importUrl = `${apiBase}/api/users/affiliate-roster/import-sync`;
   const allowedOpeners = Array.isArray(openerOrigins)
     ? openerOrigins
@@ -1059,7 +1059,7 @@ function buildThrillAffiliateSyncScript({ token, apiBase, openerOrigins }) {
   };
 
   const BLOCKED = new Set([
-    "liqd", "thrill", "captainbonk", "admin", "profile", "affiliates", "affiliate",
+    "liqd", "liqd", "captainbonk", "admin", "profile", "affiliates", "affiliate",
     "dashboard", "reports", "statistics", "players", "player", "username",
     "account", "accounts", "referrals", "referral", "campaign", "campaigns",
     "total", "active", "inactive", "deposit", "deposits", "ngr", "ftd",
@@ -1456,7 +1456,7 @@ function buildThrillAffiliateSyncScript({ token, apiBase, openerOrigins }) {
     const host = location.hostname.replace(/^www\\./, "").toLowerCase();
     const allowedHost =
       /liqd\\.(com|gg)$/i.test(host) ||
-      /thrill\\.(com|gg)$/i.test(host) ||
+      /liqd\\.(com|gg)$/i.test(host) ||
       host.includes("affilka") ||
       host.includes("partner");
     if (!allowedHost) {
@@ -1756,13 +1756,13 @@ async function syncAffiliateRosterFromApi() {
     return;
   }
   if (data.keyMissing) {
-    await startThrillAffiliateSync();
+    await startLIQDAffiliateSync();
     return;
   }
   throw new Error(data.error || "Could not load the LIQD partner leaderboard.");
 }
 
-async function startThrillAffiliateSync() {
+async function startLIQDAffiliateSync() {
   ensureAffiliateSyncMessageListener();
   setAccountsStatus("Preparing LIQD affiliate sync…");
   hideAffiliateSyncScript();
@@ -1778,7 +1778,7 @@ async function startThrillAffiliateSync() {
     );
   }
 
-  const script = buildThrillAffiliateSyncScript({
+  const script = buildLIQDAffiliateSyncScript({
     token: tokenData.token,
     apiBase: resolveAffiliateSyncApiBase(),
     openerOrigins: resolveAffiliateOpenerOrigins(),
@@ -1846,7 +1846,7 @@ function filterAffiliateUsernameList(values) {
     "usd",
     "eur",
     "liqd",
-    "thrill",
+    "liqd",
     "captainbonk",
     "admin",
     "username",

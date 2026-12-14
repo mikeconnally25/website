@@ -28,7 +28,7 @@ import {
   handleBonusHuntSlots,
   handleBonusHuntSlotsImport,
   handleBonusHuntSlotsImportSync,
-  handleBonusHuntSlotsSyncThrill,
+  handleBonusHuntSlotsSyncLIQD,
   handleBonusHuntSlotsSyncToken,
   handleBonusHuntSlotsSyncStatus,
   handleKickChatSubscribe,
@@ -234,8 +234,8 @@ app.post("/api/bonus-hunt/history/remove", (req, res) =>
   handleBonusHuntHistoryRemove(req, res)
 );
 app.get("/api/bonus-hunt/slots", (req, res) => handleBonusHuntSlots(req, res));
-app.post("/api/bonus-hunt/slots/sync-thrill", (req, res) =>
-  handleBonusHuntSlotsSyncThrill(req, res)
+app.post("/api/bonus-hunt/slots/sync-liqd", (req, res) =>
+  handleBonusHuntSlotsSyncLIQD(req, res)
 );
 app.post("/api/bonus-hunt/slots/import", (req, res) =>
   handleBonusHuntSlotsImport(req, res)
@@ -534,6 +534,6 @@ app.listen(PORT, () => {
   console.log(`Kick redirect URI: ${process.env.KICK_REDIRECT_URI || `http://localhost:${PORT}/api/auth/callback`}`);
   startLocalChatPromoScheduler();
   startLocalAffDropScheduler();
-  console.log("Kick chat promo: Thrill signup every 10m while live");
+  console.log("Kick chat promo: LIQD signup every 10m while live");
   console.log("AFF drop bot: random AFF chatter every 10m while enabled + live");
 });
