@@ -85,6 +85,9 @@ function renderChallenges(data) {
     meta.className = "challenge-meta";
     const bits = [`Goal ${money(challenge.targetWagered)}`];
     if (challenge.reward) bits.push(`Reward ${challenge.reward}`);
+    if (challenge.claimLimit) {
+      bits.push(`${challenge.claimedCount || 0} of ${challenge.claimLimit} claimed`);
+    }
     meta.textContent = bits.join(" · ");
 
     card.append(head, dates, meta);
@@ -117,17 +120,26 @@ function renderChallenges(data) {
     const claim = document.createElement("button");
     claim.type = "button";
     claim.className = "btn btn-sm btn-primary";
-    if (challenge.claimed) {
-      claim.textContent = "Claimed";
-      claim.disabled = true;
-    } else if (challenge.canClaim) {
-      claim.textContent = "Claim challenge";
+    const unlocked = Boolean(challenge.canClaim) && !challenge.claimed;
+    claim.textContent = challenge.claimed ? "Claimed" : "Claim challenge";
+    claim.disabled = !unlocked;
+    claim.setAttribute("aria-disabled", unlocked ? "false" : "true");
+    if (unlocked) {
       claim.addEventListener("click", () => claimChallenge(challenge.id, claim));
-    } else {
-      claim.textContent = "Claim challenge";
-      claim.disabled = true;
     }
     actions.append(claim);
+
+    if (!unlocked && !challenge.claimed) {
+      const lock = document.createElement("p");
+      lock.className = "challenge-lock";
+      if (challenge.spotsFull) lock.textContent = "Every claim spot is taken.";
+      else if (!data.signedIn) lock.textContent = "Sign in to claim.";
+      else if (!data.liqdUsername) lock.textContent = "Link LIQD to claim.";
+      else if (challenge.status === "upcoming") lock.textContent = "Claiming opens on the start date.";
+      else if (!challenge.requirementMet) lock.textContent = "Claim unlocks when the wager goal is met.";
+      else lock.textContent = "Claim is locked until the requirement is met.";
+      card.append(lock);
+    }
 
     if (data.isAdmin) {
       const close = document.createElement("button");
@@ -186,6 +198,13 @@ async function loadChallenges({ quiet = false } = {}) {
 }
 
 async function claimChallenge(id, button) {
+  const challenge = (latest?.challenges || []).find((entry) => entry.id === id);
+  if (!challenge?.canClaim) {
+    button.disabled = true;
+    button.setAttribute("aria-disabled", "true");
+    setStatus("Claim unlocks when the wager goal is met.", "error");
+    return;
+  }
   button.disabled = true;
   setStatus("Checking your LIQD wager...");
   try {
@@ -238,6 +257,7 @@ form?.addEventListener("submit", async (event) => {
     startsOn: document.getElementById("challenge-start")?.value,
     endsOn: document.getElementById("challenge-end")?.value,
     targetWagered: document.getElementById("challenge-target")?.value,
+    claimLimit: Number(document.getElementById("challenge-limit")?.value),
     description: document.getElementById("challenge-description")?.value,
   };
 

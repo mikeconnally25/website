@@ -16679,8 +16679,14 @@ button.one-v-one-name:focus-visible {
 .challenge-dates,
 .challenge-meta,
 .challenge-description,
-.challenge-progress {
+.challenge-progress,
+.challenge-lock {
   margin: 0.4rem 0 0;
+}
+
+.challenge-lock {
+  color: var(--text-muted);
+  font-size: 0.86rem;
 }
 
 .challenge-bar {
