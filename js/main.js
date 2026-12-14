@@ -394,9 +394,7 @@ function ensureFooterContact() {
   const contact = document.createElement("p");
   contact.id = "footer-contact";
   contact.className = "footer-contact";
-  contact.innerHTML =
-    'Contact: email <a href="mailto:vzqie@yahoo.com">vzqie@yahoo.com</a>' +
-    ' · <a href="/privacy/">Privacy Policy</a>';
+  contact.innerHTML = '<a href="/privacy/">Privacy Policy</a>';
 
   const brand = footerInner.querySelector(".footer-brand");
   if (brand) {

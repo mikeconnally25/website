@@ -155,6 +155,20 @@ function renderChallenges(data) {
   });
 }
 
+function claimDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+  const stamp = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
+  return `${stamp} ET`;
+}
+
 function renderClaims(data) {
   if (!claimsPanel) return;
   claimsPanel.classList.toggle("is-hidden", !data.isAdmin);
@@ -164,10 +178,25 @@ function renderClaims(data) {
   claimsList?.replaceChildren();
   claims.forEach((claim) => {
     const item = document.createElement("li");
-    const when = claim.claimedAt
-      ? new Date(claim.claimedAt).toLocaleString("en-US", { timeZone: "America/New_York" })
-      : "";
-    item.textContent = `${claim.kickUsername || "Player"} · ${claim.liqdUsername || "LIQD"} · ${claim.challengeTitle} · ${money(claim.wagered)}${when ? ` · ${when}` : ""}`;
+    const name = document.createElement("strong");
+    name.className = "challenge-claim-user";
+    name.textContent = claim.kickUsername || claim.liqdUsername || "Player";
+
+    const when = document.createElement("span");
+    when.className = "challenge-claim-when";
+    when.textContent = `Claimed ${claimDate(claim.claimedAt)}`;
+
+    const detail = document.createElement("span");
+    detail.className = "challenge-claim-detail";
+    const bits = [];
+    if (claim.challengeTitle) bits.push(claim.challengeTitle);
+    if (claim.liqdUsername && claim.liqdUsername !== name.textContent) {
+      bits.push(claim.liqdUsername);
+    }
+    detail.textContent = bits.join(" · ");
+
+    item.append(name, when);
+    if (detail.textContent) item.append(detail);
     claimsList?.append(item);
   });
 }

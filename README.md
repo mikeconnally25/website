@@ -76,7 +76,7 @@ Optional overrides: `AFFILIATE_SITE=liqd`, `AFFILIATE_CODE=CaptainBonk`. Weekly 
 
 ## Challenges
 
-Admins add challenges on `/challenges/`. Each challenge has a title, reward, Eastern Time start and end dates, a LIQD wager target, and how many people can claim it. Signed-in players who linked a LIQD username see their wager for those dates from the partner leaderboard. The claim button stays locked until that wager meets the target and a claim spot is still open. Claims are listed for admins on the same page.
+Admins add challenges on `/challenges/`. Each challenge has a title, reward, Eastern Time start and end dates, a LIQD wager target, and how many people can claim it. Signed-in players who linked a LIQD username see their wager for those dates from the partner leaderboard. The claim button stays locked until that wager meets the target and a claim spot is still open. Claims are listed for admins on the same page, with each player's username and the date they claimed.
 
 ## What’s included
 
