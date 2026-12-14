@@ -1738,6 +1738,30 @@ function ensureAffiliateSyncMessageListener() {
   });
 }
 
+async function syncAffiliateRosterFromApi() {
+  setAccountsStatus("Loading the LIQD partner leaderboard…");
+  const response = await fetch("/api/users/affiliate-roster/sync-api", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { Accept: "application/json" },
+  });
+  const data = await response.json().catch(() => ({}));
+  if (response.ok) {
+    paintAffiliateRoster(data);
+    await loadAccounts();
+    setAccountsStatus(
+      `Loaded ${data.count || 0} LIQD AFF usernames from the partner leaderboard.`,
+      "success"
+    );
+    return;
+  }
+  if (data.keyMissing) {
+    await startThrillAffiliateSync();
+    return;
+  }
+  throw new Error(data.error || "Could not load the LIQD partner leaderboard.");
+}
+
 async function startThrillAffiliateSync() {
   ensureAffiliateSyncMessageListener();
   setAccountsStatus("Preparing LIQD affiliate sync…");
@@ -1982,7 +2006,7 @@ function initSearch() {
       const button = event.currentTarget;
       button.disabled = true;
       try {
-        await startThrillAffiliateSync();
+        await syncAffiliateRosterFromApi();
       } catch (error) {
         setAccountsStatus(
           error.message || "Could not sync LIQD affiliates.",
