@@ -16,19 +16,6 @@ let uncFirstPaint = true;
 let uncLoadedOnce = false;
 let uncLastSignature = "";
 
-const PRIZE_BY_RANK = {
-  1: 2000,
-  2: 1000,
-  3: 600,
-  4: 500,
-  5: 300,
-  6: 200,
-  7: 100,
-  8: 100,
-  9: 100,
-  10: 100,
-};
-
 const UNC_PRIZE_BY_RANK = {
   1: "$100",
   2: "$50",
@@ -55,21 +42,6 @@ function formatPlace(rank) {
   if (rank === 2) return "2nd";
   if (rank === 3) return "3rd";
   return `${rank}th`;
-}
-
-function getPrizeForRank(rank) {
-  return PRIZE_BY_RANK[rank] ?? null;
-}
-
-function formatPrize(rank) {
-  const amount = getPrizeForRank(rank);
-  if (!amount) return "—";
-
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(amount);
 }
 
 function formatUncPrize(rank) {
@@ -261,17 +233,13 @@ function createPodiumCard(place, entry, leader) {
   if (entry) paintAmount(wager, entry.wagered);
   else wager.textContent = "";
 
-  const prize = document.createElement("span");
-  prize.className = "lb-podium-prize";
-  prize.textContent = formatPrize(entry?.rank ?? place);
-
   const bar = document.createElement("span");
   bar.className = "lb-bar";
   bar.setAttribute("aria-hidden", "true");
   const fill = document.createElement("span");
   bar.append(fill);
 
-  card.append(placeEl, name, wager, prize, bar);
+  card.append(placeEl, name, wager, bar);
   if (entry) {
     fillBar(bar, shareOfLeader(entry, leader), isInitialRender);
     card.addEventListener("click", () => focusStanding(entry.rank));
@@ -344,11 +312,7 @@ function createStanding(entry, leader, index) {
   wager.className = "lb-wager";
   paintAmount(wager, entry.wagered);
 
-  const prize = document.createElement("span");
-  prize.className = "lb-prize";
-  prize.textContent = formatPrize(entry.rank);
-
-  row.append(rank, player, wager, prize);
+  row.append(rank, player, wager);
   row.addEventListener("click", () => {
     const open = row.getAttribute("aria-expanded") === "true";
     document

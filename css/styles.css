@@ -3316,6 +3316,11 @@ button.one-v-one-name:focus-visible {
   align-items: center;
 }
 
+#lb-panel-stake .lb-cols,
+#lb-panel-stake .lb-row {
+  grid-template-columns: 2.6rem minmax(0, 1fr) 8.2rem;
+}
+
 .lb-cols {
   padding: 0 0.85rem 0.45rem;
   color: var(--text-muted);
@@ -3525,6 +3530,11 @@ button.one-v-one-name:focus-visible {
   .lb-row {
     grid-template-columns: 2.1rem minmax(0, 1fr) auto auto;
     gap: 0.45rem;
+  }
+
+  #lb-panel-stake .lb-cols,
+  #lb-panel-stake .lb-row {
+    grid-template-columns: 2.1rem minmax(0, 1fr) auto;
   }
 
   .lb-wager,
