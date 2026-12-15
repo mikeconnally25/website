@@ -281,7 +281,7 @@ function ensureMenuSubnav() {
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "site-drawer-panel");
   toggle.innerHTML =
-    '<span class="site-drawer-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>Menu';
+    '<span class="site-drawer-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>Browse';
 
   const backdrop = document.createElement("button");
   backdrop.type = "button";

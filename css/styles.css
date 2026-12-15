@@ -1,33 +1,35 @@
 :root {
-  /* Fresh CaptainBonk system — midnight slate + copper signal */
-  --bg: #07090d;
-  --bg-elevated: #0e131a;
-  --bg-card: #141b24;
-  --bg-card-rich: linear-gradient(165deg, rgba(22, 30, 40, 0.96), rgba(8, 11, 16, 0.94));
-  --border: rgba(212, 168, 90, 0.22);
-  --border-strong: rgba(242, 205, 122, 0.55);
-  --text: #f2eee6;
-  --text-muted: #9aa3ae;
-  --accent: #d4a85a;
-  --accent-bright: #f2cd7a;
-  --accent-deep: #8f6a2e;
-  --accent-dim: rgba(212, 168, 90, 0.14);
-  --teal: #141b24;
-  --teal-deep: #0a0d12;
-  --red: #e85d5d;
-  --heading-gradient: linear-gradient(105deg, #fff6e0 0%, #f2cd7a 38%, #d4a85a 72%, #8f6a2e 100%);
-  --surface-glow: radial-gradient(circle, rgba(212, 168, 90, 0.14), transparent 70%);
-  --radius: 10px;
-  --radius-sm: 7px;
-  --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
-  --font-display: "Syne", sans-serif;
-  --font-body: "Figtree", sans-serif;
-  --container: 1140px;
-  --header-height: 72px;
+  /* CaptainBonk redesign — ink stage + mint signal + coral action */
+  --bg: #0a0d10;
+  --bg-elevated: #12171c;
+  --bg-card: #171d24;
+  --bg-card-rich: linear-gradient(165deg, rgba(23, 29, 36, 0.98), rgba(10, 13, 16, 0.96));
+  --border: rgba(120, 220, 170, 0.18);
+  --border-strong: rgba(120, 220, 170, 0.42);
+  --text: #edf2f0;
+  --text-muted: #93a099;
+  --accent: #3dff9a;
+  --accent-bright: #7dffb8;
+  --accent-deep: #1aa85f;
+  --accent-dim: rgba(61, 255, 154, 0.12);
+  --action: #ff6b3d;
+  --action-deep: #d94a1f;
+  --teal: #12171c;
+  --teal-deep: #0a0d10;
+  --red: #ff5d6c;
+  --heading-gradient: linear-gradient(105deg, #ffffff 0%, #edf2f0 42%, #7dffb8 100%);
+  --surface-glow: radial-gradient(circle, rgba(61, 255, 154, 0.12), transparent 70%);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.28);
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --container: 1120px;
+  --header-height: 68px;
   --kick: #53fc18;
-  --signal: #6dff4a;
-  --ink-line: rgba(242, 238, 230, 0.08);
+  --signal: #3dff9a;
+  --ink-line: rgba(237, 242, 240, 0.08);
 }
 
 *,
@@ -83,24 +85,24 @@ ul {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(ellipse 65% 50% at 12% -8%, rgba(212, 168, 90, 0.16), transparent 58%),
-    radial-gradient(ellipse 50% 40% at 90% 8%, rgba(83, 252, 24, 0.05), transparent 55%),
-    radial-gradient(ellipse 55% 45% at 78% 100%, rgba(143, 106, 46, 0.18), transparent 68%),
-    linear-gradient(180deg, #07090d 0%, #0a1016 48%, #07090d 100%);
+    radial-gradient(ellipse 70% 48% at 8% -6%, rgba(61, 255, 154, 0.12), transparent 58%),
+    radial-gradient(ellipse 48% 40% at 92% 12%, rgba(255, 107, 61, 0.08), transparent 55%),
+    radial-gradient(ellipse 55% 42% at 70% 100%, rgba(26, 168, 95, 0.12), transparent 68%),
+    linear-gradient(180deg, #0a0d10 0%, #0e1318 48%, #0a0d10 100%);
 }
 
 .bg-glow::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.35;
+  opacity: 0.28;
   background-image:
     repeating-linear-gradient(
       -18deg,
       transparent 0,
-      transparent 11px,
-      rgba(242, 238, 230, 0.015) 11px,
-      rgba(242, 238, 230, 0.015) 12px
+      transparent 12px,
+      rgba(237, 242, 240, 0.016) 12px,
+      rgba(237, 242, 240, 0.016) 13px
     );
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 85%);
 }

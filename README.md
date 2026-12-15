@@ -78,6 +78,10 @@ Optional overrides: `AFFILIATE_SITE=liqd`, `AFFILIATE_CODE=CaptainBonk`. Weekly 
 
 Admins add challenges on `/challenges/`. Each challenge has a title, reward, Eastern Time start and end dates, a LIQD wager target, and how many people can claim it. Signed-in players who linked a LIQD username see their wager for those dates from the partner leaderboard. The claim button stays locked until that wager meets the target and a claim spot is still open. Claims are listed for admins on the same page, with each player's username and the date they claimed.
 
+## Design
+
+The site uses a shared redesign layer (`css/redesign.css`) over the feature styles: ink stage palette, mint signal, coral actions, and a clearer homepage order — brand hero, live stream, explore directory, house games, then connect. Every existing feature stays wired the same.
+
 ## What’s included
 
 Same layout family as the reference site: house games, live Kick player, Discord/Kick links, community chat UI, giveaways, leaderboards, store, slot tools, and related API routes.
