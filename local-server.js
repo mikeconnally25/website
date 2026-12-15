@@ -63,6 +63,7 @@ import {
   handleGuessSubscribersOnly,
 } from "./lib/guess-handlers.js";
 import { handleLeaderboardGet } from "./lib/leaderboard-handlers.js";
+import { handleKickVodGet } from "./lib/kick-vod.js";
 import {
   handleChallengeClaim,
   handleChallengeClose,
@@ -290,6 +291,7 @@ app.get("/api/kick/bot/status", (req, res) => handleKickBotStatus(req, res));
 app.get("/api/kick/credentials-check", (req, res) => handleKickCredentialsCheck(req, res));
 app.get("/api/kick/setup-status", (req, res) => handleKickSetupStatus(req, res));
 app.get("/api/leaderboard", (req, res) => handleLeaderboardGet(req, res));
+app.get("/api/kick/vod", (req, res) => handleKickVodGet(req, res));
 app.get("/api/challenges", (req, res) => handleChallengesGet(req, res));
 app.post("/api/challenges", (req, res) => handleChallengeCreate(req, res));
 app.post("/api/challenges/claim", (req, res) => handleChallengeClaim(req, res));

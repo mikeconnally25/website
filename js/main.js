@@ -61,11 +61,18 @@ function formatStreamAge(timestamp) {
   return `${Math.round(hours / 24)}d ago`;
 }
 
-function updatePlayerHeader({ watchTitle, watchSubtitle, watchAge = "" }) {
+function updatePlayerHeader({
+  watchEyebrow = "On air",
+  watchTitle,
+  watchSubtitle,
+  watchAge = "",
+}) {
+  const watchEyebrowEl = document.getElementById("watch-eyebrow");
   const watchTitleEl = document.getElementById("watch-title");
   const watchSubtitleEl = document.getElementById("watch-subtitle");
   const watchAgeEl = document.getElementById("watch-age");
 
+  if (watchEyebrowEl) watchEyebrowEl.textContent = watchEyebrow;
   if (watchTitleEl) watchTitleEl.textContent = watchTitle;
   if (watchSubtitleEl) watchSubtitleEl.textContent = watchSubtitle;
   if (watchAgeEl) watchAgeEl.textContent = watchAge;
@@ -83,6 +90,7 @@ function showLivePlayer(livestream) {
 
   const sessionTitle = cleanSessionTitle(livestream?.session_title, "Live on Kick");
   updatePlayerHeader({
+    watchEyebrow: "On air",
     watchTitle: "Live Stream",
     watchSubtitle: sessionTitle,
     watchAge: "Live now",
@@ -114,6 +122,7 @@ function showVodPlayer(vod) {
 
   const sessionTitle = cleanSessionTitle(vod.session_title, "Latest VOD");
   updatePlayerHeader({
+    watchEyebrow: "Replay",
     watchTitle: "Latest VOD",
     watchSubtitle: sessionTitle,
     watchAge: formatStreamAge(getVodTimestamp(vod)),
@@ -126,6 +135,7 @@ function showOfflineState() {
   document.getElementById("player-offline")?.classList.remove("is-hidden");
 
   updatePlayerHeader({
+    watchEyebrow: "Offline",
     watchTitle: "Offline",
     watchSubtitle: "No stream or VOD right now.",
     watchAge: "",
@@ -140,6 +150,15 @@ async function fetchKickJson(path) {
   const response = await fetch(url.toString(), { cache: "no-store" });
   if (!response.ok) throw new Error(`Kick API failed: ${path}`);
   return response.json();
+}
+
+async function fetchSiteVod() {
+  const response = await fetch(`/api/kick/vod?_ts=${Date.now()}`, {
+    cache: "no-store",
+  });
+  if (!response.ok) return null;
+  const data = await response.json();
+  return data?.vod?.source ? data.vod : null;
 }
 
 function getVodTimestamp(item) {
@@ -174,8 +193,9 @@ function getLatestPublicVod(videos) {
   const entries = normalizeVideosPayload(videos)
     .filter((item) => {
       const video = item?.video;
+      const source = String(item?.source || item?.recording_url || "").trim();
       return (
-        Boolean(item?.source) &&
+        Boolean(source) &&
         Boolean(video) &&
         !video.is_private &&
         !video.is_pruned &&
@@ -183,6 +203,10 @@ function getLatestPublicVod(videos) {
         video.status === "public"
       );
     })
+    .map((item) => ({
+      ...item,
+      source: String(item.source || item.recording_url || "").trim(),
+    }))
     .sort((a, b) => getVodTimestamp(b) - getVodTimestamp(a));
 
   return entries[0] || null;
@@ -195,6 +219,12 @@ async function loadPlayer() {
 
     if (isLive) {
       showLivePlayer(channel.livestream);
+      return;
+    }
+
+    const siteVod = await fetchSiteVod();
+    if (siteVod) {
+      showVodPlayer(siteVod);
       return;
     }
 
