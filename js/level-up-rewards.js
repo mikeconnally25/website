@@ -202,23 +202,21 @@ function formatMoney(value) {
 }
 
 function rewardCopy(level) {
-  if (level.liqdBonus != null && level.CaptainBonkBonus != null) {
+  if (level.CaptainBonkBonus != null) {
     const reload = level.reload
-      ? " + recent gameplay bonus + daily reload bonus"
-      : " + recent gameplay bonus";
-    return `<strong>LIQD</strong> Gives <strong>${formatMoney(
-      level.liqdBonus
-    )}</strong>${reload} &amp; <strong>CaptainBonk</strong> gives <strong>${formatMoney(
+      ? " Emerald+ may also unlock host reloads."
+      : "";
+    return `<strong>LIQD</strong> gives an amount based on wager and recent gameplay. <strong>CaptainBonk</strong> gives <strong>${formatMoney(
       level.CaptainBonkBonus
-    )}</strong> extra on top.`;
+    )}</strong> lossback from the previous rank up.${reload}`;
   }
   if (level.wager === 0) {
     return "Starting rank on LIQD. Keep wagering under code <strong>CaptainBonk</strong> to climb.";
   }
   if (level.reload) {
-    return "LIQD rank-up bonus varies by play. Open a Discord ticket when you hit this rank for the CaptainBonk bonus. Emerald+ may unlock host reloads.";
+    return "<strong>LIQD</strong> gives an amount based on wager and recent gameplay. <strong>CaptainBonk</strong> gives lossback from the previous rank up — open a Discord ticket when you hit this rank. Emerald+ may unlock host reloads.";
   }
-  return "LIQD rank-up bonus varies by play. Open a Discord ticket when you hit this rank for the CaptainBonk bonus.";
+  return "<strong>LIQD</strong> gives an amount based on wager and recent gameplay. <strong>CaptainBonk</strong> gives lossback from the previous rank up — open a Discord ticket when you hit this rank.";
 }
 
 function iconSvg(level) {
