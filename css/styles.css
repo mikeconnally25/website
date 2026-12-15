@@ -1073,21 +1073,21 @@ body.stake-link-open {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 48% 55% at 10% 12%, rgba(61, 224, 196, 0.06), transparent 62%),
-    radial-gradient(ellipse 42% 48% at 90% 80%, rgba(31, 157, 75, 0.04), transparent 64%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 48%, rgba(231, 236, 242, 0.2));
+    radial-gradient(ellipse 48% 55% at 10% 12%, rgba(61, 224, 196, 0.07), transparent 62%),
+    radial-gradient(ellipse 42% 48% at 90% 80%, rgba(255, 138, 61, 0.05), transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 48%, rgba(0, 0, 0, 0.28));
 }
 
 .section-atmosphere::before {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.35;
+  opacity: 0.28;
   background-image:
-    linear-gradient(rgba(18, 28, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 28, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(238, 242, 246, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 242, 246, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 90%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 90%);
 }
 
 .section-header {
