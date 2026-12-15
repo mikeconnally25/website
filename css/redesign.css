@@ -230,12 +230,12 @@ h1, h2 {
 /* —— Hero —— */
 .home-page .brand-hero.section {
   position: relative;
-  min-height: min(92vh, 52rem);
+  min-height: min(68vh, 36rem);
   display: grid;
   align-items: end;
   overflow: hidden;
   background: #0b0d10;
-  padding-bottom: 2.6rem;
+  padding-bottom: 2.35rem;
 }
 
 .brand-hero-media {
@@ -279,7 +279,7 @@ h1, h2 {
 }
 
 .brand-hero-frame {
-  padding: clamp(5rem, 12vw, 7rem) 0 3.25rem;
+  padding: clamp(2.75rem, 6vw, 4rem) 0 2.35rem;
 }
 
 .brand-hero-copy {
@@ -288,9 +288,9 @@ h1, h2 {
 }
 
 .brand-hero-mark {
-  margin: 0 0 1rem;
+  margin: 0 0 0.7rem;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 13vw, 7.2rem);
+  font-size: clamp(2.8rem, 10vw, 5.6rem);
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 0.82;
@@ -300,9 +300,9 @@ h1, h2 {
 }
 
 .brand-hero-title {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-body);
-  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -315,11 +315,11 @@ h1, h2 {
 }
 
 .brand-hero-lede {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.15rem;
   max-width: 26rem;
   color: rgba(238, 242, 246, 0.82);
-  font-size: 1.02rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .brand-hero-lede strong {
@@ -1124,17 +1124,21 @@ h1, h2 {
     width: min(100% - 1.5rem, var(--container)) !important;
   }
 
+  .home-page .brand-hero.section {
+    min-height: min(62vh, 30rem);
+  }
+
   .brand-hero-frame {
-    padding: 4.5rem 0 3.5rem;
+    padding: 3rem 0 2.5rem;
   }
 
   .brand-hero-mark {
-    font-size: clamp(2.8rem, 18vw, 4rem);
+    font-size: clamp(2.4rem, 14vw, 3.4rem);
   }
 
   .brand-hero-actions {
     width: 100%;
-    padding-bottom: 3.25rem;
+    padding-bottom: 2.5rem;
   }
 
   .brand-hero-cta,
