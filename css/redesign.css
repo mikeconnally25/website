@@ -135,6 +135,17 @@ body:has(#site-drawer) .nav-toggle {
   color: #eef2f6 !important;
   border-right: 3px solid var(--band-lime) !important;
   box-shadow: none !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+.site-drawer-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .site-drawer-title,
