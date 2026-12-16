@@ -32,26 +32,16 @@ function clearAuthQuery() {
 }
 
 let currentAuthUser = null;
+let adminKeyRequired = false;
 
-const CLIENT_ADMIN_USERNAMES = new Set([
-  "captainbonk",
-  "vzqie",
-  "lautaro_arg12",
-  "poopooloverboy",
-]);
-const CLIENT_ADMIN_USER_IDS = new Set(["18635"]);
-
+/** Trust only the server-issued isAdmin flag — never elevate in the browser. */
 function normalizeAuthUser(user) {
   if (!user || typeof user !== "object") return null;
-  const username = String(user.username || "")
-    .trim()
-    .toLowerCase();
-  const kickUserId = String(user.kickUserId || "").trim();
-  const isAdmin =
-    Boolean(user.isAdmin) ||
-    (username && CLIENT_ADMIN_USERNAMES.has(username)) ||
-    (kickUserId && CLIENT_ADMIN_USER_IDS.has(kickUserId));
-  return { ...user, isAdmin };
+  return {
+    ...user,
+    isAdmin: Boolean(user.isAdmin),
+    canUnlockAdmin: Boolean(user.canUnlockAdmin),
+  };
 }
 
 function copyPlainTextNow(value) {
@@ -366,6 +356,90 @@ async function submitStakeLink() {
   }
 }
 
+function ensureAdminUnlockUi() {
+  const member = document.getElementById("auth-member");
+  if (!member) return null;
+
+  let button = document.getElementById("admin-unlock-btn");
+  if (!button) {
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = "admin-unlock-btn";
+    button.className = "btn btn-sm btn-outline is-hidden";
+    button.textContent = "Admin key";
+    button.title = "Unlock admin tools with your encrypted admin key";
+    button.addEventListener("click", () => {
+      void promptAdminUnlock();
+    });
+    const logout = document.getElementById("auth-logout");
+    if (logout) member.insertBefore(button, logout);
+    else member.append(button);
+  }
+
+  let lockBtn = document.getElementById("admin-lock-btn");
+  if (!lockBtn) {
+    lockBtn = document.createElement("button");
+    lockBtn.type = "button";
+    lockBtn.id = "admin-lock-btn";
+    lockBtn.className = "btn btn-sm btn-outline is-hidden";
+    lockBtn.textContent = "Lock admin";
+    lockBtn.title = "Lock admin tools on this device";
+    lockBtn.addEventListener("click", () => {
+      void lockAdminAccess();
+    });
+    const logout = document.getElementById("auth-logout");
+    if (logout) member.insertBefore(lockBtn, logout);
+    else member.append(lockBtn);
+  }
+
+  return { button, lockBtn };
+}
+
+async function promptAdminUnlock() {
+  const key = window.prompt("Enter admin access key");
+  if (key == null) return;
+  if (!String(key).trim()) {
+    showDailyClaimToast("Enter your admin access key.", true);
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/auth/admin-unlock", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: String(key).trim() }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      showDailyClaimToast(data.error || "Admin unlock failed.", true);
+      return;
+    }
+    showDailyClaimToast("Admin tools unlocked.", false);
+    await loadAuthState();
+  } catch {
+    showDailyClaimToast("Admin unlock failed.", true);
+  }
+}
+
+async function lockAdminAccess() {
+  try {
+    const response = await fetch("/api/auth/admin-lock", {
+      method: "POST",
+      credentials: "same-origin",
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      showDailyClaimToast(data.error || "Could not lock admin.", true);
+      return;
+    }
+    showDailyClaimToast("Admin tools locked.", false);
+    await loadAuthState();
+  } catch {
+    showDailyClaimToast("Could not lock admin.", true);
+  }
+}
+
 function renderAuthState(user) {
   user = normalizeAuthUser(user);
   currentAuthUser = user || null;
@@ -380,6 +454,7 @@ function renderAuthState(user) {
   const avatarEl = document.getElementById("auth-avatar");
   const toast = document.getElementById("auth-toast");
   const gameUsername = document.getElementById("game-username");
+  const unlockUi = ensureAdminUnlockUi();
 
   if (!guest || !member) return;
 
@@ -395,6 +470,15 @@ function renderAuthState(user) {
     }
     if (adminCommandsNav) {
       adminCommandsNav.classList.toggle("is-hidden", !user.isAdmin);
+    }
+    if (unlockUi?.button) {
+      unlockUi.button.classList.toggle("is-hidden", !user.canUnlockAdmin);
+    }
+    if (unlockUi?.lockBtn) {
+      unlockUi.lockBtn.classList.toggle(
+        "is-hidden",
+        !(adminKeyRequired && user.isAdmin)
+      );
     }
     if (stakeBadge) {
       const isVerified = Boolean(
@@ -433,6 +517,8 @@ function renderAuthState(user) {
     if (adminAccountsNav) adminAccountsNav.classList.add("is-hidden");
     if (adminCommandsNav) adminCommandsNav.classList.add("is-hidden");
     if (stakeBadge) stakeBadge.classList.add("is-hidden");
+    if (unlockUi?.button) unlockUi.button.classList.add("is-hidden");
+    if (unlockUi?.lockBtn) unlockUi.lockBtn.classList.add("is-hidden");
     hideStakeLinkModal();
     setDailyClaimVisible(false);
   }
@@ -494,13 +580,22 @@ async function loadAuthState() {
   try {
     const response = await fetch("/api/auth/me", { credentials: "same-origin" });
     if (!response.ok) {
+      adminKeyRequired = false;
       renderAuthState(null);
       return;
     }
 
     const data = await response.json();
-    renderAuthState(data.authenticated ? data.user : null);
+    adminKeyRequired = Boolean(data.adminKeyRequired);
+    const user = data.authenticated
+      ? {
+          ...data.user,
+          canUnlockAdmin: Boolean(data.canUnlockAdmin || data.user?.canUnlockAdmin),
+        }
+      : null;
+    renderAuthState(user);
   } catch {
+    adminKeyRequired = false;
     renderAuthState(null);
   }
 }

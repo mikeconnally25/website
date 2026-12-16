@@ -3,6 +3,8 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import {
+  handleAdminLock,
+  handleAdminUnlock,
   handleCallback,
   handleLogin,
   handleLogout,
@@ -213,6 +215,8 @@ app.use(express.static(__dirname));
 app.get("/api/auth/login", (req, res) => handleLogin(req, res));
 app.get("/api/auth/callback", (req, res) => handleCallback(req, res));
 app.get("/api/auth/me", (req, res) => handleMe(req, res));
+app.post("/api/auth/admin-unlock", (req, res) => handleAdminUnlock(req, res));
+app.post("/api/auth/admin-lock", (req, res) => handleAdminLock(req, res));
 app.post("/api/auth/logout", (req, res) => handleLogout(req, res));
 app.post("/api/guess-the-balance/submit", (req, res) => handleGuessSubmit(req, res));
 app.get("/api/guess-the-balance/status", (req, res) => handleGuessStatus(req, res));

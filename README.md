@@ -42,7 +42,10 @@ KICK_CLIENT_SECRET=paste_client_secret_here
 KICK_REDIRECT_URI=http://localhost:3848/api/auth/callback
 SESSION_SECRET=any-long-random-string
 ADMIN_KICK_USERNAMES=captainbonk,vzqie,lautaro_arg12,poopooloverboy
+ADMIN_ACCESS_KEY=long-random-admin-unlock-secret
 ```
+
+`ADMIN_ACCESS_KEY` is required for website admin tools in production. Allowlisted Kick accounts still have to unlock with that key; the server stores an HMAC admin proof in the session so other users cannot spoof admin from the browser.
 
 Restart `npm run dev`, then open http://localhost:3848 and click **Sign in with Kick**.
 
@@ -53,6 +56,7 @@ Add the same vars in the Vercel project → Settings → Environment Variables, 
 ```env
 SITE_URL=https://www.captainbonk.com
 KICK_REDIRECT_URI=https://www.captainbonk.com/api/auth/callback
+ADMIN_ACCESS_KEY=long-random-admin-unlock-secret
 ```
 
 Update the Kick app Redirect URL to that same production callback (Kick usually allows one redirect per app — switch it when you go live, or create a second Kick app for local).
