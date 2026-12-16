@@ -45,7 +45,7 @@ ADMIN_KICK_USERNAMES=captainbonk,vzqie,lautaro_arg12,poopooloverboy
 ADMIN_ACCESS_KEY=long-random-admin-unlock-secret
 ```
 
-`ADMIN_ACCESS_KEY` is required for website admin tools in production. Allowlisted Kick accounts still have to unlock with that key; the server stores an HMAC admin proof in the session so other users cannot spoof admin from the browser.
+Website admin is fully separate from regular Kick sign-in. Signing in never grants admin tools. Allowlisted Kick accounts must unlock with `ADMIN_ACCESS_KEY`; the server stores an HMAC admin proof in the session. Without that key configured, website admin stays off for everyone. Kick chat/bot commands still use the username allowlist only.
 
 Restart `npm run dev`, then open http://localhost:3848 and click **Sign in with Kick**.
 
