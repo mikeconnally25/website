@@ -26,4 +26,4 @@ data/site-chat.json
 data/game-state.json
 data/challenges.json
 .vercel
-.env*
+.env*data/stream-status.json
