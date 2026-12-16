@@ -893,7 +893,8 @@ body.site-drawer-open {
   justify-content: center;
 }
 
-body.stake-link-open {
+body.stake-link-open,
+body.admin-unlock-open {
   overflow: hidden;
 }
 

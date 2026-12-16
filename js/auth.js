@@ -368,8 +368,10 @@ function ensureAdminUnlockUi() {
     button.className = "btn btn-sm btn-outline is-hidden";
     button.textContent = "Admin key";
     button.title = "Unlock admin tools with your encrypted admin key";
-    button.addEventListener("click", () => {
-      void promptAdminUnlock();
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showAdminUnlockModal();
     });
     const logout = document.getElementById("auth-logout");
     if (logout) member.insertBefore(button, logout);
@@ -384,7 +386,9 @@ function ensureAdminUnlockUi() {
     lockBtn.className = "btn btn-sm btn-outline is-hidden";
     lockBtn.textContent = "Lock admin";
     lockBtn.title = "Lock admin tools on this device";
-    lockBtn.addEventListener("click", () => {
+    lockBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       void lockAdminAccess();
     });
     const logout = document.getElementById("auth-logout");
@@ -395,30 +399,130 @@ function ensureAdminUnlockUi() {
   return { button, lockBtn };
 }
 
-async function promptAdminUnlock() {
-  const key = window.prompt("Enter admin access key");
-  if (key == null) return;
-  if (!String(key).trim()) {
-    showDailyClaimToast("Enter your admin access key.", true);
+function setAdminUnlockError(message) {
+  const error = document.getElementById("admin-unlock-error");
+  if (!error) return;
+  error.textContent = message || "";
+  error.classList.toggle("is-hidden", !message);
+}
+
+function hideAdminUnlockModal() {
+  document.getElementById("admin-unlock-modal")?.classList.add("is-hidden");
+  document.body.classList.remove("admin-unlock-open");
+  setAdminUnlockError("");
+}
+
+function ensureAdminUnlockModal() {
+  if (document.getElementById("admin-unlock-modal")) return;
+
+  const modal = document.createElement("div");
+  modal.id = "admin-unlock-modal";
+  modal.className = "stake-link-modal is-hidden";
+  modal.innerHTML = `
+    <div class="stake-link-backdrop" data-admin-unlock-dismiss aria-hidden="true"></div>
+    <div class="stake-link-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-unlock-title">
+      <p class="stake-link-eyebrow">Admin access</p>
+      <h2 class="stake-link-title" id="admin-unlock-title">Enter admin access key</h2>
+      <p class="stake-link-copy">
+        Website admin is separate from Kick sign-in. Paste your encrypted admin key to unlock tools on this device.
+      </p>
+      <form class="stake-link-form" id="admin-unlock-form">
+        <label class="guess-label" for="admin-unlock-input">Admin access key</label>
+        <div class="guess-input-row">
+          <input
+            class="guess-input"
+            id="admin-unlock-input"
+            name="adminKey"
+            type="password"
+            autocomplete="current-password"
+            spellcheck="false"
+            placeholder="Paste admin key"
+            required
+          />
+        </div>
+        <p class="stake-link-error is-hidden" id="admin-unlock-error" role="alert"></p>
+        <div class="stake-link-actions">
+          <button type="submit" class="btn btn-sm btn-primary" id="admin-unlock-submit">
+            Unlock admin
+          </button>
+          <button type="button" class="btn btn-sm btn-outline" id="admin-unlock-cancel">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  modal.querySelector("[data-admin-unlock-dismiss]")?.addEventListener("click", () => {
+    hideAdminUnlockModal();
+  });
+  modal.querySelector("#admin-unlock-cancel")?.addEventListener("click", () => {
+    hideAdminUnlockModal();
+  });
+  modal.querySelector("#admin-unlock-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await submitAdminUnlock();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const open = document.getElementById("admin-unlock-modal");
+    if (!open || open.classList.contains("is-hidden")) return;
+    hideAdminUnlockModal();
+  });
+}
+
+function showAdminUnlockModal() {
+  ensureAdminUnlockModal();
+  const modal = document.getElementById("admin-unlock-modal");
+  const input = document.getElementById("admin-unlock-input");
+  modal?.classList.remove("is-hidden");
+  document.body.classList.add("admin-unlock-open");
+  setAdminUnlockError("");
+  if (input) {
+    input.value = "";
+    requestAnimationFrame(() => {
+      input.focus({ preventScroll: true });
+      input.select?.();
+    });
+  }
+}
+
+async function submitAdminUnlock() {
+  const input = document.getElementById("admin-unlock-input");
+  const submitBtn = document.getElementById("admin-unlock-submit");
+  const key = String(input?.value || "").trim();
+
+  if (!key) {
+    setAdminUnlockError("Enter your admin access key.");
     return;
   }
+
+  if (submitBtn) submitBtn.disabled = true;
+  setAdminUnlockError("");
 
   try {
     const response = await fetch("/api/auth/admin-unlock", {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: String(key).trim() }),
+      body: JSON.stringify({ key }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
+      setAdminUnlockError(data.error || "Admin unlock failed.");
       showDailyClaimToast(data.error || "Admin unlock failed.", true);
       return;
     }
+    hideAdminUnlockModal();
     showDailyClaimToast("Admin tools unlocked.", false);
     await loadAuthState();
   } catch {
+    setAdminUnlockError("Admin unlock failed. Try again.");
     showDailyClaimToast("Admin unlock failed.", true);
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 }
 
