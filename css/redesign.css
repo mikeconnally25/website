@@ -759,24 +759,29 @@ h1, h2 {
 }
 
 .home-page .hg-bj-shell {
-  max-width: 52rem;
+  max-width: none;
+  width: 100%;
 }
 
 .home-page .hg-bj-table,
 .home-page .hg-guest-preview.hg-bj-table {
   border: 1px solid rgba(212, 175, 55, 0.18) !important;
-  border-radius: 1.35rem !important;
+  border-radius: 0 !important;
   background:
     linear-gradient(180deg, #1a222c 0%, #10161e 50%, #0c1117 100%) !important;
   box-shadow:
     0 20px 40px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-  padding: 0.85rem !important;
+  padding: 1rem !important;
+  width: 100%;
 }
 
 .home-page .hg-bj-felt,
 .home-page .hg-guest-preview .hg-bj-felt {
-  border-radius: 1.05rem !important;
+  border-radius: 0 !important;
+  min-height: 36rem !important;
+  gap: 0.7rem !important;
+  padding: 1.6rem 1.5rem 1.75rem !important;
   background:
     radial-gradient(ellipse 58% 42% at 50% 34%, rgba(212, 175, 55, 0.18), transparent 70%),
     radial-gradient(ellipse 90% 70% at 50% 120%, rgba(0, 0, 0, 0.35), transparent 55%),
@@ -785,6 +790,48 @@ h1, h2 {
     inset 0 0 0 1px rgba(212, 175, 55, 0.18),
     inset 0 14px 28px rgba(255, 255, 255, 0.04),
     inset 0 -20px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+.home-page .hg-guest-preview .hg-bj-felt {
+  min-height: 32rem !important;
+}
+
+.home-page .hg-card {
+  width: 4.35rem !important;
+  height: 6.15rem !important;
+  margin-left: -1rem !important;
+}
+
+.home-page .hg-card:first-child {
+  margin-left: 0 !important;
+}
+
+.home-page .hg-cards {
+  min-height: 6.4rem !important;
+}
+
+.home-page .hg-hand-player {
+  flex: 1 1 8rem !important;
+  max-width: 15rem !important;
+  min-width: 8rem !important;
+}
+
+@media (max-width: 720px) {
+  .home-page .hg-bj-felt,
+  .home-page .hg-guest-preview .hg-bj-felt {
+    min-height: 28rem !important;
+    padding: 1.05rem 0.7rem 1.15rem !important;
+  }
+
+  .home-page .hg-guest-preview .hg-bj-felt {
+    min-height: 24rem !important;
+  }
+
+  .home-page .hg-card {
+    width: 3.35rem !important;
+    height: 4.75rem !important;
+    margin-left: -0.8rem !important;
+  }
 }
 
 .home-page .hg-bj-felt::before {
